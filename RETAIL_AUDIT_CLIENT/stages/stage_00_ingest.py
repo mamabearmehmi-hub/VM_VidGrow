@@ -50,6 +50,15 @@ class IngestStage:
                 skipped.append(f"Duplicate: {file_path} (already processed)")
                 continue
 
+            # Read text content for TXT files; PDFs/images read in Stage 1
+            raw_content = None
+            if suffix == ".txt":
+                try:
+                    raw_content = p.read_text(encoding="utf-8", errors="replace")
+                except OSError as e:
+                    errors.append(f"Read error: {file_path}: {e}")
+                    continue
+
             # Valid invoice
             documents.append({
                 "file_path": file_path,
@@ -57,7 +66,7 @@ class IngestStage:
                 "file_size_kb": size_kb,
                 "file_hash": file_hash,
                 "file_type": suffix[1:].upper(),
-                "raw_content": None,  # Will be populated by Claude vision in Stage 1
+                "raw_content": raw_content,
             })
 
             self.processed_hashes.add(file_hash)

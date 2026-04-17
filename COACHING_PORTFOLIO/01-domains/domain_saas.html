@@ -1,0 +1,714 @@
+<!--
+name: SaaS Domain Pack
+type: domain-pack
+version: 1.0
+status: promoted
+audience: [CEO, Founder, VP Product, RevOps]
+industry: [saas, software]
+level: [intermediate, advanced]
+provenance: created/2026-04-17 (V domain expertise, SaaS metrics and benchmarks)
+owner: V
+layer: 01-domains
+price_point: £5-10k add-on
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SaaS Domain Pack — Coaching OS</title>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+			background: #0f172a;
+			color: #e5e7eb;
+			line-height: 1.8;
+		}
+
+		/* Typography */
+		h1 { font-size: 2.5rem; margin: 2rem 0 1rem; color: #bfdbfe; font-weight: 600; }
+		h2 { font-size: 1.875rem; margin: 2rem 0 1rem; color: #93c5fd; font-weight: 600; }
+		h3 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; color: #3b82f6; font-weight: 600; }
+		h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: #60a5fa; font-weight: 600; }
+		p { margin: 1rem 0; color: #d1d5db; }
+		li { margin: 0.5rem 0 0.5rem 2rem; }
+		strong { color: #bfdbfe; }
+		code {
+			font-family: 'Courier New', monospace;
+			background: #1f2937;
+			padding: 0.2rem 0.4rem;
+			border-radius: 3px;
+			color: #a78bfa;
+			font-size: 0.9em;
+		}
+
+		/* Layout */
+		.container { display: flex; min-height: 100vh; }
+
+		/* Sidebar */
+		nav {
+			width: 280px;
+			background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+			padding: 2rem 1.5rem;
+			position: fixed;
+			left: 0;
+			top: 0;
+			height: 100vh;
+			overflow-y: auto;
+			border-right: 1px solid #374151;
+		}
+		nav h2 {
+			font-size: 1.3rem;
+			color: #3b82f6;
+			margin: 0 0 2rem 0;
+		}
+		nav ul { list-style: none; }
+		nav li { margin: 0.75rem 0; }
+		nav a {
+			color: #9ca3af;
+			text-decoration: none;
+			font-size: 0.95rem;
+			display: block;
+			padding: 0.5rem 0;
+			border-left: 2px solid transparent;
+			padding-left: 1rem;
+			transition: all 0.2s;
+		}
+		nav a:hover, nav a.active {
+			color: #93c5fd;
+			border-left-color: #3b82f6;
+		}
+
+		/* Main content */
+		main {
+			margin-left: 280px;
+			padding: 3rem 4rem;
+			max-width: 900px;
+		}
+
+		/* Sections */
+		section {
+			margin: 4rem 0;
+			scroll-margin-top: 100px;
+		}
+		section > p:first-of-type { font-size: 1.1rem; color: #e5e7eb; }
+
+		/* Tables */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 2rem 0;
+			background: #1f2937;
+			border: 1px solid #374151;
+		}
+		th {
+			background: #111827;
+			color: #93c5fd;
+			padding: 1rem;
+			text-align: left;
+			border-bottom: 2px solid #3b82f6;
+			font-weight: 600;
+		}
+		td {
+			padding: 1rem;
+			border-bottom: 1px solid #374151;
+		}
+		tr:hover { background: #111827; }
+
+		/* Process boxes */
+		.process-box {
+			background: #1f2937;
+			border-left: 4px solid #3b82f6;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.process-box .process-label {
+			display: inline-block;
+			background: #3b82f6;
+			color: #0f172a;
+			padding: 0.25rem 0.75rem;
+			border-radius: 0.25rem;
+			font-size: 0.8rem;
+			font-weight: 600;
+			margin-bottom: 0.5rem;
+		}
+
+		/* Kill criteria */
+		.kill-box {
+			background: #1e3a5f;
+			border-left: 4px solid #3b82f6;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.kill-box h4 { color: #93c5fd; }
+		.kill-box p { color: #bfdbfe; }
+
+		/* Code blocks */
+		pre {
+			background: #111827;
+			border: 1px solid #374151;
+			padding: 1.5rem;
+			border-radius: 0.5rem;
+			overflow-x: auto;
+			margin: 1.5rem 0;
+		}
+		pre code {
+			background: none;
+			padding: 0;
+			color: #a78bfa;
+			font-size: 0.85rem;
+		}
+
+		/* CTA */
+		.cta-button {
+			display: inline-block;
+			background: #3b82f6;
+			color: #0f172a;
+			padding: 1rem 2rem;
+			border-radius: 0.5rem;
+			text-decoration: none;
+			font-weight: 600;
+			margin-top: 1.5rem;
+			transition: background 0.2s;
+		}
+		.cta-button:hover { background: #60a5fa; }
+
+		/* Responsive */
+		@media (max-width: 1024px) {
+			nav { width: 200px; padding: 1.5rem; }
+			main { margin-left: 200px; padding: 2rem; }
+		}
+		@media (max-width: 768px) {
+			.container { flex-direction: column; }
+			nav {
+				width: 100%;
+				height: auto;
+				position: relative;
+				border-right: none;
+				border-bottom: 1px solid #374151;
+				padding: 1rem;
+			}
+			nav h2 { margin-bottom: 0.5rem; }
+			nav ul { display: flex; flex-wrap: wrap; gap: 1rem; }
+			nav li { margin: 0; }
+			nav a { padding: 0.25rem 0.5rem; }
+			main { margin-left: 0; padding: 2rem 1.5rem; }
+			h1 { font-size: 2rem; }
+			h2 { font-size: 1.5rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- Sidebar Navigation -->
+		<nav id="sidebar">
+			<h2>SaaS</h2>
+			<ul>
+				<li><a href="#context" class="nav-link">Industry Context</a></li>
+				<li><a href="#processes" class="nav-link">Process Taxonomy</a></li>
+				<li><a href="#map" class="nav-link">60/30/10 Map</a></li>
+				<li><a href="#kill" class="nav-link">Risk Kill Criteria</a></li>
+				<li><a href="#architecture" class="nav-link">ICM Architecture</a></li>
+				<li><a href="#roadmap" class="nav-link">Getting Started</a></li>
+			</ul>
+		</nav>
+
+		<!-- Main Content -->
+		<main>
+			<h1>SaaS Domain Pack</h1>
+			<p style="color: #9ca3af; font-style: italic; margin-bottom: 3rem;">A revenue-first coaching pack for SaaS founders and operators. Build AI workflows that compress sales cycles, reduce churn, and unlock growth.</p>
+
+			<!-- Section 1: Industry Context -->
+			<section id="context">
+				<h2>Industry Context: Why SaaS Companies Need This Now</h2>
+				<p>SaaS operates at the collision of growth pressure and operational complexity. You're burning cash to acquire customers; every dollar saved on operations or every percentage point of churn reduced flows directly to the bottom line. AI is table stakes for revenue operations in 2024+.</p>
+
+				<h3>The Business Reality</h3>
+				<p><strong>Unit Economics Are Brutal:</strong> SaaS companies live and die on CAC/LTV ratios. A £1M ARR company with 5% monthly churn burns £50k/month in customer loss. If 2% of churn is preventable (customer didn't see value, not fundamental product issue), that's £12k/month = £144k/year in avoidable loss.</p>
+
+				<p><strong>Sales Cycles Are Long:</strong> Enterprise SaaS: 90–180 days from first touch to signature. That's 1500+ hours of sales labour per deal. If your sales team spends 40% of that time on low-probability leads (tire-kickers), that's 600 hours wasted = 3 AE-months of capacity every quarter.</p>
+
+				<p><strong>Customer Onboarding Is Leaky:</strong> 30–40% of customers don't activate key features in their first 30 days. Those who activate have 3x better retention. Problem: no systematic way to identify who's stuck and nudge them toward feature discovery.</p>
+
+				<h3>Where AI Wins in SaaS</h3>
+				<p><strong>Revenue Operations:</strong> Churn prediction, lead scoring, pipeline forecasting—all high-data, low-judgment tasks where LLMs + ML excel.</p>
+				<p><strong>Customer Success:</strong> Feature adoption nudging, health score monitoring, at-risk customer identification—all based on behaviour signals that are clean and abundant.</p>
+				<p><strong>Sales Enablement:</strong> Contract review, proposal generation, email personalisation—high-volume, templated work.</p>
+				<p><strong>Engineering:</strong> Code review, documentation generation, bug triage—proven 20–30% productivity gains.</p>
+
+				<h3>The Regulatory Constraint</h3>
+				<p>SaaS is less regulated than healthcare or finance, but GDPR + AI Act are tightening. GDPR Article 22 (right not to be subject to automated decision-making) applies if AI makes binding decisions (auto-rejecting leads, auto-cancelling accounts). Mitigation: keep AI as recommender, human retains authority.</p>
+
+				<h3>The Opportunity</h3>
+				<p>Typical SaaS company at £1M ARR can deploy 3–5 AI workflows (churn prediction, lead scoring, support ticket triage) in 8–12 weeks for £60k–£120k total investment, with 6–month payback and ongoing ROI 200%+/year.</p>
+			</section>
+
+			<!-- Section 2: Process Taxonomy -->
+			<section id="processes">
+				<h2>SaaS Process Taxonomy (32 Processes)</h2>
+				<p>This taxonomy organises SaaS workflows across customer acquisition, onboarding, retention, product, revenue ops, support, marketing, finance, and HR. Each row shows pain level and AI potential.</p>
+
+				<h3>Customer Acquisition (6 processes)</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>Pain Level</th>
+							<th>AI Potential</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Lead Generation & Demand Capture</strong></td>
+							<td>High</td>
+							<td>High</td>
+							<td>ML models predict buyer intent; personalisation at scale</td>
+						</tr>
+						<tr>
+							<td><strong>Lead Scoring & Qualification</strong></td>
+							<td>Very High</td>
+							<td>Very High</td>
+							<td>Proven 20–30% sales cycle reduction documented</td>
+						</tr>
+						<tr>
+							<td><strong>Email & Outreach Personalisation</strong></td>
+							<td>High</td>
+							<td>High</td>
+							<td>15–25% conversion improvement with personalised copy</td>
+						</tr>
+						<tr>
+							<td><strong>Sales Pitch & Proposal Generation</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Template automation reduces creation time 60%</td>
+						</tr>
+						<tr>
+							<td><strong>Win/Loss Analysis</strong></td>
+							<td>Medium</td>
+							<td>High</td>
+							<td>Conversational analysis of deal transcripts</td>
+						</tr>
+						<tr>
+							<td><strong>Contract Review & Signature</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Document extraction + legal AI; human review required</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>Customer Retention (5 processes)</h3>
+				<p>Feature adoption tracking, churn prediction & intervention, upsell/cross-sell identification, health score monitoring, community building—all critical to LTV.</p>
+
+				<h3>Product Development (6 processes)</h3>
+				<p>Feature prioritisation, bug triage, code review, documentation, release management, technical debt assessment.</p>
+
+				<h3>Revenue Operations (5 processes)</h3>
+				<p>Pricing strategy, billing & invoicing, revenue forecasting, contract automation, financial reporting.</p>
+
+				<h3>Support & Experience (5 processes)</h3>
+				<p>Ticket triage & routing, AI chatbot, knowledge base, sentiment analysis, QA & coaching.</p>
+
+				<h3>Marketing (3 processes)</h3>
+				<p>Content creation, campaign management & personalisation, attribution & ROI reporting.</p>
+			</section>
+
+			<!-- Section 3: 60/30/10 Map -->
+			<section id="map">
+				<h2>60/30/10 Map for SaaS Processes</h2>
+				<p>This table shows how SaaS workflows break down between system-of-record data, rules-based logic, and AI generation.</p>
+
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>AI Fit</th>
+							<th>Rationale</th>
+							<th>Decision Authority</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Churn Prediction</strong></td>
+							<td>30%</td>
+							<td>ML model trained on behaviour signals. Predict churn probability. Human designs intervention</td>
+							<td>Success manager (decides intervention)</td>
+						</tr>
+						<tr>
+							<td><strong>Lead Scoring</strong></td>
+							<td>30%</td>
+							<td>ML on deal history. Score leads 1–100. Sales rep focuses on top tier</td>
+							<td>Sales rep (focuses effort based on score)</td>
+						</tr>
+						<tr>
+							<td><strong>Ticket Triage & Routing</strong></td>
+							<td>30%</td>
+							<td>LLM classifies ticket + routes to team. Rare edge cases escalate to human</td>
+							<td>Support team (human handles complex tickets)</td>
+						</tr>
+						<tr>
+							<td><strong>AI Chatbot First-Line Support</strong></td>
+							<td>10%</td>
+							<td>LLM + RAG handles FAQ. 40–50% resolve without human. Remainder escalate</td>
+							<td>Support agent (reviews complex cases)</td>
+						</tr>
+						<tr>
+							<td><strong>Email Personalisation</strong></td>
+							<td>10%</td>
+							<td>LLM generates personalised subject line + copy per segment. Marketer reviews/sends</td>
+							<td>Marketer (approves before send)</td>
+						</tr>
+						<tr>
+							<td><strong>Proposal Generation</strong></td>
+							<td>10%</td>
+							<td>LLM + templates generate custom proposal. Sales rep reviews and sends</td>
+							<td>Sales rep (reviews + personalises)</td>
+						</tr>
+						<tr>
+							<td><strong>Code Review</strong></td>
+							<td>30%</td>
+							<td>AI flags style, security, performance issues. Human reviews architecture</td>
+							<td>Engineer (makes merge decision)</td>
+						</tr>
+						<tr>
+							<td><strong>Documentation Generation</strong></td>
+							<td>10%</td>
+							<td>LLM generates from code + comments. Engineer verifies + publishes</td>
+							<td>Engineer (verifies accuracy)</td>
+						</tr>
+						<tr>
+							<td><strong>Knowledge Base Search</strong></td>
+							<td>30%</td>
+							<td>RAG finds relevant articles. Customer reads; if insufficient, escalates</td>
+							<td>Customer (chooses to escalate)</td>
+						</tr>
+						<tr>
+							<td><strong>Revenue Forecasting</strong></td>
+							<td>30%</td>
+							<td>ML model on pipeline + historical conversions. Predicts quarterly revenue</td>
+							<td>CFO (uses for planning)</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>How to Read This Map</h3>
+				<p><strong>60% processes:</strong> System of record. No AI. Examples: transactional data (payments, product usage logs), customer master data.</p>
+				<p><strong>30% processes:</strong> ML + rules. AI ranks or classifies. Always human-gated. Medium revenue/product impact if AI is wrong.</p>
+				<p><strong>10% processes:</strong> LLM draft from validated inputs. Always requires human review. Low business impact if imperfect (customer sees human-approved version).</p>
+				<p><strong>Key rule:</strong> Never chain 10% + 10% (AI output → AI input without human review). Always insert human gate.</p>
+			</section>
+
+			<!-- Section 4: Kill Criteria -->
+			<section id="kill">
+				<h2>AI Risk Kill Criteria for SaaS</h2>
+				<p>These are hard stops. If your workflow hits any of these, AI is not the answer—remove from automation scope or accept the risk consciously.</p>
+
+				<div class="kill-box">
+					<h4>1. Binding Financial Decisions Without Human Authority</h4>
+					<p><strong>Rule:</strong> Never use AI to auto-approve/deny large charges, refunds, or credits without human review.</p>
+					<p><strong>Regulation:</strong> GDPR Article 22 (right not to be subject to automated decision-making), SOX (financial controls).</p>
+					<p><strong>Consequence:</strong> Customer disputes auto-denial of legitimate refund → regulatory complaint → audit findings.</p>
+					<p><strong>What to do:</strong> AI can flag transactions for review. Human makes final approval decision.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>2. Customer Data Sent to Unvetted Third Parties</h4>
+					<p><strong>Rule:</strong> Never send customer data (usage logs, account info, revenue data) to AI vendors without DPA and legal review.</p>
+					<p><strong>Regulation:</strong> GDPR (Article 32, data processor liability), SaaS customer contracts often prohibit this.</p>
+					<p><strong>Consequence:</strong> Data breach at vendor → your liability → customer claims → potential fines.</p>
+					<p><strong>What to do:</strong> Use vendor with signed DPA, UK data residency, and SOC 2 Type II certification.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>3. Algorithm Making Discrimination Risk (Fair Lending, Bias)</h4>
+					<p><strong>Rule:</strong> Never use AI to score leads, customers, or candidates if outcome disparately impacts protected classes (gender, race, age) without bias audit.</p>
+					<p><strong>Regulation:</strong> Equality Act 2010, GDPR (fair processing), FCA fair lending rules if SaaS serves financial sector.</p>
+					<p><strong>Consequence:</strong> Disparate impact claim → regulatory investigation → reputational damage + fine.</p>
+					<p><strong>What to do:</strong> Audit model for disparate impact before deployment. Document fairness testing.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>4. Customer Consent Violated by AI Processing</h4>
+					<p><strong>Rule:</strong> Never use customer data in an AI model without explicitly stating that in your privacy policy and getting consent.</p>
+					<p><strong>Regulation:</strong> GDPR (Article 6, lawful basis), data processing transparency.</p>
+					<p><strong>Consequence:</strong> Customer complaint → regulatory investigation → fine up to 6% of revenue.</p>
+					<p><strong>What to do:</strong> Update privacy policy. Get explicit opt-in before processing customer data with AI.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>5. Live Customer Interaction Without Escalation Path</h4>
+					<p><strong>Rule:</strong> Never deploy AI chatbot without clear escalation path to human (customer can request human support, not blocked).</p>
+					<p><strong>Regulation:</strong> Consumer protection (unfair contract terms), GDPR (right to human interaction).</p>
+					<p><strong>Consequence:</strong> Customer trapped in AI loop → complaint → regulatory review → trust damage.</p>
+					<p><strong>What to do:</strong> Design escalation: if chatbot confidence low or customer requests human, route immediately to human agent.</p>
+				</div>
+
+				<h3>How to Use This Checklist</h3>
+				<p>Before deploying any AI workflow in SaaS, ask:</p>
+				<ul>
+					<li>Does AI make a final decision without human approval? → Review for GDPR Article 22 risk.</li>
+					<li>Does this send customer data to vendors? → Get DPA + SOC 2 verification.</li>
+					<li>Could this algorithm discriminate? → Audit for disparate impact.</li>
+					<li>Does this process customer data without consent? → Update privacy policy + get explicit opt-in.</li>
+					<li>Is there an escalation path for customers to reach humans? → Design it explicitly.</li>
+				</ul>
+				<p>If none of these are blockers, you likely have a green light. But get legal review on GDPR compliance.</p>
+			</section>
+
+			<!-- Section 5: ICM Architecture -->
+			<section id="architecture">
+				<h2>ICM Architecture for SaaS</h2>
+				<p>Here's how to build a proper staged pipeline for your highest-value use case: <strong>churn prediction & intervention.</strong> This architecture scales to other revenue ops workflows.</p>
+
+				<h3>The Pipeline: 4 Stages</h3>
+				<p>A SaaS company at £1M ARR wants to identify which customers are at risk of churn and intervene. Today it's manual (CSM reviews engagement every quarter). With this pipeline, it's automated (model scores risk daily, flags at-risk customers, suggests interventions).</p>
+
+				<div class="process-box">
+					<div class="process-label">Stage 0: Ingest</div>
+					<h4>Load and Validate Customer Data</h4>
+					<p><strong>What goes in:</strong></p>
+					<ul>
+						<li>Customer master file (account ID, ARR, cohort, contract expiry)</li>
+						<li>Usage logs (last 6 months: logins, features used, API calls)</li>
+						<li>Support ticket history (count, sentiment, resolution time)</li>
+						<li>NPS/health score (if available)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Check customer exists in CRM</li>
+						<li>Validate data completeness (no NULL values in key fields)</li>
+						<li>Deduplicate accounts (same company, multiple contracts)</li>
+						<li>Anonymise if needed (hash customer IDs for external vendor use)</li>
+					</ul>
+					<p><strong>Output:</strong> Cleaned JSON dataset. Ready for enrichment.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 1: Enrich</div>
+					<h4>Add Predictive Signals</h4>
+					<p><strong>What gets added:</strong></p>
+					<ul>
+						<li>Usage trend (usage increasing/declining/flat over last 30 days)</li>
+						<li>Feature adoption (% of paid features used by account)</li>
+						<li>Support sentiment (average ticket sentiment; spike in negative sentiment)</li>
+						<li>Cohort signals (customers from same onboarding cohort: are they churning?)</li>
+						<li>Contract maturity (contract age: riskier near expiry)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Calculate usage trend (linear regression on 30-day usage)</li>
+						<li>Count unique features used vs. available</li>
+						<li>Parse support tickets for sentiment (LLM classification)</li>
+						<li>Run cohort analysis (are similar customers churning?)</li>
+						<li>Flag if contract expires in 60 days</li>
+					</ul>
+					<p><strong>Output:</strong> Enriched JSON with signals ready for scoring.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 2: Score</div>
+					<h4>ML Model Predicts Churn Probability</h4>
+					<p><strong>What the model does:</strong></p>
+					<ul>
+						<li>Takes enriched signals (usage trend, feature adoption, support sentiment, cohort, contract age)</li>
+						<li>Runs ML model trained on historical churn (churn vs. retained customers, 6+ months history)</li>
+						<li>Outputs churn probability (0–100%) + days-to-churn estimate</li>
+						<li>Recommends intervention type (training, discount, feature unlocks, account review)</li>
+					</ul>
+					<p><strong>Example output:</strong></p>
+					<pre><code>{
+  "customer_id": "acme-corp-123",
+  "churn_probability": 68,
+  "days_to_churn": 14,
+  "key_drivers": [
+    "usage declining 30% month-over-month",
+    "feature adoption only 25% of available",
+    "support sentiment spike negative"
+  ],
+  "recommended_intervention": "success_manager_call",
+  "suggested_talking_points": [
+    "Feature adoption: Have you explored [feature X]?",
+    "Usage trends: Noticed usage declining; is there friction?",
+    "Contract: Expires in 45 days; renewal discussion?"
+  ]
+}</code></pre>
+					<p><strong>Output:</strong> Scored customer list with churn risk + intervention recommendations.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 3: Intervention & Review</div>
+					<h4>Success Manager Executes Intervention</h4>
+					<p><strong>Who acts:</strong> Customer Success Manager or account manager.</p>
+					<p><strong>What they do:</strong></p>
+					<ul>
+						<li>Review churn probability (is the score credible?)</li>
+						<li>Check suggested talking points (are they relevant?)</li>
+						<li>Execute intervention (call, email, in-product message)</li>
+						<li>Log outcome (customer responded, is engaged, decided to churn anyway)</li>
+					</ul>
+					<p><strong>Audit trail:</strong> Log who acted, when, what intervention, customer response.</p>
+					<p><strong>Feedback loop:</strong> Customer response feeds back into next week's model training (improves predictions).</p>
+				</div>
+
+				<h3>Folder Structure</h3>
+				<pre><code>churn-agent/
+├─ CLAUDE.md
+├─ stages/
+│  ├─ 00_ingest/
+│  │  ├─ README.md
+│  │  └─ ingest.py
+│  ├─ 01_enrich/
+│  │  ├─ README.md
+│  │  └─ enrich.py
+│  ├─ 02_score/
+│  │  ├─ README.md
+│  │  └─ score.py
+│  └─ 03_intervention/
+│     ├─ README.md
+│     └─ intervention.py
+├─ ref/
+│  ├─ customer_schema.md
+│  ├─ churn_model_spec.md
+│  ├─ intervention_playbooks.md
+│  └─ crm_integration.md
+├─ demo/
+│  ├─ demo_input.json
+│  └─ demo_output.json
+├─ runs/
+│  └─ (audit trail, auto-generated)
+└─ agent.py</code></pre>
+
+				<h3>Success Metrics</h3>
+				<ul>
+					<li>Model accuracy: 75%+ of flagged customers are actually at-risk</li>
+					<li>Intervention success: 20–25% of at-risk customers retain (vs. 0% without intervention)</li>
+					<li>Time freed: CSM spends 2 hours/month on at-risk review (vs. 8 hours/month manual flagging)</li>
+					<li>ROI: At £1M ARR with 5% monthly churn, preventing 2–3 customers/month = £120k+ annual value</li>
+				</ul>
+			</section>
+
+			<!-- Section 6: Getting Started -->
+			<section id="roadmap">
+				<h2>Getting Started: 2-Week Implementation</h2>
+				<p>You've purchased the domain pack. Here's how to go live in 14 days.</p>
+
+				<h3>Week 1: Foundation</h3>
+				<h4>Monday: Map Your Revenue Operations</h4>
+				<ul>
+					<li>Take the 32-process taxonomy from the pack.</li>
+					<li>Add 5–10 workflows unique to your product (payment flows, upgrade/downgrade paths).</li>
+					<li>Mark each as 60/30/10.</li>
+					<li>Identify top 3 candidates for AI (highest revenue/cost impact, lowest risk).</li>
+				</ul>
+
+				<h4>Tuesday-Wednesday: Data Extraction & Cleaning</h4>
+				<ul>
+					<li>Export customer master file (account ID, ARR, contract dates).</li>
+					<li>Export usage logs (last 6 months).</li>
+					<li>Export support ticket history (count, topics, sentiment if available).</li>
+					<li>Check data quality (missing fields, duplicates, date formats).</li>
+					<li>Create <code>ref/customer_schema.md</code> (document what each field means).</li>
+				</ul>
+
+				<h4>Thursday: Model Design & Compliance</h4>
+				<ul>
+					<li>Define churn (you decide: contract expiry without renewal? Usage drops to zero? NPS declines?).</li>
+					<li>Identify historical churn (last 6–12 months: which customers churned?).</li>
+					<li>Walk through model design with product/data person.</li>
+					<li>Get legal review on GDPR compliance (are you processing customer data with consent?).</li>
+				</ul>
+
+				<h4>Friday: Demo Run</h4>
+				<ul>
+					<li>Run ingest stage on sample customer data (10–20 accounts).</li>
+					<li>Run enrichment (calculate usage trends, sentiment, features used).</li>
+					<li>Run scoring stage with pre-trained demo model (mock churn predictions).</li>
+					<li>Review output with CSM. Do predictions match real-world experience?</li>
+				</ul>
+
+				<h3>Week 2: Model Training & Launch</h3>
+				<h4>Monday: Train ML Model</h4>
+				<ul>
+					<li>Use historical data: churn vs. retained customers from 6+ months ago.</li>
+					<li>Split into training set (80%) + test set (20%).</li>
+					<li>Train logistic regression or random forest on churn signals.</li>
+					<li>Evaluate accuracy: aim for 70%+ precision (of flagged customers, 70% actually churn).</li>
+				</ul>
+
+				<h4>Tuesday: Validation & Iteration</h4>
+				<ul>
+					<li>Test model on held-out test set. Check accuracy metrics.</li>
+					<li>If accuracy low (<65%): refine features, retrain.</li>
+					<li>If accuracy good (70%+): move to staging.</li>
+					<li>Document model assumptions in <code>ref/churn_model_spec.md</code>.</li>
+				</ul>
+
+				<h4>Wednesday: CSM Review & Playbook</h4>
+				<ul>
+					<li>CSM reviews top 10 highest-risk customers (according to model).</li>
+					<li>Do predictions match CSM intuition?</li>
+					<li>Create intervention playbook (if customer scores 80%+ risk, CSM calls within 3 days with [talking points]).</li>
+					<li>Agree on approval process (CSM reviews score before acting).</li>
+				</ul>
+
+				<h4>Thursday-Friday: Soft Launch</h4>
+				<ul>
+					<li>Deploy model to staging environment (not production yet).</li>
+					<li>Run weekly scoring on all customers (identify top 20% at-risk).</li>
+					<li>CSM executes interventions on flagged customers.</li>
+					<li>Track outcomes (customer engaged, is active, churned anyway).</li>
+					<li>By Friday: gather feedback, refine model if needed.</li>
+				</ul>
+
+				<h3>Success Criteria</h3>
+				<p>You've succeeded if:</p>
+				<ul>
+					<li><strong>Model accuracy:</strong> 70%+ of flagged customers are actually at-risk</li>
+					<li><strong>Intervention rate:</strong> CSM acts on 80%+ of flagged customers</li>
+					<li><strong>Prevention rate:</strong> 15–25% of at-risk customers retain (vs. 0% without intervention)</li>
+					<li><strong>Time freed:</strong> CSM spends 1–2 hours/week on at-risk review (vs. 4–6 hours manual)</li>
+					<li><strong>ROI:</strong> At £1M ARR, 2–3 customer retention = £120k+ annual value</li>
+				</ul>
+
+				<h3>Next Steps After Launch</h3>
+				<p>Once churn prediction is live:</p>
+				<ul>
+					<li><strong>Week 3-4:</strong> Expand to all customer segments. Train team on playbooks.</li>
+					<li><strong>Month 2:</strong> Add second workflow (lead scoring or feature adoption nudging).</li>
+					<li><strong>Month 3:</strong> Add third workflow (support ticket triage or revenue forecasting).</li>
+					<li><strong>Month 6:</strong> Full revenue ops suite live. Document ROI.</li>
+				</ul>
+
+				<a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="cta-button">← Back to Dashboard</a>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- Navigation Script -->
+	<script>
+		const navLinks = document.querySelectorAll('.nav-link');
+		window.addEventListener('scroll', () => {
+			let current = '';
+			const sections = document.querySelectorAll('section');
+			sections.forEach(section => {
+				const sectionTop = section.offsetTop;
+				if (pageYOffset >= sectionTop - 100) {
+					current = section.getAttribute('id');
+				}
+			});
+			navLinks.forEach(link => {
+				link.classList.remove('active');
+				if (link.getAttribute('href') === `#${current}`) {
+					link.classList.add('active');
+				}
+			});
+		});
+	</script>
+</body>
+</html>

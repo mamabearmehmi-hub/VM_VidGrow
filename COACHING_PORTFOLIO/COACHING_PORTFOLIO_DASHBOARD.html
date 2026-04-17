@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Pro AI Coaching OS — Command Centre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #1a1a24;
+            --bg-tertiary: #252530;
+            --text-primary: #faf8f3;
+            --text-secondary: #c9c5b8;
+            --accent-primary: #14b8a6;
+            --accent-secondary: #d97706;
+            --border-color: #3a3a45;
+            --success-color: #10b981;
+        }
+
+        html, body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-logo span {
+            color: var(--accent-primary);
+        }
+
+        .header-tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .header-meta {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .header-meta span {
+            margin-right: 1.5rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem 0;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        /* Layer Cards */
+        .layer-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .layer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .layer-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .layer-card:hover::before {
+            opacity: 1;
+        }
+
+        .layer-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .layer-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .layer-purpose {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .layer-stats {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .layer-files {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            list-style: none;
+        }
+
+        .layer-files li {
+            padding: 0.25rem 0;
+        }
+
+        .layer-files li::before {
+            content: '→ ';
+            color: var(--accent-primary);
+            margin-right: 0.5rem;
+        }
+
+        .layer-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .layer-link:hover {
+            background: var(--accent-secondary);
+            transform: translateX(2px);
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent-secondary);
+            color: var(--accent-secondary);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Course Cards */
+        .course-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-tertiary);
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.1);
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-ceo {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(217, 119, 6, 0.2));
+            border-radius: 8px;
+        }
+
+        .icon-founders {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.2), rgba(20, 184, 166, 0.2));
+            border-radius: 8px;
+        }
+
+        .icon-dev {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(217, 119, 6, 0.2));
+            border-radius: 8px;
+        }
+
+        .icon-ba {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(16, 185, 129, 0.2));
+            border-radius: 8px;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .course-audience {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .course-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .course-link {
+            display: inline-block;
+            padding: 0.6rem 1.25rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .course-link:hover {
+            background: var(--accent-secondary);
+        }
+
+        .course-link-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .course-link-secondary:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Skill Cards */
+        .skill-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .skill-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .skill-audience {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .skill-note {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            font-style: italic;
+        }
+
+        /* Domain Pack Card */
+        .domain-card {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(217, 119, 6, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .domain-card:hover {
+            border-color: var(--accent-primary);
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(217, 119, 6, 0.15));
+        }
+
+        .domain-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .domain-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .domain-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .domain-features li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 0.35rem 0;
+        }
+
+        .domain-features li::before {
+            content: '✓ ';
+            color: var(--success-color);
+            margin-right: 0.5rem;
+            font-weight: 600;
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-secondary);
+            color: var(--bg-primary);
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .domain-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .domain-link:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Rubrics Section */
+        .rubric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .rubric-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .rubric-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .rubric-audience {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .rubric-link {
+            display: inline-block;
+            padding: 0.6rem 1.25rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .rubric-link:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Catalogue Card */
+        .catalogue-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(20, 184, 166, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .catalogue-card:hover {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(20, 184, 166, 0.15));
+        }
+
+        .catalogue-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .catalogue-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .catalogue-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .catalogue-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--success-color);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .catalogue-link:hover {
+            background: var(--accent-primary);
+        }
+
+        /* Inbox Card */
+        .inbox-card {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(20, 184, 166, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .inbox-card:hover {
+            border-color: var(--accent-secondary);
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(20, 184, 166, 0.15));
+        }
+
+        .inbox-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .inbox-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: var(--accent-secondary);
+            color: var(--bg-primary);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .inbox-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .inbox-files {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            list-style: none;
+        }
+
+        .inbox-files li {
+            padding: 0.25rem 0;
+        }
+
+        .inbox-files li::before {
+            content: '→ ';
+            color: var(--accent-secondary);
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-meta {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .header-logo {
+                font-size: 1.8rem;
+            }
+
+            .header-tagline {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 1.5rem 2rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin: 2rem 0 1.25rem 0;
+            }
+
+            .layer-number {
+                font-size: 2.2rem;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .course-links {
+                flex-direction: column;
+            }
+        }
+
+        /* Utilities */
+        .no-link {
+            opacity: 0.6;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-container">
+            <div class="header-logo">Process Pro AI <span>Coaching OS</span></div>
+            <div class="header-tagline">Teaching AI that enterprises can trust</div>
+            <div class="header-meta">
+                <span>By <strong>Vaishali Mehmi</strong></span>
+                <span>Version 1.0</span>
+                <span>Last Updated: April 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- OS Layer Navigation -->
+        <h2 class="section-title">OS Layers — Eight-Stack Architecture</h2>
+        <div class="grid grid-2">
+            <!-- Layer 00 -->
+            <div class="layer-card">
+                <div class="layer-number">00</div>
+                <div class="layer-name">Canonical Doctrine</div>
+                <div class="layer-purpose">Constitution. Source of truth. Everything else references this layer.</div>
+                <div class="layer-stats">6 files</div>
+                <ul class="layer-files">
+                    <li>CANONICAL_DOCTRINE.md</li>
+                    <li>METADATA_SCHEMA.md</li>
+                    <li>AGENT_ROLES.md</li>
+                    <li>ICM Teaching Masterclass</li>
+                    <li>ICM 4-Pass Guide</li>
+                    <li>ICM Concept Map</li>
+                </ul>
+                <a href="00-core/ICM_Masterclass/ICM_Teaching_Masterclass.html" class="layer-link">Open Masterclass</a>
+            </div>
+
+            <!-- Layer 01 -->
+            <div class="layer-card">
+                <div class="layer-number">01</div>
+                <div class="layer-name">Domain Packs</div>
+                <div class="layer-purpose">Industry-specific AI coaching. Pre-packaged for vertical sales and delivery.</div>
+                <div class="layer-stats">4 domain packs</div>
+                <ul class="layer-files">
+                    <li>Asset Management (FCA/SMCR)</li>
+                    <li>Healthcare (MHRA/NHS/GDPR)</li>
+                    <li>SaaS (GDPR/AI Act)</li>
+                    <li>Real Estate (RICS/AML)</li>
+                </ul>
+                <a href="01-domains/domain_asset_management.html" class="layer-link">Browse Packs</a>
+            </div>
+
+            <!-- Layer 02 -->
+            <div class="layer-card">
+                <div class="layer-number">02</div>
+                <div class="layer-name">Depth Levels</div>
+                <div class="layer-purpose">Depth-calibrated teaching. Same content at beginner → expert progression.</div>
+                <div class="layer-stats">1 model (LIVE)</div>
+                <ul class="layer-files">
+                    <li>4-level depth model</li>
+                    <li>Assessment gates per level</li>
+                    <li>Audience routing table</li>
+                    <li>Self-healing mechanism</li>
+                </ul>
+                <a href="02-levels/index.html" class="layer-link">View Depth Model</a>
+            </div>
+
+            <!-- Layer 03 -->
+            <div class="layer-card">
+                <div class="layer-number">03</div>
+                <div class="layer-name">Skill Packs</div>
+                <div class="layer-purpose">Reusable Claude workflows coaches and clients use. Not books — tools.</div>
+                <div class="layer-stats">9 skills</div>
+                <ul class="layer-files">
+                    <li>Coaching Plan Generator</li>
+                    <li>Architecture Reviewer</li>
+                    <li>Proposal System Mapper</li>
+                    <li>Use Case Priority Matrix</li>
+                    <li>12-Month Roadmap</li>
+                    <li>Scenario Simulators (×3)</li>
+                </ul>
+                <a href="03-skills/index.html" class="layer-link">Browse Skills</a>
+            </div>
+
+            <!-- Layer 04 -->
+            <div class="layer-card">
+                <div class="layer-number">04</div>
+                <div class="layer-name">Coaching Assets</div>
+                <div class="layer-purpose">The four core courses + workshop assets + case studies + scenario simulators.</div>
+                <div class="layer-stats">4 courses + 3 pptx + 5 case studies</div>
+                <ul class="layer-files">
+                    <li>CEO/Board Track</li>
+                    <li>Founders 6-Week Track</li>
+                    <li>Dev Teams Track</li>
+                    <li>Business Analysts Track</li>
+                    <li>Workshop Assets (2 pptx + 1 deck)</li>
+                    <li>Case Studies (Healthcare, SaaS, RE)</li>
+                </ul>
+                <a href="04-coaching-assets/index.html" class="layer-link">View All Courses</a>
+            </div>
+
+            <!-- Layer 05 -->
+            <div class="layer-card">
+                <div class="layer-number">05</div>
+                <div class="layer-name">Evaluations</div>
+                <div class="layer-purpose">Proof of learning. Enterprise sales needs measurement, not just completion.</div>
+                <div class="layer-stats">4 rubrics (complete suite)</div>
+                <ul class="layer-files">
+                    <li>CEO/Board Rubric</li>
+                    <li>Founders 6-Week Rubric</li>
+                    <li>Dev Teams Rubric</li>
+                    <li>Business Analysts Rubric</li>
+                </ul>
+                <a href="05-evaluations/index.html" class="layer-link">View Rubrics</a>
+            </div>
+
+            <!-- Layer 06 -->
+            <div class="layer-card">
+                <div class="layer-number">06</div>
+                <div class="layer-name">Self-Healing Inbox</div>
+                <div class="layer-purpose">Where new insights land before governance review. Living system — evolves without collapse.</div>
+                <div class="layer-stats">4 files (2 pending triage)</div>
+                <ul class="layer-files">
+                    <li>TRIAGE_RULES.md</li>
+                    <li>INBOX_TEMPLATE.md</li>
+                    <li>CLAUDE_APRIL_2026_MODULE.md ⚡</li>
+                    <li>EPISODE_002_CLAUDE_APRIL_2026.md ⚡</li>
+                </ul>
+                <a href="06-inbox/index.html" class="layer-link">View Triage Rules</a>
+            </div>
+
+            <!-- Layer 07 -->
+            <div class="layer-card">
+                <div class="layer-number">07</div>
+                <div class="layer-name">Client Adapters</div>
+                <div class="layer-purpose">Thin customisation layer per client. Canonical content unchanged. Client vocabulary + regulatory overlay added.</div>
+                <div class="layer-stats">2 files (1 demo ready)</div>
+                <ul class="layer-files">
+                    <li>ADAPTER_TEMPLATE.md</li>
+                    <li>adapter_schroders_example.md ★ DEMO</li>
+                </ul>
+                <a href="07-adapters/index.html" class="layer-link">View Adapters</a>
+            </div>
+        </div>
+
+        <!-- Quick Launch: Courses -->
+        <h2 class="section-title">Quick Launch — Four Audience Tracks</h2>
+        <div class="grid grid-4">
+            <!-- Course 1: CEO/Board -->
+            <div class="course-card">
+                <div class="course-icon icon-ceo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="15" r="8" stroke="#14b8a6" stroke-width="2"/>
+                        <path d="M20 30 L20 45 Q20 50 25 50 L35 50 Q40 50 40 45 L40 30" stroke="#d97706" stroke-width="2" fill="none"/>
+                        <path d="M15 30 Q15 32 20 32 L40 32 Q45 32 45 30" stroke="#14b8a6" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <div class="course-title">CEO & Board</div>
+                <div class="course-audience">Executive Leadership</div>
+                <div class="course-meta">Level: Advanced | 6 modules | Self-paced</div>
+                <div class="course-links">
+                    <a href="04-coaching-assets/Course_1_CEO_Board/course_1_ceo_board.html" class="course-link">Open Course</a>
+                    <a href="05-evaluations/rubric_ceo_board.html" class="course-link course-link-secondary">View Rubric</a>
+                </div>
+            </div>
+
+            <!-- Course 2: Founders -->
+            <div class="course-card">
+                <div class="course-icon icon-founders">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <rect x="15" y="20" width="12" height="22" stroke="#d97706" stroke-width="2"/>
+                        <rect x="34" y="20" width="12" height="22" stroke="#14b8a6" stroke-width="2"/>
+                        <path d="M21 20 L21 15 Q21 12 24 12 L26 12 Q29 12 29 15 L29 20" stroke="#14b8a6" stroke-width="2" fill="none"/>
+                        <path d="M40 20 L40 15 Q40 12 43 12 L45 12 Q48 12 48 15 L48 20" stroke="#d97706" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <div class="course-title">Founders 6-Week</div>
+                <div class="course-audience">Startup Founders & Leaders</div>
+                <div class="course-meta">Level: Intermediate | 6 weeks | Cohort-based</div>
+                <div class="course-links">
+                    <a href="04-coaching-assets/Course_2_Founders/course_2_founders.html" class="course-link">Open Course</a>
+                    <a href="04-coaching-assets/Course_2_Founders/FOUNDERS_6WEEK_SYLLABUS.html" class="course-link course-link-secondary">View Syllabus</a>
+                    <a href="05-evaluations/rubric_founders_6week.html" class="course-link course-link-secondary">View Rubric</a>
+                </div>
+            </div>
+
+            <!-- Course 3: Dev Teams -->
+            <div class="course-card">
+                <div class="course-icon icon-dev">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <g stroke="#10b981" stroke-width="2" fill="none">
+                            <path d="M20 25 L15 30 L20 35"/>
+                            <path d="M40 25 L45 30 L40 35"/>
+                            <line x1="25" y1="20" x2="35" y2="40"/>
+                        </g>
+                        <circle cx="30" cy="30" r="18" stroke="#d97706" stroke-width="1.5" fill="none" opacity="0.5"/>
+                    </svg>
+                </div>
+                <div class="course-title">Dev Teams</div>
+                <div class="course-audience">Engineering & Product</div>
+                <div class="course-meta">Level: Intermediate | 5 modules | Interactive</div>
+                <div class="course-links">
+                    <a href="04-coaching-assets/Course_3_Dev_Teams/course_3_dev_teams.html" class="course-link">Open Course</a>
+                    <a href="05-evaluations/rubric_dev_teams.html" class="course-link course-link-secondary">View Rubric</a>
+                </div>
+            </div>
+
+            <!-- Course 4: Business Analysts -->
+            <div class="course-card">
+                <div class="course-icon icon-ba">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <g stroke="#14b8a6" stroke-width="2" fill="none">
+                            <rect x="18" y="18" width="24" height="24"/>
+                            <line x1="18" y1="28" x2="42" y2="28"/>
+                            <line x1="18" y1="35" x2="42" y2="35"/>
+                            <circle cx="22" cy="23" r="1.5" fill="#14b8a6"/>
+                            <circle cx="22" cy="32" r="1.5" fill="#14b8a6"/>
+                            <circle cx="22" cy="39" r="1.5" fill="#14b8a6"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="course-title">Business Analysts</div>
+                <div class="course-audience">Data & Strategy Teams</div>
+                <div class="course-meta">Level: Beginner | 4 modules | Self-paced</div>
+                <div class="course-links">
+                    <a href="04-coaching-assets/Course_4_Business_Analysts/course_4_ba.html" class="course-link">Open Course</a>
+                    <a href="05-evaluations/rubric_ba.html" class="course-link course-link-secondary">View Rubric</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <h2 class="section-title">Reusable Tools — Claude Skills (8)</h2>
+        <div class="grid grid-3">
+            <div class="skill-card">
+                <div class="skill-name">Coaching Plan Generator</div>
+                <div class="skill-description">Generates structured coaching plans from client intake forms. Outputs markdown ready for client delivery.</div>
+                <div class="skill-audience">Coaches, Client Managers</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-name">Architecture Reviewer</div>
+                <div class="skill-description">Evaluates system design decisions against ICM principles. Returns scored feedback with improvement suggestions.</div>
+                <div class="skill-audience">Product Managers, Architects</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-name">Proposal System Mapper</div>
+                <div class="skill-description">Converts client business problems into OSI-layer mapped solutions. Structures proposals for buyer clarity.</div>
+                <div class="skill-audience">Sales, Solutions Architects</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-name">Use Case Priority Matrix</div>
+                <div class="skill-description">Scores AI opportunities by impact vs effort. Outputs ranked list with decision rationale. Used in Week 1-2 of coaching.</div>
+                <div class="skill-audience">All audiences, Session 1</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-name">12-Month AI Roadmap</div>
+                <div class="skill-description">Quarterly implementation timeline from use case prioritisation. Budget estimates, milestones, team sizing.</div>
+                <div class="skill-audience">CEOs, Operations Leads</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-name">Scenario Simulators (×3)</div>
+                <div class="skill-description">Role-play prompts for sceptical stakeholder conversations: CEO (SaaS), CFO (Healthcare), MD (Real Estate).</div>
+                <div class="skill-audience">Coaches, Pre-sales</div>
+                <div class="skill-note">(markdown — open in Claude)</div>
+            </div>
+        </div>
+
+        <!-- Domain Packs Section -->
+        <h2 class="section-title">Vertical Sales — Domain Packs (4 Live)</h2>
+        <div class="grid grid-2">
+            <div class="domain-card">
+                <div class="domain-title">Asset Management Domain Pack</div>
+                <div class="pricing-badge">£5–10k Add-on</div>
+                <div class="domain-description">Complete AI coaching solution for asset managers. FCA/SMCR-compliant. 15 workflows including NAV, trade confirm, client reporting, ESG.</div>
+                <ul class="domain-features">
+                    <li>FCA/SMCR compliance layer</li>
+                    <li>ICM 4-stage pipeline example</li>
+                    <li>Regulatory audit trail template</li>
+                    <li>Client reporting MVP (2-week roadmap)</li>
+                </ul>
+                <a href="01-domains/domain_asset_management.html" class="domain-link">View Pack</a>
+            </div>
+
+            <div class="domain-card">
+                <div class="domain-title">Healthcare Domain Pack</div>
+                <div class="pricing-badge">£5–10k Add-on</div>
+                <div class="domain-description">NHS/private healthcare AI coaching. MHRA/GDPR-compliant. 32 clinical and operational processes. Referral letter generation as MVP.</div>
+                <ul class="domain-features">
+                    <li>MHRA/NICE/GDPR compliance layer</li>
+                    <li>Clinical vs operational AI separation</li>
+                    <li>NHS-specific kill criteria</li>
+                    <li>90-day implementation roadmap</li>
+                </ul>
+                <a href="01-domains/domain_healthcare.html" class="domain-link">View Pack</a>
+            </div>
+
+            <div class="domain-card">
+                <div class="domain-title">SaaS Domain Pack</div>
+                <div class="pricing-badge">£5–10k Add-on</div>
+                <div class="domain-description">B2B SaaS AI coaching. GDPR/AI Act-compliant. 32 processes from lead gen to churn prediction. Churn intelligence as MVP.</div>
+                <ul class="domain-features">
+                    <li>GDPR Article 22 automation guardrails</li>
+                    <li>Revenue operations process map</li>
+                    <li>Churn prediction ICM pipeline</li>
+                    <li>Tech stack integration patterns</li>
+                </ul>
+                <a href="01-domains/domain_saas.html" class="domain-link">View Pack</a>
+            </div>
+
+            <div class="domain-card">
+                <div class="domain-title">Real Estate Domain Pack</div>
+                <div class="pricing-badge">£5–10k Add-on</div>
+                <div class="domain-description">Commercial & residential real estate AI coaching. RICS/AML-compliant. 31 processes from due diligence to lease abstraction as MVP.</div>
+                <ul class="domain-features">
+                    <li>RICS/AML compliance layer</li>
+                    <li>Commercial due diligence pipeline</li>
+                    <li>Lease abstraction ICM example</li>
+                    <li>PropTech integration guide</li>
+                </ul>
+                <a href="01-domains/domain_real_estate.html" class="domain-link">View Pack</a>
+            </div>
+        </div>
+
+        <!-- Evaluations Section -->
+        <h2 class="section-title">Proof of Learning — Rubrics & Assessments (Complete Suite)</h2>
+        <div class="grid grid-2">
+            <div class="rubric-card">
+                <div class="rubric-name">CEO & Board Evaluation Rubric</div>
+                <div class="rubric-audience">Course 1 — Executive Leadership</div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Aware → Informed → Strategic → Governing. 6 modules × 4 levels. Certification: Process Pro AI-Ready Leader.</p>
+                <a href="05-evaluations/rubric_ceo_board.html" class="rubric-link">Open Rubric</a>
+            </div>
+
+            <div class="rubric-card">
+                <div class="rubric-name">Founders 6-Week Evaluation Rubric</div>
+                <div class="rubric-audience">Course 2 — Founders & Startup Leaders</div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Prompt-Able → Competent → Skilled → System-Operator. Week-by-week progression + capstone rubric.</p>
+                <a href="05-evaluations/rubric_founders_6week.html" class="rubric-link">Open Rubric</a>
+            </div>
+
+            <div class="rubric-card">
+                <div class="rubric-name">Dev Teams Evaluation Rubric</div>
+                <div class="rubric-audience">Course 3 — Engineering & Product</div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Code-Aware → AI-Augmented → Prompt Engineer → System Architect. 6 modules. Certification: Process Pro AI-Ready Developer.</p>
+                <a href="05-evaluations/rubric_dev_teams.html" class="rubric-link">Open Rubric</a>
+            </div>
+
+            <div class="rubric-card">
+                <div class="rubric-name">Business Analysts Evaluation Rubric</div>
+                <div class="rubric-audience">Course 4 — Data & Strategy Teams</div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Process-Aware → Data-Ready → Automation Designer → Intelligence Operator. 6 modules. Certification: Process Pro AI-Ready Analyst.</p>
+                <a href="05-evaluations/rubric_ba.html" class="rubric-link">Open Rubric</a>
+            </div>
+        </div>
+
+        <!-- Adapters / Demo Section -->
+        <h2 class="section-title">Client Adapters — Customisation Layer</h2>
+        <div class="grid grid-2">
+            <div class="domain-card">
+                <div class="domain-title">★ Schroders Demo Adapter</div>
+                <div class="pricing-badge">DEMO READY</div>
+                <div class="domain-description">Fully worked adapter for an investment manager client. NAV reporting from 10h manual → 4h AI-assisted. FCA/SMCR overlay. 6-week delivery plan.</div>
+                <ul class="domain-features">
+                    <li>FCA/SMCR vocabulary mapping</li>
+                    <li>Custom kill criteria (no live data, 2-person verify)</li>
+                    <li>Week-by-week session schedule</li>
+                    <li>£18.5k engagement structure</li>
+                </ul>
+                <a href="07-adapters/index.html" class="domain-link">View Demo Adapter</a>
+            </div>
+
+            <div class="domain-card">
+                <div class="domain-title">Adapter Template</div>
+                <div class="pricing-badge">Reusable</div>
+                <div class="domain-description">Blank template for creating new client adapters. Vocabulary override, regulatory overlay, process examples, success metrics. 30-min to complete.</div>
+                <ul class="domain-features">
+                    <li>Client context fields</li>
+                    <li>Vocabulary + regulatory overlays</li>
+                    <li>Coach + client instructions</li>
+                    <li>Versioning governance</li>
+                </ul>
+                <a href="07-adapters/index.html" class="domain-link">Use Template</a>
+            </div>
+        </div>
+
+        <!-- Inbox Section -->
+        <h2 class="section-title">Governance — Self-Healing Inbox</h2>
+        <div class="grid grid-2">
+            <div class="inbox-card">
+                <div class="inbox-title">How It Works</div>
+                <span class="inbox-badge">LIVING SYSTEM</span>
+                <div class="inbox-description">New insights land in the inbox before formal governance review. Triage rules determine whether they become permanent doctrine, deprecate old patterns, or archive for reference.</div>
+                <ul class="inbox-files">
+                    <li>TRIAGE_RULES.md — classification logic</li>
+                    <li>INBOX_TEMPLATE.md — submission format</li>
+                </ul>
+                <p style="font-size: 0.85rem; color: var(--accent-secondary); margin-top: 1rem; font-weight: 600;">Evolves without collapse. Keeps portfolio agile.</p>
+            </div>
+
+            <div class="inbox-card" style="opacity: 0.8;">
+                <div class="inbox-title">Submit an Insight</div>
+                <span class="inbox-badge">Contribution Portal</span>
+                <div class="inbox-description">Found a pattern that works? Refined a teaching approach? Submit to the inbox with context. Governance team reviews weekly.</div>
+                <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--bg-primary); border: 1px dashed var(--border-color); border-radius: 4px;">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Email to: <strong>inbox@processpro.ai</strong></p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Include: what changed, why it works, where it applies.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Kit -->
+        <h2 class="section-title">Client Materials — Share With Prospects</h2>
+        <div class="grid grid-2">
+            <div class="catalogue-card">
+                <div class="catalogue-icon">📖</div>
+                <div class="catalogue-title">Course Catalogue</div>
+                <div class="catalogue-description">Complete overview of all four tracks. Audience levels, duration, outcomes, and pricing. Ready for client sharing.</div>
+                <a href="Process_Pro_Course_Catalogue.pdf" class="catalogue-link" target="_blank">Download PDF</a>
+            </div>
+
+            <div class="catalogue-card">
+                <div class="catalogue-icon">📋</div>
+                <div class="catalogue-title">Portfolio Index</div>
+                <div class="catalogue-description">Navigate the full portfolio structure. File manifest, layer descriptions, and quick-start guides.</div>
+                <a href="PORTFOLIO_INDEX.html" class="catalogue-link">View Index</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-meta">
+                <strong>Process Pro AI Coaching OS</strong> | Version 1.0 | Built by Vaishali Mehmi
+            </div>
+            <div class="footer-meta">
+                Last Updated: April 2026 | Next Review: July 2026
+            </div>
+            <div class="footer-contact">
+                Support: vaishalimehmi@yahoo.co.uk
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add keyboard navigation indicator
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '?') {
+                console.log('Process Pro AI Coaching OS — Command Centre');
+                console.log('All assets linked. Ready for client delivery.');
+            }
+        });
+    </script>
+</body>
+</html>

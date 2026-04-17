@@ -1,0 +1,768 @@
+<!--
+name: Asset Management Domain Pack
+type: domain-pack
+version: 1.0
+status: promoted
+audience: [CEO, Founder, BA]
+industry: [asset-management]
+level: [intermediate, advanced]
+provenance: created/2026-04-17 (V domain expertise, FCA/SMCR regulatory knowledge)
+owner: V
+layer: 01-domains
+price_point: £5-10k add-on
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Asset Management Domain Pack — Coaching OS</title>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+			background: #0f172a;
+			color: #e5e7eb;
+			line-height: 1.8;
+		}
+
+		/* Typography */
+		h1 { font-size: 2.5rem; margin: 2rem 0 1rem; color: #fef3c7; font-weight: 600; }
+		h2 { font-size: 1.875rem; margin: 2rem 0 1rem; color: #fcd34d; font-weight: 600; }
+		h3 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; color: #d97706; font-weight: 600; }
+		h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: #f59e0b; font-weight: 600; }
+		p { margin: 1rem 0; color: #d1d5db; }
+		li { margin: 0.5rem 0 0.5rem 2rem; }
+		strong { color: #fef3c7; }
+		code {
+			font-family: 'Courier New', monospace;
+			background: #1f2937;
+			padding: 0.2rem 0.4rem;
+			border-radius: 3px;
+			color: #a78bfa;
+			font-size: 0.9em;
+		}
+
+		/* Layout */
+		.container { display: flex; min-height: 100vh; }
+
+		/* Sidebar */
+		nav {
+			width: 280px;
+			background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+			padding: 2rem 1.5rem;
+			position: fixed;
+			left: 0;
+			top: 0;
+			height: 100vh;
+			overflow-y: auto;
+			border-right: 1px solid #374151;
+		}
+		nav h2 {
+			font-size: 1.3rem;
+			color: #d97706;
+			margin: 0 0 2rem 0;
+		}
+		nav ul { list-style: none; }
+		nav li { margin: 0.75rem 0; }
+		nav a {
+			color: #9ca3af;
+			text-decoration: none;
+			font-size: 0.95rem;
+			display: block;
+			padding: 0.5rem 0;
+			border-left: 2px solid transparent;
+			padding-left: 1rem;
+			transition: all 0.2s;
+		}
+		nav a:hover, nav a.active {
+			color: #fcd34d;
+			border-left-color: #d97706;
+		}
+
+		/* Main content */
+		main {
+			margin-left: 280px;
+			padding: 3rem 4rem;
+			max-width: 900px;
+		}
+
+		/* Sections */
+		section {
+			margin: 4rem 0;
+			scroll-margin-top: 100px;
+		}
+		section > p:first-of-type { font-size: 1.1rem; color: #e5e7eb; }
+
+		/* Tables */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 2rem 0;
+			background: #1f2937;
+			border: 1px solid #374151;
+		}
+		th {
+			background: #111827;
+			color: #fcd34d;
+			padding: 1rem;
+			text-align: left;
+			border-bottom: 2px solid #d97706;
+			font-weight: 600;
+		}
+		td {
+			padding: 1rem;
+			border-bottom: 1px solid #374151;
+		}
+		tr:hover { background: #111827; }
+
+		/* Process boxes */
+		.process-box {
+			background: #1f2937;
+			border-left: 4px solid #d97706;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.process-box .process-label {
+			display: inline-block;
+			background: #d97706;
+			color: #0f172a;
+			padding: 0.25rem 0.75rem;
+			border-radius: 0.25rem;
+			font-size: 0.8rem;
+			font-weight: 600;
+			margin-bottom: 0.5rem;
+		}
+
+		/* Kill criteria */
+		.kill-box {
+			background: #7c2d12;
+			border-left: 4px solid #ea580c;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.kill-box h4 { color: #fda853; }
+		.kill-box p { color: #fed7aa; }
+
+		/* Code blocks */
+		pre {
+			background: #111827;
+			border: 1px solid #374151;
+			padding: 1.5rem;
+			border-radius: 0.5rem;
+			overflow-x: auto;
+			margin: 1.5rem 0;
+		}
+		pre code {
+			background: none;
+			padding: 0;
+			color: #a78bfa;
+			font-size: 0.85rem;
+		}
+
+		/* CTA */
+		.cta-button {
+			display: inline-block;
+			background: #d97706;
+			color: #0f172a;
+			padding: 1rem 2rem;
+			border-radius: 0.5rem;
+			text-decoration: none;
+			font-weight: 600;
+			margin-top: 1.5rem;
+			transition: background 0.2s;
+		}
+		.cta-button:hover { background: #f59e0b; }
+
+		/* Responsive */
+		@media (max-width: 1024px) {
+			nav { width: 200px; padding: 1.5rem; }
+			main { margin-left: 200px; padding: 2rem; }
+		}
+		@media (max-width: 768px) {
+			.container { flex-direction: column; }
+			nav {
+				width: 100%;
+				height: auto;
+				position: relative;
+				border-right: none;
+				border-bottom: 1px solid #374151;
+				padding: 1rem;
+			}
+			nav h2 { margin-bottom: 0.5rem; }
+			nav ul { display: flex; flex-wrap: wrap; gap: 1rem; }
+			nav li { margin: 0; }
+			nav a { padding: 0.25rem 0.5rem; }
+			main { margin-left: 0; padding: 2rem 1.5rem; }
+			h1 { font-size: 2rem; }
+			h2 { font-size: 1.5rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- Sidebar Navigation -->
+		<nav id="sidebar">
+			<h2>Asset Management</h2>
+			<ul>
+				<li><a href="#context" class="nav-link">Industry Context</a></li>
+				<li><a href="#map" class="nav-link">60/30/10 Map</a></li>
+				<li><a href="#kill" class="nav-link">Risk Kill Criteria</a></li>
+				<li><a href="#architecture" class="nav-link">ICM Architecture</a></li>
+				<li><a href="#pack" class="nav-link">Pack Contents</a></li>
+				<li><a href="#roadmap" class="nav-link">Getting Started</a></li>
+			</ul>
+		</nav>
+
+		<!-- Main Content -->
+		<main>
+			<h1>Asset Management Domain Pack</h1>
+			<p style="color: #9ca3af; font-style: italic; margin-bottom: 3rem;">A regulatory-first coaching pack for asset management firms. Build AI workflows without regulatory exposure.</p>
+
+			<!-- Section 1: Industry Context -->
+			<section id="context">
+				<h2>Industry Context: Why Asset Management Needs This Now</h2>
+				<p>Asset managers operate in a collision zone: regulatory pressure, operational complexity, and competitive margin compression. AI can move the needle on operational efficiency—but only if you avoid the regulatory cliff.</p>
+
+				<h3>The Regulatory Backdrop</h3>
+				<p><strong>FCA Consumer Duty (October 2023)</strong> mandates that your firm acts in retail customers' best interests. This flows into every client communication, every report, every recommendation. A hallucinated fund performance figure isn't a typo—it's a Consumer Duty breach and potential SMCR liability for your senior managers.</p>
+
+				<p><strong>SMCR (Senior Management Certification Regime)</strong> makes named senior managers accountable for decision systems in their remit. If an AI system makes a material error in compliance reporting, your FD or CIO signs the accountability statement. No exceptions, no "the AI did it."</p>
+
+				<p><strong>MiFID II reporting</strong> requires accurate, timely data on client transactions, costs, best execution. AI is great at summarizing—but terrible at getting fund NAV right. Wrong number = regulatory fine + reputational damage.</p>
+
+				<h3>The Operational Reality</h3>
+				<p>Fund managers spend 15-25 hours per week on manual reporting:</p>
+				<ul>
+					<li>Client monthly/quarterly reports (fact sheet + narrative)</li>
+					<li>Regulatory filings (COBS 6.1.5R, Annex IV, performance attribution)</li>
+					<li>Compliance checklists (fund launch, rule change, new client approval)</li>
+					<li>Meeting minutes and trade confirmations</li>
+					<li>Investment commentary and market outlooks</li>
+				</ul>
+				<p>Most of this work is <strong>structured data mapped to fixed templates.</strong> That's AI's sweet spot—but only if you use it in the right layer.</p>
+
+				<h3>The AI Opportunity</h3>
+				<p>Structured outputs from structured data = high 60/30/10 fit. A client report has:</p>
+				<ul>
+					<li>60% deterministic: performance numbers (system of record, no AI)</li>
+					<li>30% rules-based: attribution, risk metrics (apply rules to data)</li>
+					<li>10% narrative: commentary and manager insight (AI draft, human finalize)</li>
+				</ul>
+				<p>If you map your processes correctly, AI handles the 10% without regulatory exposure.</p>
+
+				<h3>The Risk</h3>
+				<p>Hallucination in financial data = regulatory exposure. A fund manager who uses AI to draft client reports is brilliant. A fund manager who uses AI to <em>calculate fund NAV</em> is facing a fine. The difference is understanding your 60/30/10 boundary—and enforcing it in code.</p>
+			</section>
+
+			<!-- Section 2: 60/30/10 Map -->
+			<section id="map">
+				<h2>60/30/10 Map for Asset Management Processes</h2>
+				<p>This table shows 15+ asset management processes and where AI fits. <strong>60% = system of record (no AI). 30% = rules applied to structured data. 10% = AI generation from validated inputs.</strong></p>
+
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>AI Fit</th>
+							<th>Rationale</th>
+							<th>Tool</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Fund NAV Calculation</strong></td>
+							<td>60%</td>
+							<td>Deterministic. System of record. FCA/SMCR sign-off required. No AI.</td>
+							<td>Bloomberg NAV feed → Excel → Board approval</td>
+						</tr>
+						<tr>
+							<td><strong>Trade Confirmation</strong></td>
+							<td>60%</td>
+							<td>Deterministic. Matches settled transaction. Legal record. No AI.</td>
+							<td>Clearstream/Euroclear → PDF template → Client</td>
+						</tr>
+						<tr>
+							<td><strong>Compliance Checklist</strong></td>
+							<td>60%</td>
+							<td>Yes/No rules. Must be auditable. AI adds risk, not value.</td>
+							<td>Structured form → Audit trail → Archive</td>
+						</tr>
+						<tr>
+							<td><strong>Regulatory Filing (COBS 6, Annex IV)</strong></td>
+							<td>60%</td>
+							<td>FCA template. Specific data fields. Human certification. No AI.</td>
+							<td>Data warehouse → XML feed → FCA portal</td>
+						</tr>
+						<tr>
+							<td><strong>Client Report Narrative</strong></td>
+							<td>10%</td>
+							<td>AI drafts from performance data + house style. Human edits + compliance approval.</td>
+							<td>AI (client-reporting agent) + Compliance gate</td>
+						</tr>
+						<tr>
+							<td><strong>Investment Commentary</strong></td>
+							<td>10%</td>
+							<td>AI drafts market analysis from approved sources. Manager reviews + signs off.</td>
+							<td>AI + Subject matter expert</td>
+						</tr>
+						<tr>
+							<td><strong>Marketing Material</strong></td>
+							<td>10%</td>
+							<td>AI drafts pitch for approved funds. Compliance reviews before publication.</td>
+							<td>AI + Compliance gate</td>
+						</tr>
+						<tr>
+							<td><strong>Portfolio Attribution Analysis</strong></td>
+							<td>30%</td>
+							<td>Rules-based logic. Apply Brinson method to holdings. Structured output.</td>
+							<td>Holding data → Attribution rules → Report table</td>
+						</tr>
+						<tr>
+							<td><strong>AML/KYC Risk Scoring</strong></td>
+							<td>30%</td>
+							<td>Rules + signals. Check sanctions, PEPs, transaction patterns. Escalate edge cases to human.</td>
+							<td>Data rules → Scoring engine → Escalation queue</td>
+						</tr>
+						<tr>
+							<td><strong>Manager Due Diligence Summary</strong></td>
+							<td>30%</td>
+							<td>Synthesize data on manager: performance, team, assets, hits/misses. Structured format.</td>
+							<td>External data → Rules → Report</td>
+						</tr>
+						<tr>
+							<td><strong>Client Onboarding Documentation</strong></td>
+							<td>30%</td>
+							<td>Template-driven. Apply client profile rules (asset class, strategy, domicile). Human signs.</td>
+							<td>Client data → Rules → Signed docs</td>
+						</tr>
+						<tr>
+							<td><strong>ESG Scoring Inputs</strong></td>
+							<td>30%</td>
+							<td>Aggregate ESG signals from data providers. Apply scoring rules. Human validates.</td>
+							<td>ESG data feeds → Scoring rules → Review</td>
+						</tr>
+						<tr>
+							<td><strong>Meeting Minutes</strong></td>
+							<td>10%</td>
+							<td>AI transcription + summary from meeting recording. Manager adds decisions + next steps.</td>
+							<td>Whisper API → AI summary → Manager edit</td>
+						</tr>
+						<tr>
+							<td><strong>Client Email Responses</strong></td>
+							<td>10%</td>
+							<td>AI drafts template response. Manager personalizes and signs off.</td>
+							<td>Email context → AI draft → Manager approval</td>
+						</tr>
+						<tr>
+							<td><strong>Research Report Synthesis</strong></td>
+							<td>10%</td>
+							<td>AI summarizes equity research on a company. Analyst adds thesis + conviction.</td>
+							<td>Research PDFs → AI extract → Analyst synthesis</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>How to Read This Map</h3>
+				<p><strong>60% processes:</strong> These are your system of record. No AI. Build audit trails here. Regulatory exposure is high.</p>
+				<p><strong>30% processes:</strong> Rules + data. AI can help aggregate and rank. Always human-gated. Medium regulatory exposure.</p>
+				<p><strong>10% processes:</strong> AI drafts from validated inputs. Always requires human review. Low regulatory exposure if done right.</p>
+				<p><strong>Key rule:</strong> Never chain 10% + 10% (AI output → AI input). Always insert human gate between AI layers.</p>
+			</section>
+
+			<!-- Section 3: Kill Criteria -->
+			<section id="kill">
+				<h2>AI Risk Kill Criteria for Asset Management</h2>
+				<p>These are hard stops. If your workflow hits any of these, AI is not the answer—escalate to human or remove from automation scope.</p>
+
+				<div class="kill-box">
+					<h4>1. Trading Decisions</h4>
+					<p><strong>Rule:</strong> Never use AI to generate buy/sell signals or trade execution logic.</p>
+					<p><strong>Regulation:</strong> MiFID II (Article 16, best execution), SMCR (senior manager accountability for trading).</p>
+					<p><strong>Consequence:</strong> If an AI system makes a material trading decision and it goes wrong, your PM and FCA-regulated manager are personally liable. The firm faces fines for best execution failure.</p>
+					<p><strong>What to do:</strong> AI can summarize research or flag opportunities. Humans make the trade. Period.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>2. Fund Valuation / NAV</h4>
+					<p><strong>Rule:</strong> Never use AI to calculate or adjust fund NAV.</p>
+					<p><strong>Regulation:</strong> FCA COBS 6.3.5R (NAV calculation), SMCR (FD sign-off on NAV accuracy).</p>
+					<p><strong>Consequence:</strong> Incorrect NAV = redemption/subscription at wrong price = client loss + FCA fine + potential fraud investigation if pattern continues.</p>
+					<p><strong>What to do:</strong> NAV comes from system of record (custodian/Bloomberg). AI can draft <em>commentary about NAV movements</em>, not the NAV itself.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>3. FCA-Regulated Advice</h4>
+					<p><strong>Rule:</strong> Never use AI to generate fund recommendations to retail clients.</p>
+					<p><strong>Regulation:</strong> FCA Consumer Duty (Oct 2023), COBS 9 (suitability). SMCR makes your compliance officer or advisory manager liable.</p>
+					<p><strong>Consequence:</strong> If a retail client loses money based on an AI-generated recommendation you didn't verify, you face complaint + ombudsman escalation + regulatory fine.</p>
+					<p><strong>What to do:</strong> AI can draft <em>information</em> (fund fact sheet). Humans deliver <em>advice</em> (suitability assessment).</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>4. PII in Prompts</h4>
+					<p><strong>Rule:</strong> Never send personally identifiable information (client names, account numbers, portfolio holdings) to external AI APIs.</p>
+					<p><strong>Regulation:</strong> GDPR (Article 32, data security), SMCR (data protection officer accountability).</p>
+					<p><strong>Consequence:</strong> Client PII in a prompt = you've transmitted regulated data to a third party. If that data is breached, you face GDPR fine + data protection investigation.</p>
+					<p><strong>What to do:</strong> Use anonymized data, hash client IDs, or run AI on-premise (e.g., Claude on your infrastructure via API deployment).</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>5. Cross-Fund Data</h4>
+					<p><strong>Rule:</strong> Never mix data across funds (Fund A holdings → AI prompt → Fund B insight).</p>
+					<p><strong>Regulation:</strong> Ring-fencing (financial crime prevention), fund regulatory separation.</p>
+					<p><strong>Consequence:</strong> Accidentally disclosing Fund A holdings to Fund B stakeholders = insider trading risk + FCA breach.</p>
+					<p><strong>What to do:</strong> Isolate each fund's AI context. Build separate prompts per fund. Use data access controls at the database level.</p>
+				</div>
+
+				<h3>How to Use This Checklist</h3>
+				<p>Before implementing any AI workflow in asset management, ask:</p>
+				<ul>
+					<li>Does this touch trading or investment decisions? → Kill it.</li>
+					<li>Does this calculate NAV or regulatory filing data? → Kill it.</li>
+					<li>Does this generate regulated advice? → Kill it.</li>
+					<li>Does this access PII or cross-fund data without controls? → Kill it.</li>
+				</ul>
+				<p>If none of these hit, you likely have a green light. But get compliance sign-off in writing before deploying.</p>
+			</section>
+
+			<!-- Section 4: ICM Architecture -->
+			<section id="architecture">
+				<h2>ICM Architecture for Asset Management</h2>
+				<p>Here's how to build a proper staged pipeline for your highest-value use case: <strong>client reporting.</strong> This architecture scales to other 10% and 30% processes.</p>
+
+				<h3>The Pipeline: 4 Stages</h3>
+				<p>Client reporting is your MVP. A fund manager wants to send a 3-4 page monthly report. Today it takes 4 hours (data cleanup, commentary, formatting). With this pipeline, it takes 45 minutes (1 hour if compliance is slow).</p>
+
+				<div class="process-box">
+					<div class="process-label">Stage 0: Ingest</div>
+					<h4>Load and Validate Input</h4>
+					<p><strong>What goes in:</strong></p>
+					<ul>
+						<li>Fund performance data (CSV: date, NAV, return, YTD return)</li>
+						<li>Client profile (domicile, asset class, benchmark)</li>
+						<li>Approved disclaimer text (from compliance library)</li>
+						<li>House style guide (logo, fonts, color, tone)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Check file format (CSV headers match spec)</li>
+						<li>Validate NAV figures against Bloomberg (no deviation >0.01%)</li>
+						<li>Verify client exists in CRM</li>
+						<li>Confirm disclaimer is FCA-approved version</li>
+					</ul>
+					<p><strong>Output:</strong> Validated JSON with green light to proceed.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 1: Enrich</div>
+					<h4>Add Context and Signals</h4>
+					<p><strong>What gets added:</strong></p>
+					<ul>
+						<li>Attribution analysis (which positions drove return)</li>
+						<li>Market context (approved market commentary from reference files only—never external APIs)</li>
+						<li>Risk metrics (volatility, Sharpe, max drawdown)</li>
+						<li>Peer comparison (if fund is top/bottom quartile vs. benchmark)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Apply Brinson attribution rules to holdings (30% process)</li>
+						<li>Load approved market commentary from ref/market_commentary.md</li>
+						<li>Calculate risk metrics from price history</li>
+						<li>Rank vs. peer universe (from internal data only)</li>
+					</ul>
+					<p><strong>Output:</strong> Enriched JSON with signals ready for narrative generation.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 2: Draft</div>
+					<h4>AI Generates Narrative</h4>
+					<p><strong>What the AI does:</strong></p>
+					<ul>
+						<li>Takes enriched data (NAV, attribution, risk metrics)</li>
+						<li>Generates client-facing narrative (2-3 paragraphs)</li>
+						<li>Uses house style guide (tone, length, complexity)</li>
+						<li>Never invents facts. Summarizes only validated data.</li>
+					</ul>
+					<p><strong>Prompt example:</strong></p>
+					<pre><code>Generate a monthly commentary for a £50m equity fund
+client report. Use these facts only:
+- Return YTD: +8.2% (vs benchmark +7.1%)
+- Top contributor: Technology (Apple +3%, MSFT +2.5%)
+- Performance driver: Overweight growth, market rally
+- Risk: Volatility 12.3% (vs peer avg 11.8%)
+
+Style: Professional but accessible. 3 paragraphs max.
+Tone: Confident but realistic. No superlatives.
+Output: Plain text, no formatting.</code></pre>
+					<p><strong>Output:</strong> Draft narrative (human review required before sending).</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 3: Compliance Gate</div>
+					<h4>Human Review and Sign-Off</h4>
+					<p><strong>Who reviews:</strong> Compliance officer or PM (fund manager).</p>
+					<p><strong>What they check:</strong></p>
+					<ul>
+						<li>Fact-check: Is every statement backed by data?</li>
+						<li>Regulatory: Does narrative violate FCA Consumer Duty?</li>
+						<li>Tone: Is this consistent with fund strategy?</li>
+						<li>Approval: Does a senior person sign off before sending?</li>
+					</ul>
+					<p><strong>Audit trail:</strong> Log who reviewed, when, what changes were made, who approved.</p>
+					<p><strong>Output:</strong> Signed report ready to mail.</p>
+				</div>
+
+				<h3>Folder Structure</h3>
+				<pre><code>client-reporting-agent/
+├─ CLAUDE.md
+├─ stages/
+│  ├─ 00_ingest/
+│  │  ├─ README.md
+│  │  └─ ingest.py
+│  ├─ 01_enrich/
+│  │  ├─ README.md
+│  │  └─ enrich.py
+│  ├─ 02_draft/
+│  │  ├─ README.md
+│  │  └─ draft.py
+│  └─ 03_compliance/
+│     ├─ README.md
+│     └─ compliance.py
+├─ ref/
+│  ├─ fund_data_schema.md
+│  ├─ market_commentary.md
+│  ├─ house_style_guide.md
+│  └─ approved_disclaimers.md
+├─ demo/
+│  ├─ demo_input.json
+│  └─ demo_output.json
+├─ runs/
+│  └─ (audit trail, auto-generated)
+└─ agent.py</code></pre>
+
+				<h3>Example CLAUDE.md for Client Reporting Agent</h3>
+				<pre><code># Client Reporting Agent
+
+## Persona
+You are a compliance-first reporting assistant for asset management firms.
+7+ years FS domain knowledge. You draft client reports from validated data,
+never invent facts, and always escalate uncertainty.
+
+## Stage
+03: Report (final stage before human gate)
+
+## Reference
+See ref/house_style_guide.md for tone + format
+See ref/fund_data_schema.md for NAV validation rules
+See ref/approved_disclaimers.md for FCA-compliant language
+
+## Constraints
+- NEVER access external APIs or PII
+- NEVER use market data outside ref/market_commentary.md
+- NEVER generate trading recommendations
+- NEVER output fund NAV (system of record only)
+- If unsure whether a statement is factual, flag it for compliance review
+- Always cite data sources (NAV from Bloomberg, attribution from calculation engine)
+- Maximum 3 paragraphs per report section
+- Audience: retail clients (UK domicile, varied financial literacy)
+
+## Success Criteria
+- Zero fact errors (validated by compliance gate)
+- 45-min turnaround (vs 4 hours manual)
+- 95%+ client satisfaction (readability score >80)
+- 100% regulatory compliance (audit trail perfect)</code></pre>
+			</section>
+
+			<!-- Section 5: Pack Contents -->
+			<section id="pack">
+				<h2>Domain Pack Contents</h2>
+				<p>Here's what you get when you purchase the Asset Management Domain Pack (£5-10k depending on scope). This is your implementation roadmap and reference library.</p>
+
+				<h3>1. Process Map (Interactive Spreadsheet)</h3>
+				<p>The 60/30/10 table above, plus 5 more asset management workflows (fund launch, rule change approval, ESG integration, hedge fund collateral, UCITS/AIFMD filing). 20 processes total. Color-coded by AI fit. Editable by you to add custom workflows.</p>
+
+				<h3>2. Client Reporting Agent (Production-Ready Code)</h3>
+				<p>The full folder structure above. Python 3.10+. All 4 stages implemented:</p>
+				<ul>
+					<li><code>ingest.py</code>: Validate NAV, client profile, disclaimers</li>
+					<li><code>enrich.py</code>: Attribution, risk metrics, peer rank</li>
+					<li><code>draft.py</code>: Claude API call to generate narrative</li>
+					<li><code>compliance.py</code>: Gate output, log audit trail, require sign-off</li>
+				</ul>
+				<p>Runs offline in demo mode (no API keys). Works with your internal data via CSV upload.</p>
+
+				<h3>3. Compliance Gate Checklist</h3>
+				<p>PDF/Word template. Use this every time before sending a report:</p>
+				<ul>
+					<li>Fact-check: Cross-reference every number to Bloomberg/system of record</li>
+					<li>Regulatory: Is this consistent with FCA Consumer Duty?</li>
+					<li>Tone: Does this match fund strategy and house style?</li>
+					<li>Sign-off: Who approved this and when?</li>
+					<li>Audit: Log the approval decision</li>
+				</ul>
+
+				<h3>4. 5 Approved Prompt Templates</h3>
+				<p>Copy-paste prompts for your most common use cases:</p>
+				<ul>
+					<li><strong>Meeting Summary:</strong> "Summarize this client call (audio transcript) with action items. Exclude client names and holdings."</li>
+					<li><strong>Client Email:</strong> "Draft an email response to this client query about fund performance. Use data from [file]. Keep to 3 paragraphs."</li>
+					<li><strong>Investment Commentary:</strong> "Write monthly outlook for [fund] using approved sources. Focus on top 3 risks."</li>
+					<li><strong>Due Diligence Brief:</strong> "Summarize this manager's track record, team, AUM. 1 page max. Flag any red flags."</li>
+					<li><strong>ESG Summary:</strong> "Aggregate ESG scores from [data feed] and explain why top 5 holdings score highest."</li>
+				</ul>
+
+				<h3>5. SMCR Logging Template</h3>
+				<p>JSON schema for audit trail. Every time you run the agent, log:</p>
+				<pre><code>{
+  "run_id": "client-report_20260417_140322",
+  "stage": "03_compliance",
+  "timestamp": "2026-04-17T14:03:22Z",
+  "triggered_by": "PM_Alice_Smith",
+  "fund": "Global Growth £50m",
+  "action": "approved_and_sent",
+  "who_signed_off": "Alice_Smith",
+  "what_changed": "None (AI draft approved as-is)",
+  "why_decision": "Performance narrative accurate, risk disclosure compliant",
+  "confidence_score": 0.98,
+  "errors_or_flags": [],
+  "recipient": "client@acme.com",
+  "sent_time": "2026-04-17T14:15:00Z"
+}</code></pre>
+				<p>This log is your FCA inspection evidence. Keep it for 7+ years.</p>
+
+				<h3>6. Kill Criteria Reference Card</h3>
+				<p>Print and pin to the wall. Laminate it. Use it in standup meetings. This is your "no" list.</p>
+
+				<h3>What's NOT Included</h3>
+				<p>This pack does <strong>not</strong> include:</p>
+				<ul>
+					<li>Your internal data connectors (Bloomberg API, custodian feeds). You integrate those.</li>
+					<li>Your compliance library (disclaimers, house style). You provide those.</li>
+					<li>Custom fund workflows (hedge fund collateral, illiquid assets). Scope that separately.</li>
+					<li>Live API keys or cloud setup. You manage infrastructure.</li>
+				</ul>
+			</section>
+
+			<!-- Section 6: Getting Started -->
+			<section id="roadmap">
+				<h2>Getting Started: 2-Week Implementation</h2>
+				<p>You've bought the domain pack. Here's how to go live in 14 days.</p>
+
+				<h3>Week 1: Foundation</h3>
+				<h4>Monday: Map Your Processes</h4>
+				<ul>
+					<li>Take the 20-process map from the pack.</li>
+					<li>Add 5-10 processes unique to your firm (hedge fund workflows, private markets, etc.).</li>
+					<li>Mark each as 60/30/10.</li>
+					<li>Identify top 3 candidates for AI (highest time sink, lowest regulatory risk).</li>
+				</ul>
+
+				<h4>Tuesday-Wednesday: Set Up Context Files</h4>
+				<ul>
+					<li>Create <code>ref/</code> folder in client-reporting-agent/</li>
+					<li>Copy your house style guide (fonts, tone, length)</li>
+					<li>Copy 3 months of approved market commentary (source: your research team)</li>
+					<li>Copy approved disclaimers from compliance library</li>
+					<li>Create fund_data_schema.md (your CSV format for fund data)</li>
+				</ul>
+
+				<h4>Thursday: Compliance Approval</h4>
+				<ul>
+					<li>Walk through the 60/30/10 map with your compliance officer.</li>
+					<li>Get sign-off on client reporting as an MVP (10% process).</li>
+					<li>Get approval on kill criteria checklist.</li>
+					<li>Agree on audit logging frequency and storage.</li>
+				</ul>
+
+				<h4>Friday: Demo Run</h4>
+				<ul>
+					<li>Run the agent in demo mode using demo_input.json (sample fund data provided in pack).</li>
+					<li>Review output with your PM. Does the narrative sound right?</li>
+					<li>Walk through compliance gate (Stage 3).</li>
+					<li>Test audit logging.</li>
+				</ul>
+
+				<h3>Week 2: Validation and Launch</h3>
+				<h4>Monday: Live Data Integration</h4>
+				<ul>
+					<li>Export your latest fund report data to CSV.</li>
+					<li>Upload to ingest.py. Does validation pass?</li>
+					<li>If data errors: fix your CSV or update validation rules.</li>
+					<li>Run enrichment stage. Check risk metrics and attribution.</li>
+				</ul>
+
+				<h4>Tuesday: AI Draft (Stage 2)</h4>
+				<ul>
+					<li>Run draft stage with real fund data.</li>
+					<li>Review AI-generated narrative. Red-flag any hallucinations.</li>
+					<li>If issues: refine your prompt. Re-run.</li>
+					<li>Iteratively improve until narrative is 95% ready.</li>
+				</ul>
+
+				<h4>Wednesday: Compliance Gate (Stage 3)</h4>
+				<ul>
+					<li>Walk the narrative through compliance checklist.</li>
+					<li>Compliance officer: fact-check every number against Bloomberg.</li>
+					<li>Make final edits (tone, regulatory language).</li>
+					<li>Sign off. Audit log the decision.</li>
+				</ul>
+
+				<h4>Thursday-Friday: Soft Launch</h4>
+				<ul>
+					<li>Send report to 2-3 trusted clients (announce: "New format, feedback welcome").</li>
+					<li>Measure: turnaround time vs. manual (target: 45 min), client satisfaction.</li>
+					<li>Iterate based on feedback.</li>
+					<li>By Friday EOD: ready for scaled rollout.</li>
+				</ul>
+
+				<h3>Success Criteria</h3>
+				<p>You've succeeded if:</p>
+				<ul>
+					<li><strong>Time saved:</strong> 2+ hours per manager per week (vs 4 hours manual)</li>
+					<li><strong>Zero regulatory incidents:</strong> Compliance approves every draft</li>
+					<li><strong>Audit trail:</strong> Every report logged with who approved it and why</li>
+					<li><strong>Client feedback:</strong> Readability score >80% (use SurveySparrow or similar)</li>
+					<li><strong>Scaling:</strong> By Week 4, running on all funds</li>
+				</ul>
+
+				<h3>Next Steps After Launch</h3>
+				<p>Once client reporting is live:</p>
+				<ul>
+					<li><strong>Week 3-4:</strong> Roll out to all 20 funds. Train your team.</li>
+					<li><strong>Month 2:</strong> Add second 10% process (investment commentary or meeting summary).</li>
+					<li><strong>Month 3:</strong> Add 30% process (AML/KYC scoring or attribution).</li>
+					<li><strong>Month 6:</strong> Full suite live. Document ROI and reputational wins.</li>
+				</ul>
+
+				<a href="#" class="cta-button">Schedule Implementation Call</a>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- Navigation Script -->
+	<script>
+		const navLinks = document.querySelectorAll('.nav-link');
+		window.addEventListener('scroll', () => {
+			let current = '';
+			const sections = document.querySelectorAll('section');
+			sections.forEach(section => {
+				const sectionTop = section.offsetTop;
+				if (pageYOffset >= sectionTop - 100) {
+					current = section.getAttribute('id');
+				}
+			});
+			navLinks.forEach(link => {
+				link.classList.remove('active');
+				if (link.getAttribute('href') === `#${current}`) {
+					link.classList.add('active');
+				}
+			});
+		});
+	</script>
+</body>
+</html>

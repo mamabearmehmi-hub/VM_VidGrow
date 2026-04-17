@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-04-17T14:02:46.296339",
+  "stage": "02_score",
+  "run_id": "20260417_140246",
+  "result": {
+    "success": true,
+    "documents": [
+      {
+        "file_path": "demo/sample_invoice_001.txt",
+        "file_name": "sample_invoice_001.txt",
+        "file_size_kb": 1.1865234375,
+        "file_hash": "c830d0a3eb8305f013bcb0dcbb58cec6fd482c2dc7dd5635c60cc2ccf50ac5c0",
+        "file_type": "TXT",
+        "raw_content": null,
+        "extracted_data": {
+          "vendor": "Chilled Foods Ltd",
+          "invoice_date": "2026-04-15",
+          "invoice_number": "INV-20260415-001",
+          "items": [
+            {
+              "name": "Chicken Breast",
+              "quantity": 10,
+              "unit": "lbs",
+              "unit_price": 8.5,
+              "total_price": 85.0,
+              "canonical_name": "Chicken Breast",
+              "canonical_id": "SKU_001",
+              "match_confidence": 1.0,
+              "needs_human_review": false
+            },
+            {
+              "name": "Lettuce Ice",
+              "quantity": 5,
+              "unit": "head",
+              "unit_price": 1.2,
+              "total_price": 6.0,
+              "canonical_name": "Lettuce Ice",
+              "canonical_id": null,
+              "match_confidence": 0.0,
+              "needs_human_review": true
+            },
+            {
+              "name": "Cheese Cheddar",
+              "quantity": 3,
+              "unit": "lbs",
+              "unit_price": 6.8,
+              "total_price": 20.4,
+              "canonical_name": "Cheese, Cheddar",
+              "canonical_id": "SKU_004",
+              "match_confidence": 0.9655172413793104,
+              "needs_human_review": false
+            }
+          ],
+          "total_amount": 111.4,
+          "currency": "GBP",
+          "vendor_canonical": "Chilled Foods Ltd"
+        },
+        "enrichment_timestamp": "2026-04-17T14:02:46.293282",
+        "enrichment_success": true,
+        "invoice_hash": "57a1fde23df0f86f2d0126a4cb71ea42d9385a797f20fe4310d73d2441cc4b68",
+        "anomalies": [],
+        "quality_score": 0.1,
+        "requires_human_review": false,
+        "approval_status": "approve",
+        "scored_timestamp": "2026-04-17T14:02:46.295264"
+      },
+      {
+        "file_path": "demo/sample_invoice_002.txt",
+        "file_name": "sample_invoice_002.txt",
+        "file_size_kb": 1.2333984375,
+        "file_hash": "3f6bc0ad5527991716e87ebcd21c50ca5fdd3de66658724489394a187551ab2c",
+        "file_type": "TXT",
+        "raw_content": null,
+        "extracted_data": {
+          "vendor": "Chilled Foods Ltd",
+          "invoice_date": "2026-04-15",
+          "invoice_number": "INV-20260415-001",
+          "items": [
+            {
+              "name": "Chicken Breast",
+              "quantity": 10,
+              "unit": "lbs",
+              "unit_price": 8.5,
+              "total_price": 85.0,
+              "canonical_name": "Chicken Breast",
+              "canonical_id": "SKU_001",
+              "match_confidence": 1.0,
+              "needs_human_review": false
+            },
+            {
+              "name": "Lettuce Ice",
+              "quantity": 5,
+              "unit": "head",
+              "unit_price": 1.2,
+              "total_price": 6.0,
+              "canonical_name": "Lettuce Ice",
+              "canonical_id": null,
+              "match_confidence": 0.0,
+              "needs_human_review": true
+            },
+            {
+              "name": "Cheese Cheddar",
+              "quantity": 3,
+              "unit": "lbs",
+              "unit_price": 6.8,
+              "total_price": 20.4,
+              "canonical_name": "Cheese, Cheddar",
+              "canonical_id": "SKU_004",
+              "match_confidence": 0.9655172413793104,
+              "needs_human_review": false
+            }
+          ],
+          "total_amount": 111.4,
+          "currency": "GBP",
+          "vendor_canonical": "Chilled Foods Ltd"
+        },
+        "enrichment_timestamp": "2026-04-17T14:02:46.293559",
+        "enrichment_success": true,
+        "invoice_hash": "57a1fde23df0f86f2d0126a4cb71ea42d9385a797f20fe4310d73d2441cc4b68",
+        "anomalies": [],
+        "quality_score": 0.1,
+        "requires_human_review": false,
+        "approval_status": "approve",
+        "scored_timestamp": "2026-04-17T14:02:46.295273"
+      }
+    ],
+    "processed_count": 2,
+    "duplicates_detected": 0,
+    "duplicate_details": [],
+    "anomalies_detected": 0
+  }
+}

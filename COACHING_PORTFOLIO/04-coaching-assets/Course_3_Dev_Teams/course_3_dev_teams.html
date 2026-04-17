@@ -1,0 +1,1984 @@
+<!--
+name: MWP/ICM Agent Architecture (Dev Teams)
+type: lesson
+version: 1.0
+status: promoted
+audience: [Dev]
+industry: [all]
+level: [intermediate, advanced]
+provenance: created/2026-04-17 (grounded Van Clief & McDermott 2026)
+owner: V
+layer: 04-coaching-assets
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 3: MWP/ICM Agent Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-code: #0d1117;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --accent-red: #ef4444;
+            --border: #30363d;
+            --code-string: #79c0ff;
+            --code-keyword: #ff7b72;
+            --code-function: #79c0ff;
+            --code-class: #7ee787;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 60px 0;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .meta-item {
+            border-left: 2px solid var(--accent-blue);
+            padding-left: 12px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .meta-item p {
+            color: var(--text-secondary);
+        }
+
+        .intro-text {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--bg-card);
+            border-left: 3px solid var(--accent-orange);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(13, 17, 23, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+            z-index: 100;
+            margin: 40px 0;
+        }
+
+        nav .container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        /* Module */
+        .module {
+            margin-bottom: 80px;
+            scroll-margin-top: 80px;
+        }
+
+        .module-header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .module-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .module h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-level-intermediate {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-level-advanced {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-time {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .module-content {
+            margin-top: 20px;
+        }
+
+        .module p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .module ul, .module ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .module li {
+            margin-bottom: 8px;
+        }
+
+        .module strong {
+            color: var(--text-primary);
+        }
+
+        /* Code blocks */
+        .code-block {
+            background-color: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: var(--text-primary);
+        }
+
+        .kw { color: var(--code-keyword); font-weight: 600; }
+        .str { color: var(--code-string); }
+        .fn { color: var(--code-function); }
+        .cls { color: var(--code-class); }
+        .cmt { color: var(--text-secondary); font-style: italic; }
+        .num { color: var(--accent-orange); }
+
+        /* Info boxes */
+        .info-box {
+            background-color: var(--bg-card);
+            border-left: 3px solid var(--accent-blue);
+            padding: 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .info-box.warning {
+            border-left-color: var(--accent-orange);
+            background-color: rgba(249, 115, 22, 0.05);
+        }
+
+        .info-box.success {
+            border-left-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        .info-box strong {
+            color: var(--text-primary);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: var(--bg-card);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        /* Diagram */
+        .diagram {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 6px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+            overflow-x: auto;
+        }
+
+        .diagram-label {
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            margin-top: 80px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .footer-nav {
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Complexity indicator */
+        .complexity {
+            display: inline-block;
+            width: 120px;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .complexity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-red));
+            border-radius: 3px;
+        }
+
+        .intermediate .complexity-fill { width: 40%; }
+        .advanced .complexity-fill { width: 70%; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .meta {
+                grid-template-columns: 1fr;
+            }
+
+            .module-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .module-number {
+                font-size: 2rem;
+            }
+
+            .module h2 {
+                font-size: 1.5rem;
+            }
+
+            nav .container {
+                gap: 15px;
+            }
+
+            .code-block {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Smooth animations */
+        .module {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>COURSE 3: MWP/ICM Agent Architecture</h1>
+            <div class="meta">
+                <div class="meta-item">
+                    <strong>Audience</strong>
+                    <p>Software Engineers, AI/ML Engineers, DevOps</p>
+                </div>
+                <div class="meta-item">
+                    <strong>Level</strong>
+                    <p>Intermediate → Advanced</p>
+                </div>
+                <div class="meta-item">
+                    <strong>Duration</strong>
+                    <p>10 modules, ~16 hours total</p>
+                </div>
+                <div class="meta-item">
+                    <strong>Format</strong>
+                    <p>4-day intensive or self-paced</p>
+                </div>
+            </div>
+            <div class="intro-text">
+                <strong>The Engineering Manual.</strong> Not theory — production patterns from 10 deployed agents across healthcare and financial services. You'll learn the Model Workspace Protocol, the Unix philosophy applied to AI, and how to architect agents that scale, cost less, and stay auditable.
+            </div>
+        </header>
+
+        <nav>
+            <div class="container">
+                <a href="#module-1">Module 1</a>
+                <a href="#module-2">Module 2</a>
+                <a href="#module-3">Module 3</a>
+                <a href="#module-4">Module 4</a>
+                <a href="#module-5">Module 5</a>
+                <a href="#module-6">Module 6</a>
+                <a href="#module-7">Module 7</a>
+                <a href="#module-8">Module 8</a>
+                <a href="#module-9">Module 9</a>
+                <a href="#module-10">Module 10</a>
+            </div>
+        </nav>
+
+        <!-- MODULE 1 -->
+        <section id="module-1" class="module">
+            <div class="module-header">
+                <div class="module-number">1</div>
+                <div>
+                    <h2>Why Prompts Fail at Scale</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-intermediate">Intermediate</span>
+                        <span class="badge badge-time">~90 min</span>
+                        <div style="display: inline-block;" class="intermediate">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-content">
+                <p>The monolithic prompt is the single greatest source of AI failures in production. When you cram 42,000+ tokens into one prompt, you trade away auditability, cost control, and reproducibility. This module shows why, with real numbers from deployed systems.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Monolithic Anti-Pattern</h3>
+                <p>A typical production agent today looks like this:</p>
+
+                <div class="code-block"><code><span class="cmt"># monolithic_agent.py</span>
+<span class="kw">import</span> anthropic
+
+system_prompt = <span class="str">"""
+You are a financial compliance officer with 15+ years in regulatory affairs.
+Your job is to review loan applications and flag regulatory violations...
+
+[15 pages of rules, examples, edge cases, client-specific templates,
+compliance frameworks, GDPR requirements, FCA guidelines, audit standards,
+historical precedents, risk matrices, approval workflows, escalation paths...]
+"""</span> <span class="cmt"># 42,000 tokens</span>
+
+response = client.messages.create(
+    model=<span class="str">"claude-opus"</span>,
+    max_tokens=<span class="num">2000</span>,
+    system=system_prompt,
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: application_data}]
+)
+</code></div>
+
+                <p><strong>The problems:</strong></p>
+                <ul>
+                    <li><strong>Non-determinism:</strong> The model searches 42,000 tokens to find the 500 tokens it actually needs. Sometimes it finds them. Sometimes it hallucinates different rules.</li>
+                    <li><strong>Zero auditability:</strong> When a decision is wrong, you have no idea which part of the 42,000-token prompt caused it. Was it the FCA section? The client-specific rules? The edge case examples?</li>
+                    <li><strong>Token cost explosion:</strong> Every request carries the full 42,000 tokens. At scale, this becomes catastrophic.</li>
+                    <li><strong>Context overflow:</strong> The model only has 200,000 tokens total. A 42,000-token prompt leaves 158,000 tokens for actual work. That's wasteful.</li>
+                    <li><strong>Debugging hell:</strong> Want to fix one rule? You edit the monolith, retrain the cache, hope nothing breaks. Risk is distributed across the entire system.</li>
+                </ul>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Cost Math at Scale</h3>
+                <p>Let's say you run this agent 1,000 times per day (typical for loan processing):</p>
+
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Value</th>
+                        <th>Monthly Cost</th>
+                    </tr>
+                    <tr>
+                        <td>Prompt size</td>
+                        <td>42,000 tokens</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Model price</td>
+                        <td>$0.015 per 1K input tokens</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Daily requests</td>
+                        <td>1,000</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Calculation</strong></td>
+                        <td>42 × 0.015 × 1,000 × 30</td>
+                        <td><strong>$18,900</strong></td>
+                    </tr>
+                </table>
+
+                <div class="info-box warning">
+                    <strong>⚠️ That's $630 per day.</strong> For a 1,000-request-per-day system. This doesn't scale.
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Shift: From Prompt Engineering to Context Engineering</h3>
+                <p>Andrej Karpathy's 2025 observation applies here: <strong>"We're done with prompt engineering. Now we're doing systems engineering."</strong></p>
+
+                <p>The solution is to stop fitting everything into one prompt. Instead:</p>
+                <ol>
+                    <li><strong>Separate concerns.</strong> Ingest, enrich, score, report — four separate contexts, not one.</li>
+                    <li><strong>Load only what's needed.</strong> When you're validating a loan application (ingest), you don't load the FCA framework (report stage). Load it when you need it.</li>
+                    <li><strong>Cache intermediate outputs.</strong> After ingest, you have structured data. Enrich stage doesn't re-parse it — it uses the cached output.</li>
+                    <li><strong>Make decisions auditable.</strong> Each stage logs its reasoning. When something fails, you know exactly where.</li>
+                </ol>
+
+                <div class="info-box success">
+                    <strong>✓ Result:</strong> Same quality, 70% lower cost, 100% auditable, 50x easier to debug.
+                </div>
+
+                <p>That's the shift. Not smarter prompts. Smarter architecture.</p>
+            </div>
+        </section>
+
+        <!-- MODULE 2 -->
+        <section id="module-2" class="module">
+            <div class="module-header">
+                <div class="module-number">2</div>
+                <div>
+                    <h2>The Unix Philosophy Applied to AI</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-intermediate">Intermediate</span>
+                        <span class="badge badge-time">~120 min</span>
+                        <div style="display: inline-block;" class="intermediate">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-content">
+                <p>The Model Workspace Protocol isn't new — it's Unix principles applied to AI. Let's trace the lineage.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Pipe-and-Filter Pattern (McIlroy, 1978)</h3>
+                <p>Doug McIlroy's Unix philosophy: "Write programs that do one thing and do it well. Make them work together."</p>
+
+                <div class="code-block"><code><span class="cmt"># Unix shell (1978)</span>
+cat data.txt | grep pattern | sort | uniq | wc -l
+
+<span class="cmt"># Each program:</span>
+<span class="cmt"># - reads from stdin</span>
+<span class="cmt"># - does one job</span>
+<span class="cmt"># - writes to stdout</span>
+<span class="cmt"># - passes to the next program</span>
+</code></div>
+
+                <p><strong>How MWP uses this:</strong></p>
+                <div class="code-block"><code><span class="cmt"># MWP pipeline (2026)</span>
+ingest(raw_data)          <span class="cmt"># Parse, validate, normalize</span>
+  → output_1.json
+
+enrich(output_1.json)     <span class="cmt"># Add signals, context</span>
+  → output_2.json
+
+score(output_2.json)      <span class="cmt"># Apply rules, rank</span>
+  → output_3.json
+
+report(output_3.json)     <span class="cmt"># Format, audit trail</span>
+  → final_output.json
+
+<span class="cmt"># Each stage is independent.</span>
+<span class="cmt"># Each reads from the previous.</span>
+<span class="cmt"># Each writes deterministic output.</span>
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Dependency Graph (Feldman's Make, 1979)</h3>
+                <p>Stuart Feldman's Make: don't rebuild everything. Track dependencies, rebuild only what changed.</p>
+
+                <div class="code-block"><code><span class="cmt"># Makefile (1979)</span>
+target: dependency1 dependency2
+	command to build target
+
+<span class="cmt"># Make checks: has dependency1 changed since target was built?</span>
+<span class="cmt"># If yes, rebuild target. If no, skip it.</span>
+
+<span class="cmt"># MWP equivalent:</span>
+<span class="cmt"># Input file hasn't changed → ingest() output is cached.</span>
+<span class="cmt"># Ingest output hasn't changed → enrich() output is cached.</span>
+<span class="cmt"># Only re-run stages when their inputs change.</span>
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Information Hiding (Parnas Modules, 1972)</h3>
+                <p>David Parnas: modules hide implementation details. Each module exposes only what's necessary.</p>
+
+                <div class="code-block"><code><span class="cmt"># Parnas module interface</span>
+<span class="cmt"># Input: know only what goes in</span>
+<span class="cmt"># Implementation: hidden</span>
+<span class="cmt"># Output: know only what comes out</span>
+
+<span class="cmt"># MWP equivalent:</span>
+
+<span class="cmt"># Stage 1 (Ingest) exposes:</span>
+<span class="cmt">#   - Input schema (raw_data structure)</span>
+<span class="cmt">#   - Output schema (parsed records)</span>
+<span class="cmt">#   - Nothing about how parsing works</span>
+
+<span class="cmt"># Stage 2 (Enrich) only sees:</span>
+<span class="cmt">#   - Stage 1's output</span>
+<span class="cmt">#   - Stage 2's own CONTEXT.md (not Stage 1's)</span>
+<span class="cmt">#   - Not Stage 1's implementation, logs, or internal state</span>
+</code></div>
+
+                <div class="info-box">
+                    <strong>Why this matters:</strong> You can rewrite the ingest stage completely, and the enrich stage doesn't care. It only cares about the output schema. This is how systems stay maintainable at scale.
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Principle: Composition Over Integration</h3>
+                <p>Unix apps are small, single-purpose, and composable. They don't grow monolithic. They stay modular. When you apply this to AI:</p>
+                <ul>
+                    <li>Ingest stage: deterministic (no AI needed). Validates and normalizes.</li>
+                    <li>Enrich stage: light AI. Adds context signals.</li>
+                    <li>Score stage: decision AI. Applies rules and ranks.</li>
+                    <li>Report stage: deterministic (no AI). Formats for human consumption.</li>
+                </ul>
+
+                <p>The result: predictable cost, auditable decisions, easy to debug, easy to maintain.</p>
+            </div>
+        </section>
+
+        <!-- MODULE 3 -->
+        <section id="module-3" class="module">
+            <div class="module-header">
+                <div class="module-number">3</div>
+                <div>
+                    <h2>The 5-Layer Context Hierarchy</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-intermediate">Intermediate</span>
+                        <span class="badge badge-time">~100 min</span>
+                        <div style="display: inline-block;" class="intermediate">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-content">
+                <p>Instead of one 42,000-token prompt, MWP distributes context across five layers. Each layer serves a specific purpose, and each layer is loaded only when needed.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layer 0: Global CLAUDE.md (Agent Identity)</h3>
+                <p>The constitution of your agent. Who is it? What can it do? What won't it do? ~2,000 tokens.</p>
+
+                <div class="code-block"><code><span class="str"># ~/.claude/CLAUDE.md</span>
+
+<span class="cmt"># Identity</span>
+<span class="kw">PERSONA:</span> Compliance officer, 15+ years FS, FCA-certified
+
+<span class="cmt"># What phase</span>
+<span class="kw">STAGE:</span> Ingest → Enrich → Score → Report
+
+<span class="cmt"># What knowledge</span>
+<span class="kw">REFERENCE:</span> See ref/fca_handbook.md, ref/client_rules.md
+
+<span class="cmt"># What it won't do</span>
+<span class="kw">CONSTRAINTS:</span>
+  - Will not make trading recommendations
+  - Will not access data outside ref/ folder
+  - Will not log PII to audit trail
+  - If unsure: escalate to V immediately
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layer 1: CONTEXT.md (Pipeline Routing)</h3>
+                <p>How stages connect. What's the order? What's the contract between stages? ~1,000 tokens.</p>
+
+                <div class="code-block"><code><span class="str"># stages/CONTEXT.md</span>
+
+<span class="kw">PIPELINE:</span>
+  Stage 0: Load loan application (raw PDF)
+    → Output: parsed JSON (applicant, amount, history)
+
+  Stage 1: Enrich with external signals
+    → Output: scored features (credit risk, fraud risk)
+
+  Stage 2: Apply compliance rules
+    → Output: pass/fail + reasoning
+
+  Stage 3: Format report for underwriter
+    → Output: HTML summary + audit trail
+
+<span class="kw">ERROR_HANDLING:</span>
+  If Stage N fails: log to runs/, fallback to demo_output.json
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layer 2: Stage CLAUDE.md (Stage-Specific Instructions)</h3>
+                <p>What does this stage do? What's its input schema? Output schema? Error handling? ~1,500 tokens.</p>
+
+                <div class="code-block"><code><span class="str"># stages/00_ingest/CLAUDE.md</span>
+
+<span class="kw">STAGE:</span> Ingest
+<span class="kw">PURPOSE:</span> Load, validate, normalize loan applications
+<span class="kw">INPUT_SCHEMA:</span>
+  - File: PDF or JSON
+  - Required fields: applicant name, loan amount, history
+  - Max size: 50MB
+
+<span class="kw">OUTPUT_SCHEMA:</span>
+  {
+    "applicant": "string",
+    "amount": "number",
+    "history": "array",
+    "status": "valid | invalid",
+    "errors": "array"
+  }
+
+<span class="kw">ERROR_HANDLING:</span>
+  If PDF parse fails → log to runs/, return status: "invalid"
+  If required field missing → populate with null, flag in errors
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layer 3: Reference Material (Domain Knowledge)</h3>
+                <p>The buyer-editable knowledge base. FCA rules, client-specific policies, templates. Loaded on-demand. ~5,000 tokens (loaded only when stage needs it).</p>
+
+                <div class="code-block"><code><span class="str"># ref/fca_compliance.md</span>
+
+<span class="cmt"># FCA Handbook (Section 2.1)</span>
+Firms must conduct customer due diligence within 30 days
+of account opening. Required checks:
+
+- Identity verification (KYC)
+- Source of funds
+- Politically exposed persons (PEPs)
+- Sanctions screening
+
+<span class="cmt"># Client-Specific Rules (ref/client_rules.md)</span>
+For Client X, additional rules apply:
+- Minimum credit score: 700
+- Maximum debt-to-income: 0.45
+- Approval gate: VP sign-off for amounts > £50k
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layer 4: Working Artifacts (The Data)</h3>
+                <p>The actual data being processed. Intermediate outputs. Cached results. ~variable (depends on data size).</p>
+
+                <div class="diagram">
+                    <div class="diagram-label">5-Layer Context Hierarchy</div>
+                    <pre style="text-align: left; color: var(--text-primary); margin: 0;">
+┌─────────────────────────────────────────┐
+│ Layer 0: Global CLAUDE.md (~2K tokens)  │  Agent identity
+│ - PERSONA, STAGE, REFERENCE, CONSTRAINTS
+└─────────────────────────────────────────┘
+           ↓ (always loaded)
+┌─────────────────────────────────────────┐
+│ Layer 1: CONTEXT.md (~1K tokens)        │  Pipeline routing
+│ - Stage order, contracts, error handling
+└─────────────────────────────────────────┘
+           ↓ (load per stage)
+┌─────────────────────────────────────────┐
+│ Layer 2: Stage CLAUDE.md (~1.5K tokens) │  Stage specifics
+│ - Input schema, output schema, constraints
+└─────────────────────────────────────────┘
+           ↓ (load when stage runs)
+┌─────────────────────────────────────────┐
+│ Layer 3: ref/*.md (~5K tokens)          │  Domain knowledge
+│ - Rules, policies, templates
+│ - Buyer-editable, loaded on-demand
+└─────────────────────────────────────────┘
+           ↓ (load when needed)
+┌─────────────────────────────────────────┐
+│ Layer 4: Working artifacts (~variable) │  Actual data
+│ - Intermediate outputs, cached results
+└─────────────────────────────────────────┘
+
+Total: ~11K tokens (vs 42K monolithic)
+60% reduction, same quality.
+                    </pre>
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Token Budget Per Layer</h3>
+                <table>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Budget</th>
+                        <th>Always Loaded?</th>
+                        <th>Buyer Editable?</th>
+                    </tr>
+                    <tr>
+                        <td>Global CLAUDE.md</td>
+                        <td>~2,000</td>
+                        <td>Yes</td>
+                        <td>No (V only)</td>
+                    </tr>
+                    <tr>
+                        <td>CONTEXT.md</td>
+                        <td>~1,000</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Stage CLAUDE.md</td>
+                        <td>~1,500</td>
+                        <td>Per stage</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>ref/ material</td>
+                        <td>~5,000</td>
+                        <td>On-demand</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Working artifacts</td>
+                        <td>Variable</td>
+                        <td>Per stage</td>
+                        <td>N/A</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>The power:</strong> Buyer changes a rule in ref/client_rules.md. Stage 2 loads the new rule. No re-prompting of Stage 1. No re-caching. Just a file edit. This is how you scale with confidence.
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 4 -->
+        <section id="module-4" class="module">
+            <div class="module-header">
+                <div class="module-number">4</div>
+                <div>
+                    <h2>The 4-Stage Pipeline Pattern</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-intermediate">Intermediate</span>
+                        <span class="badge badge-time">~90 min</span>
+                        <div style="display: inline-block;" class="intermediate">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-content">
+                <p>The core ICM pattern. Every agent at V's company uses this. Four stages. Deterministic inputs/outputs. Failure points defined upfront. Audit trail at every decision.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Stage 0: Ingest — Load, Validate, Normalize</h3>
+                <p>Raw input (PDF, CSV, API response, email attachment) comes in. Deterministic processing. No AI. Output: structured, validated data.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">ingest</span>(raw_input):
+    <span class="cmt"># 1. Load (handle format: PDF, CSV, JSON, ...)</span>
+    data = parse(raw_input)
+
+    <span class="cmt"># 2. Validate (required fields, data types)</span>
+    <span class="kw">if</span> <span class="kw">not</span> validate_schema(data):
+        <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"invalid"</span>, <span class="str">"errors"</span>: [...]}
+
+    <span class="cmt"># 3. Normalize (standardize formats, units, values)</span>
+    normalized = normalize(data)
+
+    <span class="cmt"># 4. Log decision</span>
+    log_to_runs({
+        <span class="str">"stage"</span>: <span class="str">"ingest"</span>,
+        <span class="str">"input_size"</span>: <span class="num">1200</span>,
+        <span class="str">"output_size"</span>: <span class="num">800</span>,
+        <span class="str">"status"</span>: <span class="str">"success"</span>
+    })
+
+    <span class="kw">return</span> normalized
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Stage 1: Enrich — Add Context, Signals, Reference Data</h3>
+                <p>Structured data comes in. Add context: historical trends, external signals, reference data. Mix of deterministic + light AI. Output: enriched records with signals.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">enrich</span>(structured_input):
+    <span class="cmt"># 1. Load reference knowledge (client rules, templates)</span>
+    client_rules = load_ref(<span class="str">"ref/client_rules.md"</span>)
+
+    <span class="cmt"># 2. Add deterministic signals (no AI)</span>
+    for record in structured_input:
+        record[<span class="str">"age_days"</span>] = days_since(record[<span class="str">"created"</span>])
+        record[<span class="str">"is_high_value"</span>] = record[<span class="str">"amount"</span>] > <span class="num">50000</span>
+
+    <span class="cmt"># 3. Call API for external signals (e.g., credit score)</span>
+    enriched = call_api(<span class="str">"credit_service"</span>, structured_input)
+
+    <span class="cmt"># 4. Log decision</span>
+    log_to_runs({
+        <span class="str">"stage"</span>: <span class="str">"enrich"</span>,
+        <span class="str">"signals_added"</span>: [<span class="str">"age_days"</span>, <span class="str">"is_high_value"</span>, <span class="str">"credit_score"</span>],
+        <span class="str">"status"</span>: <span class="str">"success"</span>
+    })
+
+    <span class="kw">return</span> enriched
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Stage 2: Score — Apply Rules, Rank, Threshold</h3>
+                <p>Enriched records come in. Apply decision logic: rules, thresholds, ranking. This is where AI often runs (e.g., "is this application risky?"). Output: scored records with decisions.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">score</span>(enriched_input):
+    <span class="cmt"># 1. Load rules (client-specific)</span>
+    rules = load_ref(<span class="str">"ref/scoring_rules.md"</span>)
+
+    <span class="cmt"># 2. Apply logic (deterministic or AI)</span>
+    for record in enriched_input:
+        <span class="cmt"># Deterministic rule</span>
+        <span class="kw">if</span> record[<span class="str">"credit_score"</span>] < <span class="num">600</span>:
+            record[<span class="str">"decision"</span>] = <span class="str">"REJECT"</span>
+        <span class="kw">elif</span> record[<span class="str">"is_high_value"</span>]:
+            <span class="cmt"># AI call (only for complex cases)</span>
+            record[<span class="str">"decision"</span>] = ai_score(record)
+        <span class="kw">else</span>:
+            record[<span class="str">"decision"</span>] = <span class="str">"APPROVE"</span>
+
+        record[<span class="str">"reasoning"</span>] = explain_decision(record)
+
+    <span class="cmt"># 3. Log decision</span>
+    log_to_runs({
+        <span class="str">"stage"</span>: <span class="str">"score"</span>,
+        <span class="str">"rules_applied"</span>: rules,
+        <span class="str">"approved"</span>: count(approved),
+        <span class="str">"rejected"</span>: count(rejected),
+        <span class="str">"status"</span>: <span class="str">"success"</span>
+    })
+
+    <span class="kw">return</span> scored_records
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Stage 3: Report — Format Output, Audit Trail</h3>
+                <p>Scored records come in. Format for human consumption (HTML, PDF, email). Deterministic. Output: client-ready report + full audit trail.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">report</span>(scored_input):
+    <span class="cmt"># 1. Format for client (HTML, PDF, email)</span>
+    html_report = format_html(scored_input)
+
+    <span class="cmt"># 2. Attach audit trail (all decisions + reasoning)</span>
+    audit_trail = load_runs(<span class="str">"today"</span>)
+
+    <span class="cmt"># 3. Finalize (sign, encrypt if needed)</span>
+    final = {
+        <span class="str">"report"</span>: html_report,
+        <span class="str">"audit_trail"</span>: audit_trail,
+        <span class="str">"generated_at"</span>: now(),
+        <span class="str">"signed_by"</span>: <span class="str">"v@processproai.com"</span>
+    }
+
+    <span class="cmt"># 4. Log decision</span>
+    log_to_runs({
+        <span class="str">"stage"</span>: <span class="str">"report"</span>,
+        <span class="str">"output_format"</span>: <span class="str">"html"</span>,
+        <span class="str">"rows_exported"</span>: len(scored_input),
+        <span class="str">"status"</span>: <span class="str">"success"</span>
+    })
+
+    <span class="kw">return</span> final
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Stage Contracts: Input → Output</h3>
+                <table>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Input</th>
+                        <th>Output</th>
+                        <th>AI Used?</th>
+                        <th>Deterministic?</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ingest</strong></td>
+                        <td>Raw (PDF, CSV, JSON)</td>
+                        <td>Validated JSON</td>
+                        <td>No</td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enrich</strong></td>
+                        <td>Validated JSON</td>
+                        <td>JSON + signals</td>
+                        <td>Optional</td>
+                        <td>80-90%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Score</strong></td>
+                        <td>JSON + signals</td>
+                        <td>JSON + decisions</td>
+                        <td>Yes (often)</td>
+                        <td>50-70%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Report</strong></td>
+                        <td>JSON + decisions</td>
+                        <td>HTML/PDF + audit</td>
+                        <td>No</td>
+                        <td>100%</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Folder Structure</h3>
+                <div class="code-block"><code>loan_agent/
+├─ CLAUDE.md           <span class="cmt"># Agent identity</span>
+├─ stages/
+│  ├─ CONTEXT.md       <span class="cmt"># Pipeline routing</span>
+│  ├─ 00_ingest/
+│  │  ├─ CLAUDE.md     <span class="cmt"># Ingest constraints</span>
+│  │  └─ ingest.py     <span class="cmt"># Load, validate, normalize</span>
+│  ├─ 01_enrich/
+│  │  ├─ CLAUDE.md
+│  │  └─ enrich.py     <span class="cmt"># Add signals</span>
+│  ├─ 02_score/
+│  │  ├─ CLAUDE.md
+│  │  └─ score.py      <span class="cmt"># Apply rules</span>
+│  └─ 03_report/
+│     ├─ CLAUDE.md
+│     └─ report.py     <span class="cmt"># Format output</span>
+├─ ref/
+│  ├─ fca_rules.md     <span class="cmt"># Buyer-editable</span>
+│  └─ client_rules.md
+├─ demo/
+│  ├─ demo_input.json
+│  └─ demo_output.json
+├─ runs/               <span class="cmt"># Audit trail</span>
+│  ├─ ingest_20260417.json
+│  ├─ enrich_20260417.json
+│  ├─ score_20260417.json
+│  └─ report_20260417.json
+└─ agent.py            <span class="cmt"># Orchestrator</span>
+</code></div>
+            </div>
+        </section>
+
+        <!-- MODULE 5 -->
+        <section id="module-5" class="module">
+            <div class="module-header">
+                <div class="module-number">5</div>
+                <div>
+                    <h2>Stage Contracts & Handoffs</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~100 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-content">
+                <p>Stages communicate through contracts: input schema, output schema, error handling. This section goes deep into how to define, validate, and enforce these contracts.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Input/Output Schemas (JSON Schema)</h3>
+                <p>Every stage declares what it expects and what it produces.</p>
+
+                <div class="code-block"><code><span class="cmt"># stages/02_score/schema.json</span>
+{
+  <span class="str">"$schema"</span>: <span class="str">"http://json-schema.org/draft-07/schema#"</span>,
+  <span class="str">"title"</span>: <span class="str">"Score Stage Input"</span>,
+  <span class="str">"type"</span>: <span class="str">"object"</span>,
+  <span class="str">"properties"</span>: {
+    <span class="str">"records"</span>: {
+      <span class="str">"type"</span>: <span class="str">"array"</span>,
+      <span class="str">"items"</span>: {
+        <span class="str">"type"</span>: <span class="str">"object"</span>,
+        <span class="str">"required"</span>: [<span class="str">"id"</span>, <span class="str">"credit_score"</span>, <span class="str">"amount"</span>],
+        <span class="str">"properties"</span>: {
+          <span class="str">"id"</span>: { <span class="str">"type"</span>: <span class="str">"string"</span> },
+          <span class="str">"credit_score"</span>: { <span class="str">"type"</span>: <span class="str">"number"</span>, <span class="str">"minimum"</span>: <span class="num">0</span>, <span class="str">"maximum"</span>: <span class="num">850</span> },
+          <span class="str">"amount"</span>: { <span class="str">"type"</span>: <span class="str">"number"</span>, <span class="str">"minimum"</span>: <span class="num">0</span> }
+        }
+      }
+    }
+  },
+  <span class="str">"required"</span>: [<span class="str">"records"</span>]
+}
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Plain Text Interface Principle</h3>
+                <p>Stages communicate via files (JSON, YAML, Markdown), not APIs. Why? Debugging, auditability, and reproducibility.</p>
+
+                <div class="code-block"><code><span class="cmt"># Good: Stage 1 output = Stage 2 input (file-based)</span>
+$ python stages/01_enrich/enrich.py < input.json > stage1_output.json
+$ python stages/02_score/score.py < stage1_output.json > stage2_output.json
+
+<span class="cmt"># Bad: Stage 1 calls Stage 2 via API</span>
+<span class="cmt"># Why bad?</span>
+<span class="cmt">#   - Can't debug stage 2 offline</span>
+<span class="cmt">#   - Can't replay with old data</span>
+<span class="cmt">#   - Can't see what stage 1 actually sent to stage 2</span>
+<span class="cmt">#   - Coupling between stages</span>
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Contract Testing: Validation Before Handoff</h3>
+                <p>Before stage 2 starts, validate that stage 1's output matches stage 2's input schema.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">validate_contract</span>(output_file, input_schema):
+    <span class="cmt"># Load output from previous stage</span>
+    output = json.load(output_file)
+
+    <span class="cmt"># Validate against this stage's input schema</span>
+    validator = jsonschema.Draft7Validator(input_schema)
+    errors = list(validator.iter_errors(output))
+
+    <span class="kw">if</span> errors:
+        <span class="cmt"># Contract violated</span>
+        log_to_runs({
+            <span class="str">"stage"</span>: <span class="str">"score"</span>,
+            <span class="str">"error"</span>: <span class="str">"input_contract_violation"</span>,
+            <span class="str">"violations"</span>: [str(e) <span class="kw">for</span> e <span class="kw">in</span> errors]
+        })
+        <span class="kw">return</span> fallback_to_demo_output()
+
+    <span class="cmt"># Contract satisfied</span>
+    <span class="kw">return</span> output
+</code></div>
+
+                <div class="info-box success">
+                    <strong>✓ Result:</strong> If Stage 1 produces bad output, you catch it immediately. Stage 2 never sees invalid data. Failure is loud and early.
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Error Handling & Fallbacks</h3>
+                <p>When a stage fails, have a plan.</p>
+
+                <div class="code-block"><code><span class="kw">def</span> <span class="fn">run_stage</span>(stage_name, input_file):
+    <span class="kw">try</span>:
+        <span class="cmt"># Load input</span>
+        data = json.load(input_file)
+
+        <span class="cmt"># Validate contract</span>
+        validate_contract(data)
+
+        <span class="cmt"># Run stage logic</span>
+        output = stage_logic(data)
+
+        <span class="cmt"># Log success</span>
+        log_to_runs({<span class="str">"stage"</span>: stage_name, <span class="str">"status"</span>: <span class="str">"success"</span>})
+        <span class="kw">return</span> output
+
+    <span class="kw">except</span> ContractError <span class="kw">as</span> e:
+        <span class="cmt"># Input doesn't match schema</span>
+        log_to_runs({<span class="str">"stage"</span>: stage_name, <span class="str">"error"</span>: str(e)})
+        <span class="kw">return</span> load_demo_output(stage_name)
+
+    <span class="kw">except</span> APIError <span class="kw">as</span> e:
+        <span class="cmt"># External API failed (e.g., credit check service down)</span>
+        log_to_runs({<span class="str">"stage"</span>: stage_name, <span class="str">"error"</span>: str(e)})
+        <span class="cmt"># Fail gracefully: use default signals</span>
+        <span class="kw">return</span> stage_logic_without_api(data)
+
+    <span class="kw">except</span> AIError <span class="kw">as</span> e:
+        <span class="cmt"># AI call failed (e.g., rate limit)</span>
+        log_to_runs({<span class="str">"stage"</span>: stage_name, <span class="str">"error"</span>: str(e)})
+        <span class="cmt"># Escalate: don't guess</span>
+        <span class="kw">raise</span>
+</code></div>
+
+                <div class="info-box">
+                    <strong>Philosophy:</strong> Deterministic stages (ingest, report) should never fail. Enrich can use defaults if APIs fail. Score should escalate if it can't decide. Report should always produce output (even if it says "unable to process").
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 6 -->
+        <section id="module-6" class="module">
+            <div class="module-header">
+                <div class="module-number">6</div>
+                <div>
+                    <h2>Token Optimization & Cost Engineering</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~90 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="module-content">
+                <p>The financial case for MWP. Token optimization isn't just about cost — it's about economics at scale.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Math: Monolithic vs. Staged</h3>
+                <table>
+                    <tr>
+                        <th>Approach</th>
+                        <th>Prompt Size</th>
+                        <th>Daily Requests</th>
+                        <th>Model Cost</th>
+                        <th>Daily Cost</th>
+                        <th>Monthly Cost</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Monolithic</strong></td>
+                        <td>42,000 tokens</td>
+                        <td>1,000</td>
+                        <td>$0.015/1K</td>
+                        <td>$630</td>
+                        <td>$18,900</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Staged (all AI)</strong></td>
+                        <td>5,000 × 4</td>
+                        <td>1,000</td>
+                        <td>$0.015/1K</td>
+                        <td>$300</td>
+                        <td>$9,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Staged (2 AI)</strong></td>
+                        <td>5,000 × 2</td>
+                        <td>1,000</td>
+                        <td>$0.015/1K</td>
+                        <td>$150</td>
+                        <td>$4,500</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Staged (1 AI)</strong></td>
+                        <td>5,000 × 1</td>
+                        <td>1,000</td>
+                        <td>$0.015/1K</td>
+                        <td>$75</td>
+                        <td>$2,250</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>Reality check:</strong> Most agents use AI in only 1-2 stages. Ingest and report are deterministic. Enrich often doesn't need AI (it's just data lookups). Score is where the magic happens. So staged cost is usually $75-150/day, not $300/day.
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Layered Context Loading: Don't Carry the Library into Every Room</h3>
+                <p>The ref/ folder is your library. But you don't memorize the whole library before answering one question. You look up what you need.</p>
+
+                <div class="code-block"><code><span class="cmt"># Bad: Load all ref files at session start</span>
+<span class="kw">def</span> <span class="fn">run_agent</span>():
+    global_context = load(<span class="str">"CLAUDE.md"</span>)             <span class="cmt"># 2K tokens</span>
+    pipeline_context = load(<span class="str">"CONTEXT.md"</span>)         <span class="cmt"># 1K tokens</span>
+    fca_rules = load(<span class="str">"ref/fca_rules.md"</span>)        <span class="cmt"># 5K tokens</span>
+    client_rules = load(<span class="str">"ref/client_rules.md"</span>)    <span class="cmt"># 3K tokens</span>
+    templates = load(<span class="str">"ref/templates.md"</span>)        <span class="cmt"># 4K tokens</span>
+    <span class="cmt"># Total: 15K tokens, every request, even if you don't use most of it</span>
+
+<span class="cmt"># Good: Load on-demand, per stage</span>
+<span class="kw">def</span> <span class="fn">run_ingest</span>(input):
+    global_context = load(<span class="str">"CLAUDE.md"</span>)
+    stage_context = load(<span class="str">"stages/00_ingest/CLAUDE.md"</span>)
+    <span class="cmt"># Total: 3.5K tokens. Just what ingest needs.</span>
+
+<span class="kw">def</span> <span class="fn">run_score</span>(input):
+    global_context = load(<span class="str">"CLAUDE.md"</span>)
+    stage_context = load(<span class="str">"stages/02_score/CLAUDE.md"</span>)
+    scoring_rules = load(<span class="str">"ref/scoring_rules.md"</span>)  <span class="cmt"># Load only now</span>
+    <span class="cmt"># Total: 8.5K tokens. Just what score needs.</span>
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Progressive Disclosure: The Hierarchy of Context</h3>
+                <p>Load context in layers. Each layer is smaller and more focused.</p>
+
+                <div class="diagram">
+                    <div class="diagram-label">Context Loading Strategy</div>
+                    <pre style="text-align: left; color: var(--text-primary); margin: 0;">
+Request comes in (1,000 tokens)
+
+Stage 1 loads:
+  ├─ CLAUDE.md (2K)
+  ├─ Stage CLAUDE.md (1.5K)
+  ├─ Input data (1K)
+  └─ TOTAL: 5.5K tokens consumed
+  └─ Space for work: 200K - 5.5K = 194.5K available
+
+Stage 2 loads:
+  ├─ CLAUDE.md (2K)
+  ├─ Stage CLAUDE.md (1.5K)
+  ├─ Enrich rules from ref/ (2K) ← loaded only now
+  ├─ Stage 1 output (1K)
+  └─ TOTAL: 6.5K tokens consumed
+  └─ Space for work: 200K - 6.5K = 193.5K available
+
+Stage 3 loads:
+  ├─ CLAUDE.md (2K)
+  ├─ Stage CLAUDE.md (1.5K)
+  ├─ Scoring rules from ref/ (3K) ← loaded only now
+  ├─ Stage 2 output (1K)
+  └─ TOTAL: 7.5K tokens consumed
+  └─ Space for work: 200K - 7.5K = 192.5K available
+
+Stage 4 loads:
+  ├─ CLAUDE.md (2K)
+  ├─ Stage CLAUDE.md (1.5K)
+  ├─ Template from ref/ (1K) ← loaded only now
+  ├─ Stage 3 output (1K)
+  └─ TOTAL: 5.5K tokens consumed
+  └─ Space for work: 200K - 5.5K = 194.5K available
+
+TOTAL TOKENS USED ACROSS ALL STAGES: ~31K
+MONOLITHIC APPROACH: 42K + input + work space
+
+SAVINGS: 25% less context, same quality.
+                    </pre>
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Cost Engineering in Practice</h3>
+                <p>Real agent from V's portfolio: healthcare compliance engine.</p>
+
+                <table>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Uses AI?</th>
+                        <th>Tokens</th>
+                        <th>Cost per req</th>
+                        <th>1,000 reqs/day</th>
+                    </tr>
+                    <tr>
+                        <td>Ingest (parse PDF)</td>
+                        <td>No</td>
+                        <td>3,000</td>
+                        <td>$0</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td>Enrich (lookup reference)</td>
+                        <td>No</td>
+                        <td>2,000</td>
+                        <td>$0</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td>Score (AI: flag violations)</td>
+                        <td>Yes</td>
+                        <td>8,000</td>
+                        <td>$0.12</td>
+                        <td>$120</td>
+                    </tr>
+                    <tr>
+                        <td>Report (format HTML)</td>
+                        <td>No</td>
+                        <td>2,000</td>
+                        <td>$0</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td></td>
+                        <td><strong>15,000</strong></td>
+                        <td><strong>$0.12</strong></td>
+                        <td><strong>$120/day</strong></td>
+                    </tr>
+                </table>
+
+                <div class="info-box success">
+                    <strong>✓ Economics:</strong> $120/day = $3,600/month to run 1,000 compliance checks. At £50 per check (client fee), gross margin is £50,000 - £3,600 = £46,400/month on this one agent. This is how you reach £20k/month target.
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 7 -->
+        <section id="module-7" class="module">
+            <div class="module-header">
+                <div class="module-number">7</div>
+                <div>
+                    <h2>Human-in-the-Loop Architecture</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~100 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="module-content">
+                <p>AI agents don't replace humans. They augment them. This section covers how to architect for human review, editing, and feedback at every stage.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The U-Shaped Editing Pattern</h3>
+                <p>Van Clief's 2026 paper on HITL agents found a consistent pattern across 50+ deployments:</p>
+
+                <table>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Editing Frequency</th>
+                        <th>Time per edit (avg)</th>
+                        <th>Why?</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ingest</strong></td>
+                        <td>92%</td>
+                        <td>2 min</td>
+                        <td>Direction-setting: what data matters?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enrich</strong></td>
+                        <td>30%</td>
+                        <td>1 min</td>
+                        <td>Light touch: mostly deterministic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Score</strong></td>
+                        <td>78%</td>
+                        <td>5 min</td>
+                        <td>Alignment: does the logic match our values?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Report</strong></td>
+                        <td>15%</td>
+                        <td>1 min</td>
+                        <td>Formatting: edge cases only</td>
+                    </tr>
+                </table>
+
+                <p><strong>Why the U-shape?</strong> Heavy editing at the ends (direction-setting and alignment), light in the middle (execution).</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Edit Surface: Making Intermediate Outputs Editable</h3>
+                <p>Every intermediate output must be editable by a human without breaking downstream stages.</p>
+
+                <div class="code-block"><code><span class="cmt"># Workflow with edit gates</span>
+
+<span class="cmt"># 1. Run ingest → generates output_1.json</span>
+output_1 = run_ingest(raw_input)
+save(output_1, <span class="str">"output_1.json"</span>)
+
+<span class="cmt"># 2. HUMAN REVIEW GATE</span>
+print(<span class="str">"Review output_1.json and edit if needed"</span>)
+wait_for_user_approval()
+
+<span class="cmt"># 3. Human may have edited → reload the file</span>
+output_1 = load(<span class="str">"output_1.json"</span>)  <span class="cmt"># May be different!</span>
+
+<span class="cmt"># 4. Validate contract (human edits must still be valid)</span>
+validate_contract(output_1, enrich_input_schema)
+
+<span class="cmt"># 5. Run enrich with edited data</span>
+output_2 = run_enrich(output_1)
+save(output_2, <span class="str">"output_2.json"</span>)
+
+<span class="cmt"># ... repeat for score stage ...</span>
+
+<span class="cmt"># 6. Final report (no more editing, this is output)</span>
+output_4 = run_report(output_3)
+save(output_4, <span class="str">"report.html"</span>)
+send_to_client()
+</code></div>
+
+                <div class="info-box">
+                    <strong>Rule:</strong> Intermediate outputs are fully editable. Final report is not. This gives humans control where it matters (decisions) and removes control where it doesn't (formatting).
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">EU AI Act Compliance Through Architecture</h3>
+                <p>The EU AI Act (2024) requires transparency, auditability, and human oversight for high-risk AI. MWP architecture satisfies this by design.</p>
+
+                <div class="info-box warning">
+                    <strong>Requirement:</strong> "High-risk AI systems must have human oversight mechanisms."
+                    <br><br>
+                    <strong>MWP Solution:</strong> Edit gates at every stage. Humans can pause, review, edit, and approve before moving forward. Full audit trail logs who changed what and when.
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Review Gates: Checkpoint Architecture</h3>
+                <p>Define review gates strategically. Don't require approval on every record. Use sampling and thresholds.</p>
+
+                <div class="code-block"><code><span class="cmt"># Smart review gates (not all-or-nothing)</span>
+
+<span class="cmt"># Gate 1: Always review if ingest fails</span>
+<span class="kw">if</span> ingest_status == <span class="str">"failed"</span>:
+    pause_and_alert_human()
+
+<span class="cmt"># Gate 2: Sample review (1% of high-value records)</span>
+<span class="kw">if</span> is_high_value(record) <span class="kw">and</span> random() < <span class="num">0.01</span>:
+    queue_for_review()
+
+<span class="cmt"># Gate 3: Always review if score is uncertain</span>
+<span class="kw">if</span> confidence < <span class="num">0.7</span>:
+    pause_and_ask_human()
+
+<span class="cmt"># Gate 4: Auto-approve if score is certain and recent</span>
+<span class="kw">if</span> confidence > <span class="num">0.95</span> <span class="kw">and</span> similar_record_approved_today():
+    auto_approve()
+</code></div>
+
+                <p>This way, humans spend time where it matters (uncertain cases, new patterns) and let the system run where it's proven reliable.</p>
+            </div>
+        </section>
+
+        <!-- MODULE 8 -->
+        <section id="module-8" class="module">
+            <div class="module-header">
+                <div class="module-number">8</div>
+                <div>
+                    <h2>Production Patterns — Real Architectures</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~150 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="module-content">
+                <p>Real-world deployments. Three production agents from V's portfolio, mapped to the 4-stage pipeline.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">1. Healthcare Compliance Engine (9-Agent Pipeline)</h3>
+                <p>Validates patient data against HIPAA and state regulations. Deployed at Total Medical Wellness.</p>
+
+                <div class="code-block"><code><span class="cmt"># Simplified 4-stage view of the full 9-agent pipeline</span>
+
+<span class="str">INGEST:</span>
+  ├─ Parse PDF (patient intake form)
+  ├─ Extract fields (name, DOB, conditions, medications)
+  ├─ Normalize values (standardize date formats, medication names)
+  └─ Output: validated_patient_record.json
+
+<span class="str">ENRICH:</span>
+  ├─ Lookup: convert condition names to ICD-10 codes
+  ├─ Lookup: match medications to approved list
+  ├─ Add: patient age, risk category
+  └─ Output: enriched_record.json
+
+<span class="str">SCORE:</span>
+  ├─ (Agent 5) Flag identity risks (duplicate SSN, suspicious DOB)
+  ├─ (Agent 6) Flag HIPAA violations (PII exposure)
+  ├─ (Agent 7) Score clinical appropriateness (wrong drug for condition?)
+  ├─ (Agent 8) Self-evolving review (learn from past decisions)
+  ├─ (Agent 9) Council voting (majority vote on final decision)
+  └─ Output: compliance_decision.json (PASS/FAIL/ESCALATE)
+
+<span class="str">REPORT:</span>
+  ├─ Format: HTML summary for clinic staff
+  ├─ Attach: audit trail (which agents flagged what, why)
+  ├─ Sign: digital signature (V's SMCR responsibility)
+  └─ Output: compliance_report.html + audit_log.json
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">2. Real Estate Lease Abstraction</h3>
+                <p>Extracts key terms from commercial lease PDFs. Simple 4-stage, high-volume.</p>
+
+                <div class="code-block"><code><span class="str">INGEST:</span>
+  ├─ Parse PDF (lease document, 20-100 pages)
+  ├─ Split into sections (identify term, renewal, termination clauses)
+  ├─ Normalize text (remove OCR noise)
+  └─ Output: parsed_lease.json
+
+<span class="str">ENRICH:</span>
+  ├─ Lookup: reference lease templates (standard vs. unusual terms)
+  ├─ Flag: non-standard clauses (triggers closer inspection)
+  ├─ Add: context (lease type: NNN, full-service, gross)
+  └─ Output: enriched_lease.json
+
+<span class="str">SCORE:</span>
+  ├─ AI: extract key terms (rent, renewal date, escalation %, break clauses)
+  ├─ AI: identify risks (unusual fees, unfavorable renewal terms)
+  ├─ Rule: flag if rent > market (needs broker review)
+  └─ Output: extracted_terms.json (structured, with confidence)
+
+<span class="str">REPORT:</span>
+  ├─ Format: Excel summary (one row per lease)
+  ├─ Columns: rent, renewal, escalation, flags, confidence
+  ├─ Sort: highest-risk leases first
+  └─ Output: lease_summary.xlsx
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">3. SaaS Churn Intelligence</h3>
+                <p>Predicts customer churn, routes to CSM for intervention. Real-time scoring.</p>
+
+                <div class="code-block"><code><span class="str">INGEST:</span>
+  ├─ Load: customer usage data (API calls, logins, feature usage)
+  ├─ Validate: required fields (customer_id, usage, subscription_status)
+  ├─ Normalize: aggregate to customer-level (daily, weekly, monthly)
+  └─ Output: usage_trends.json
+
+<span class="str">ENRICH:</span>
+  ├─ Lookup: customer history (how long as customer, past behavior)
+  ├─ Lookup: segment (SMB, enterprise, startup)
+  ├─ Add: signals (usage declining?, feature adoption slow?, support tickets open?)
+  └─ Output: customer_signals.json
+
+<span class="str">SCORE:</span>
+  ├─ AI: score churn probability (0-100%)
+  ├─ Rule: if score > 70% → HIGH_RISK, route to VP of CS
+  ├─ Rule: if score 40-70% → MEDIUM, route to CSM
+  ├─ Rule: if score < 40% → LOW, no action
+  └─ Output: churn_scores.json (with reasoning)
+
+<span class="str">REPORT:</span>
+  ├─ Format: daily digest (email or Slack)
+  ├─ Content: HIGH_RISK customers with why + suggested action
+  ├─ Attach: historical usage graph for context
+  └─ Output: churn_digest.json → Slack webhook
+</code></div>
+
+                <div class="info-box success">
+                    <strong>✓ Pattern:</strong> All three agents follow the same 4-stage structure. Different domains, different complexity, same architecture. This is how you scale from one agent to ten.
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 9 -->
+        <section id="module-9" class="module">
+            <div class="module-header">
+                <div class="module-number">9</div>
+                <div>
+                    <h2>Testing, Debugging & Observability</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~120 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="module-content">
+                <p>How to test, debug, and observe AI agents in production. MWP architecture makes this tractable.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Demo Mode: Offline Testing</h3>
+                <p>Every agent must work offline, without API keys. This is your safety net.</p>
+
+                <div class="code-block"><code><span class="cmt"># Client can run this without any secrets</span>
+$ python agent.py --demo
+
+<span class="cmt"># Agent loads demo_input.json (fake data)</span>
+<span class="cmt"># Runs all 4 stages with demo logic</span>
+<span class="cmt"># Produces demo_output.json (fake results)</span>
+<span class="cmt"># Same schema as production</span>
+
+<span class="cmt"># This is your contract:</span>
+<span class="cmt"># - Client can test without credentials</span>
+<span class="cmt"># - Client can integrate without risk</span>
+<span class="cmt"># - Client can debug without your help</span>
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The demo_output.json Pattern</h3>
+                <p>Production schema, realistic fake data.</p>
+
+                <div class="code-block"><code>{
+  <span class="str">"records"</span>: [
+    {
+      <span class="str">"id"</span>: <span class="str">"APP-001"</span>,
+      <span class="str">"applicant"</span>: <span class="str">"Jane Smith"</span>,
+      <span class="str">"amount"</span>: <span class="num">50000</span>,
+      <span class="str">"credit_score"</span>: <span class="num">720</span>,
+      <span class="str">"decision"</span>: <span class="str">"APPROVE"</span>,
+      <span class="str">"confidence"</span>: <span class="num">0.95</span>,
+      <span class="str">"reasoning"</span>: <span class="str">"Credit score above threshold, low risk profile"</span>,
+      <span class="str">"timestamp"</span>: <span class="str">"2026-04-17T14:30:00Z"</span>
+    }
+  ],
+  <span class="str">"audit_trail"</span>: {
+    <span class="str">"ingest_status"</span>: <span class="str">"success"</span>,
+    <span class="str">"enrich_status"</span>: <span class="str">"success"</span>,
+    <span class="str">"score_status"</span>: <span class="str">"success"</span>,
+    <span class="str">"report_status"</span>: <span class="str">"success"</span>
+  }
+}
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Logging: runs/ Folder Architecture</h3>
+                <p>Every stage logs its decisions. Immutable. Timestamped. Queryable.</p>
+
+                <div class="code-block"><code>runs/
+├─ ingest_20260417_140000.json
+├─ ingest_20260417_140100.json
+├─ enrich_20260417_140200.json
+├─ score_20260417_140300.json
+└─ report_20260417_140400.json
+
+<span class="cmt"># ingest_20260417_140000.json</span>
+{
+  <span class="str">"stage"</span>: <span class="str">"ingest"</span>,
+  <span class="str">"run_id"</span>: <span class="str">"20260417_140000"</span>,
+  <span class="str">"input"</span>: {
+    <span class="str">"file_name"</span>: <span class="str">"application.pdf"</span>,
+    <span class="str">"file_size"</span>: <span class="num">245000</span>,
+    <span class="str">"parse_time_ms"</span>: <span class="num">3200</span>
+  },
+  <span class="str">"output"</span>: {
+    <span class="str">"records_parsed"</span>: <span class="num">1</span>,
+    <span class="str">"records_valid"</span>: <span class="num">1</span>,
+    <span class="str">"errors"</span>: []
+  },
+  <span class="str">"decision"</span>: <span class="str">"continue"</span>,
+  <span class="str">"timestamp"</span>: <span class="str">"2026-04-17T14:00:00Z"</span>,
+  <span class="str">"triggered_by"</span>: <span class="str">"v@processproai.com"</span>
+}
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Semantic Debugging (Future Direction)</h3>
+                <p>Beyond logs. Let agents diagnose their own failures.</p>
+
+                <div class="code-block"><code><span class="cmt"># Query: "Why did stage 2 score this as REJECT?"</span>
+
+<span class="cmt"># System response:</span>
+{
+  <span class="str">"stage"</span>: <span class="str">"score"</span>,
+  <span class="str">"record_id"</span>: <span class="str">"APP-042"</span>,
+  <span class="str">"decision"</span>: <span class="str">"REJECT"</span>,
+  <span class="str">"reasoning"</span>: [
+    {
+      <span class="str">"rule"</span>: <span class="str">"credit_score_threshold"</span>,
+      <span class="str">"condition"</span>: <span class="str">"credit_score < 600"</span>,
+      <span class="str">"value"</span>: <span class="str">"credit_score = 580"</span>,
+      <span class="str">"triggered"</span>: <span class="kw">true</span>
+    },
+    {
+      <span class="str">"rule"</span>: <span class="str">"debt_to_income_threshold"</span>,
+      <span class="str">"condition"</span>: <span class="str">"dti_ratio > 0.5"</span>,
+      <span class="str">"value"</span>: <span class="str">"dti_ratio = 0.48"</span>,
+      <span class="str">"triggered"</span>: <span class="kw">false</span>
+    }
+  ],
+  <span class="str">"recommendation"</span>: <span class="str">"Increase credit score to 600+ to reverse decision"</span>
+}
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Multi-Pass Compilation Analogy</h3>
+                <p>Like C compilers (lexical analysis → parsing → semantic analysis → code generation), AI agents improve through successive refinement passes.</p>
+
+                <div class="code-block"><code><span class="cmt"># Pass 1: Ingest</span>
+<span class="cmt">#   - Lexical: parse PDF into text</span>
+<span class="cmt">#   - Semantic: validate structure</span>
+
+<span class="cmt"># Pass 2: Enrich</span>
+<span class="cmt">#   - Add type information (field types, ranges)</span>
+<span class="cmt">#   - Add context (historical patterns)</span>
+
+<span class="cmt"># Pass 3: Score</span>
+<span class="cmt">#   - Apply rules (decision logic)</span>
+<span class="cmt">#   - Generate machine code (final decision + reasoning)</span>
+
+<span class="cmt"># Pass 4: Report</span>
+<span class="cmt">#   - Link optimization (combine related decisions)</span>
+<span class="cmt">#   - Code generation (HTML/PDF from decision)</span>
+
+<span class="cmt"># Error at any pass → fallback to demo mode + log it</span>
+</code></div>
+            </div>
+        </section>
+
+        <!-- MODULE 10 -->
+        <section id="module-10" class="module">
+            <div class="module-header">
+                <div class="module-number">10</div>
+                <div>
+                    <h2>Deployment & Handover</h2>
+                    <div class="module-meta">
+                        <span class="badge badge-level-advanced">Advanced</span>
+                        <span class="badge badge-time">~120 min</span>
+                        <div style="display: inline-block;" class="advanced">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="module-content">
+                <p>How to package an agent for production handover. The checklist that V uses before delivering to clients.</p>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">The Handover Package</h3>
+                <p>Seven files, client-testable, production-ready.</p>
+
+                <table>
+                    <tr>
+                        <th>File</th>
+                        <th>Purpose</th>
+                        <th>Buyer Editable?</th>
+                    </tr>
+                    <tr>
+                        <td><strong>README.md</strong></td>
+                        <td>How to run, monitor, troubleshoot. Step-by-step.</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CLAUDE.md</strong></td>
+                        <td>Agent identity, constraints, success criteria.</td>
+                        <td>Read-only (informational)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ref/</strong></td>
+                        <td>Domain knowledge base (rules, policies, templates).</td>
+                        <td>Yes (buyer maintains)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>agent.py</strong></td>
+                        <td>Production orchestrator code.</td>
+                        <td>No (read-only)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>demo/</strong></td>
+                        <td>Offline mode (demo_input.json, demo_output.json).</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SUPPORT_CONTACT.txt</strong></td>
+                        <td>Escalation path, SLA, support hours.</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>requirements.txt</strong></td>
+                        <td>Pinned Python dependencies (for reproducibility).</td>
+                        <td>No</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Pre-Flight Checklist (Before Shipping)</h3>
+
+                <div class="info-box warning">
+                    <strong>Code Quality</strong>
+                    <ul style="margin: 10px 0 0 20px;">
+                        <li>All functions have docstrings (parameter types, return, side effects)</li>
+                        <li>Error handling catches specific exceptions (no bare except)</li>
+                        <li>No secrets in code (use .env files, or better: no secrets at all in demo)</li>
+                        <li>Each stage tested independently, input/output validated</li>
+                    </ul>
+                </div>
+
+                <div class="info-box warning">
+                    <strong>Compliance (FS only)</strong>
+                    <ul style="margin: 10px 0 0 20px;">
+                        <li>SMCR logging in place (who, what, when, why in audit trail)</li>
+                        <li>No external APIs for sensitive data</li>
+                        <li>Data retention policy documented</li>
+                    </ul>
+                </div>
+
+                <div class="info-box warning">
+                    <strong>Handover</strong>
+                    <ul style="margin: 10px 0 0 20px;">
+                        <li>Demo works offline end-to-end (zero API keys)</li>
+                        <li>README is client-testable (step-by-step)</li>
+                        <li>Pricing & SLA documented in SUPPORT_CONTACT.txt</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">README.md Template</h3>
+                <div class="code-block"><code><span class="cmt"># Agent Name — Quick Start</span>
+
+## Installation
+```
+pip install -r requirements.txt
+```
+
+## Run Demo (Offline, No API Keys)
+```
+python agent.py --demo
+```
+
+## Run Production
+```
+export ANTHROPIC_API_KEY=your_key_here
+python agent.py --input application.pdf
+```
+
+## Output
+- Success: `report.html` + `audit_trail.json`
+- Failure: Check `runs/` folder for logs
+
+## Troubleshooting
+- If agent hangs: Check network (API timeout)
+- If output schema is wrong: Check input format
+- If confidence is low: Review ref/ rules with support team
+- If stuck: Email support@processproai.com
+
+## Support
+- P1 (down): 4-hour response
+- P2 (degraded): 24-hour response
+- P3 (feature request): 5-day response
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">SUPPORT_CONTACT.txt Template</h3>
+                <div class="code-block"><code>SUPPORT CONTACT — Loan Compliance Agent
+
+PRIMARY: Vaishali Mehmi
+EMAIL: v@processproai.com
+PHONE: +44 7700 xxxxxx
+SLACK: @vaishali (Process Pro Workspace)
+
+SLA COMMITMENT:
+- P1 (Agent down): 4-hour response, 24-hour fix
+- P2 (Degraded): 24-hour response, 5-day fix
+- P3 (Feature request): 5-day response, quarterly roadmap
+
+INCIDENT DEFINITION:
+- P1: Agent not running, output schema broken
+- P2: Output quality degraded (confidence <0.7)
+- P3: Feature enhancement, rule updates
+
+BILLING:
+- Handover: £12,000 (included in contract)
+- Retainer: £1,500/month (maintenance + quarterly updates)
+- Emergency support: +50% per incident
+
+NEXT REVIEW:
+- Support meeting: 1st Monday of each month (10am UK time)
+- Rule review: Quarterly (Jan, Apr, Jul, Oct)
+</code></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 12px; color: var(--text-primary);">Deployment Workflow</h3>
+                <div class="diagram">
+                    <div class="diagram-label">Deployment → Production</div>
+                    <pre style="text-align: left; color: var(--text-primary); margin: 0;">
+1. DEVELOPMENT (local)
+   ├─ Build agent (4 stages)
+   ├─ Test with demo data
+   └─ Fix bugs
+
+2. PRE-FLIGHT CHECKLIST
+   ├─ Code quality review
+   ├─ Compliance audit (FS)
+   └─ README walkthrough with client
+
+3. CLIENT STAGING
+   ├─ Client runs README step-by-step
+   ├─ Client tests with demo data
+   ├─ Client reviews output schema
+   └─ Client approves: "Ready to go"
+
+4. PRODUCTION DEPLOYMENT
+   ├─ Client provides API key (encrypted)
+   ├─ Client runs: python agent.py --input real_data.csv
+   ├─ Agent produces: report.html + audit_trail.json
+   └─ Handover package delivered
+
+5. ONGOING SUPPORT
+   ├─ Monthly review meeting
+   ├─ Quarterly rule updates (client edits ref/)
+   ├─ Escalation path: client → V → Compliance (if FS)
+   └─ Support SLA: P1/P2/P3 as defined
+                    </pre>
+                </div>
+
+                <div class="info-box success">
+                    <strong>✓ Handover Goal:</strong> Client can run this agent independently. No black box. No vendor lock-in. Just clean, auditable code + documentation. When they're ready, they own it.
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-nav">
+                <a href="/">← Back to Dashboard</a>
+            </div>
+            <p>Process Pro AI & Automation Solutions | Vaishali Mehmi</p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">Based on: Van Clief & McDermott, Model Workspace Protocol (2026)</p>
+            <p style="margin-top: 20px; color: #30363d; font-size: 0.8rem;">Production-grade AI architecture for healthcare, financial services, and enterprise. Each course is battle-tested across deployed agents.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!--
+name: ICM Concept Map
+type: reference
+version: 1.0
+status: canonical
+audience: [All]
+industry: [all]
+level: [beginner, intermediate]
+provenance: grounded/Van Clief & McDermott 2026
+owner: V
+layer: 00-core
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICM Concept Map: Folder Structure as AI Orchestration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FAF7F2;
+            color: #1a1208;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #C4522A;
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #1a1208;
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #C4522A;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 0.95em;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .breadcrumb a {
+            color: #2A7A6E;
+            text-decoration: none;
+            border-bottom: 1px solid #2A7A6E;
+        }
+
+        .breadcrumb a:hover {
+            color: #1a5f5a;
+        }
+
+        /* Grid Layout */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Zone A: Full width top */
+        .zone-a {
+            grid-column: 1 / -1;
+        }
+
+        /* Zone B: Centre, spans full width */
+        .zone-b {
+            grid-column: 1 / -1;
+        }
+
+        /* Zone C: Left */
+        .zone-c {
+            grid-column: 1;
+        }
+
+        /* Zone D: Right */
+        .zone-d {
+            grid-column: 2;
+        }
+
+        /* Zone E: Bottom left */
+        .zone-e {
+            grid-column: 1;
+        }
+
+        /* Zone F: Bottom right */
+        .zone-f {
+            grid-column: 2;
+        }
+
+        /* Zone styling */
+        .zone {
+            border: 1px solid #C4522A;
+            padding: 30px;
+            background-color: #FFFBF7;
+            position: relative;
+        }
+
+        .zone-label {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+            letter-spacing: 0.15em;
+            color: #C4522A;
+            text-transform: uppercase;
+        }
+
+        .zone-content {
+            margin-top: 30px;
+        }
+
+        /* Decorative connectors */
+        .connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: #C4522A;
+            opacity: 0.6;
+        }
+
+        /* Zone A: The Problem */
+        .problem-statement {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1a1208;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .problem-statement span {
+            color: #C4522A;
+            font-style: italic;
+        }
+
+        .properties {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .property {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background-color: #F5EFE8;
+            border-left: 3px solid #2A7A6E;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .what-you-dont-need {
+            background-color: #FFF0E8;
+            padding: 20px;
+            border-left: 3px solid #9B7D2E;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+
+        .what-you-dont-need strong {
+            color: #C4522A;
+        }
+
+        .control-surface {
+            font-size: 1.2em;
+            color: #2A6E8E;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #E8F0F7;
+            border-left: 3px solid #2A6E8E;
+        }
+
+        /* Zone B: The Solution */
+        .solution-mechanism {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .mechanism-part {
+            padding: 20px;
+            background-color: #F9F4ED;
+            border: 1px solid #E8DFD5;
+            text-align: center;
+        }
+
+        .mechanism-part h4 {
+            font-size: 1.1em;
+            color: #C4522A;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .mechanism-part p {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .folder-structure {
+            background-color: #2A2520;
+            color: #E8DFD5;
+            padding: 20px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.7;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .folder-structure code {
+            color: #E8DFD5;
+        }
+
+        .layer-annotation {
+            color: #9B7D2E;
+            font-style: italic;
+            font-size: 0.8em;
+        }
+
+        /* Zone C: The 5 Principles */
+        .principles-list {
+            list-style: none;
+        }
+
+        .principle {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #E8DFD5;
+        }
+
+        .principle:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .principle-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background-color: #C4522A;
+            color: white;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 0.9em;
+        }
+
+        .principle-title {
+            font-weight: bold;
+            color: #1a1208;
+            margin: 8px 0 6px 0;
+        }
+
+        .principle-ancestor {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Zone D: Key Distinction */
+        .distinction-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .layer-column {
+            padding: 20px;
+            border: 1px solid #E8DFD5;
+        }
+
+        .layer-column.recipe {
+            background-color: #F5F0EB;
+        }
+
+        .layer-column.ingredients {
+            background-color: #EBF2F5;
+        }
+
+        .layer-column h5 {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #1a1208;
+        }
+
+        .layer-column .layer-label {
+            font-size: 0.85em;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .layer-examples {
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .layer-examples strong {
+            color: #C4522A;
+        }
+
+        .layer-property {
+            font-size: 0.85em;
+            padding: 8px;
+            background-color: rgba(196, 82, 42, 0.08);
+            margin-top: 8px;
+            border-left: 2px solid #C4522A;
+            padding-left: 12px;
+        }
+
+        .token-metrics {
+            background-color: #FFF9F5;
+            padding: 20px;
+            border-left: 3px solid #9B7D2E;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .metric-value {
+            color: #2A7A6E;
+        }
+
+        .metric-caveat {
+            font-size: 0.85em;
+            color: #666;
+            font-style: italic;
+            margin-top: 15px;
+            border-top: 1px solid #E8DFD5;
+            padding-top: 12px;
+        }
+
+        /* Zone E: Where It Works/Breaks */
+        .works-breaks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .works-column, .breaks-column {
+            padding: 20px;
+            border: 1px solid #E8DFD5;
+        }
+
+        .works-column {
+            background-color: #F0F8F5;
+        }
+
+        .breaks-column {
+            background-color: #FFF0E8;
+        }
+
+        .works-column h5, .breaks-column h5 {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .works-column h5 {
+            color: #2A7A6E;
+        }
+
+        .breaks-column h5 {
+            color: #C4522A;
+        }
+
+        .item-list {
+            list-style: none;
+            font-size: 0.95em;
+        }
+
+        .item-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .item-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #C4522A;
+        }
+
+        .works-column .item-list li:before {
+            color: #2A7A6E;
+        }
+
+        /* Zone F: Research Questions */
+        .research-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .question {
+            padding: 16px;
+            background-color: #F9F4ED;
+            border-left: 3px solid #2A6E8E;
+            border-radius: 2px;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: #2A6E8E;
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 50%;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .zone-a, .zone-b, .zone-c, .zone-d, .zone-e, .zone-f {
+                grid-column: 1;
+            }
+
+            .solution-mechanism {
+                grid-template-columns: 1fr;
+            }
+
+            .distinction-container {
+                grid-template-columns: 1fr;
+            }
+
+            .works-breaks {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+        }
+
+        /* Print-friendly */
+        @media print {
+            body {
+                background-color: white;
+            }
+
+            .zone {
+                page-break-inside: avoid;
+            }
+
+            .breadcrumb {
+                display: none;
+            }
+        }
+
+        /* Hover effects */
+        .zone {
+            transition: box-shadow 0.2s ease;
+        }
+
+        .zone:hover {
+            box-shadow: 0 2px 8px rgba(196, 82, 42, 0.1);
+        }
+
+        .property:hover,
+        .mechanism-part:hover,
+        .question:hover {
+            background-color: rgba(196, 82, 42, 0.04);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #E8DFD5;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .footer-note {
+            font-style: italic;
+            color: #999;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ICM Concept Map</h1>
+            <p class="subtitle">How Folder Structure Becomes AI Orchestration</p>
+            <p class="breadcrumb">
+                &larr; <a href="../../COACHING_PORTFOLIO_DASHBOARD.html">Back to Portfolio</a>
+            </p>
+        </header>
+
+        <div class="concept-grid">
+            <!-- Zone A: The Problem -->
+            <div class="zone zone-a">
+                <div class="zone-label">Zone A</div>
+                <div class="zone-content">
+                    <div class="problem-statement">
+                        Sequential AI workflows with <span>human review at each stage</span>
+                    </div>
+
+                    <div class="properties">
+                        <div class="property">Sequential</div>
+                        <div class="property">Reviewable</div>
+                        <div class="property">Repeatable</div>
+                    </div>
+
+                    <div class="what-you-dont-need">
+                        <strong>What existing frameworks give you that you don't need:</strong><br>
+                        Memory management · Concurrent agents · Message-passing · Dynamic routing
+                    </div>
+
+                    <div class="control-surface">
+                        ↝ The control surface can be simpler
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone B: The Solution -->
+            <div class="zone zone-b">
+                <div class="zone-label">Zone B</div>
+                <div class="zone-content">
+                    <div class="solution-mechanism">
+                        <div class="mechanism-part">
+                            <h4>1. Numbered Folders</h4>
+                            <p>Stage sequencing — enforces workflow order</p>
+                        </div>
+                        <div class="mechanism-part">
+                            <h4>2. Markdown Files</h4>
+                            <p>Context delivery — layer-based information hiding</p>
+                        </div>
+                        <div class="mechanism-part">
+                            <h4>3. Local Scripts</h4>
+                            <p>Mechanical work — no AI needed, just execution</p>
+                        </div>
+                    </div>
+
+                    <div class="folder-structure">
+<code>workspace/
+├── CLAUDE.md          <span class="layer-annotation">Layer 0 — "Where am I?"</span>
+├── CONTEXT.md         <span class="layer-annotation">Layer 1 — "Where do I go?"</span>
+└── stages/
+    ├── 01_research/
+    │   ├── CONTEXT.md <span class="layer-annotation">Layer 2 — "What do I do?"</span>
+    │   ├── references/   <span class="layer-annotation">Layer 3 — "What rules apply?"</span>
+    │   └── output/      <span class="layer-annotation">Layer 4 — "What am I working with?"</span>
+    ├── 02_script/
+    └── 03_production/</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone C: The 5 Principles -->
+            <div class="zone zone-c">
+                <div class="zone-label">Zone C</div>
+                <div class="zone-content">
+                    <ul class="principles-list">
+                        <li class="principle">
+                            <span class="principle-number">1</span>
+                            <div class="principle-title">One stage, one job</div>
+                            <div class="principle-ancestor">McIlroy Unix (1978)</div>
+                        </li>
+                        <li class="principle">
+                            <span class="principle-number">2</span>
+                            <div class="principle-title">Plain text interface</div>
+                            <div class="principle-ancestor">Kernighan & Pike</div>
+                        </li>
+                        <li class="principle">
+                            <span class="principle-number">3</span>
+                            <div class="principle-title">Layered context loading</div>
+                            <div class="principle-ancestor">Parnas information hiding (1972)</div>
+                        </li>
+                        <li class="principle">
+                            <span class="principle-number">4</span>
+                            <div class="principle-title">Every output is an edit surface</div>
+                            <div class="principle-ancestor">Horvitz mixed-initiative (1999)</div>
+                        </li>
+                        <li class="principle">
+                            <span class="principle-number">5</span>
+                            <div class="principle-title">Configure factory, not product</div>
+                            <div class="principle-ancestor">Feldman Make (1979)</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Zone D: Key Distinction -->
+            <div class="zone zone-d">
+                <div class="zone-label">Zone D</div>
+                <div class="zone-content">
+                    <div class="distinction-container">
+                        <div class="layer-column recipe">
+                            <h5>Layer 3</h5>
+                            <div class="layer-label">The Recipe</div>
+                            <div class="layer-examples">
+                                <strong>Examples:</strong><br>
+                                voice.md<br>
+                                design-system.md<br>
+                                conventions.md
+                            </div>
+                            <div class="layer-property">
+                                ✓ Stable across runs<br>
+                                ✓ Internalise as constraints
+                            </div>
+                        </div>
+                        <div class="layer-column ingredients">
+                            <h5>Layer 4</h5>
+                            <div class="layer-label">The Ingredients</div>
+                            <div class="layer-examples">
+                                <strong>Examples:</strong><br>
+                                research-output.md<br>
+                                script-draft.md<br>
+                                analysis.md
+                            </div>
+                            <div class="layer-property">
+                                ✓ Changes every run<br>
+                                ✓ Process as input
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="token-metrics">
+                        <div class="metric-row">
+                            <span>Per-stage tokens (mean):</span>
+                            <span class="metric-value">5.2k–5.6k</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Monolithic equivalent:</span>
+                            <span class="metric-value">~42k</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Token compression ratio:</span>
+                            <span class="metric-value">8:1</span>
+                        </div>
+                        <div class="metric-caveat">
+                            Fig. 3 · Script-to-animation workspace only · paper does not claim these generalise
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone E: Where It Works/Breaks -->
+            <div class="zone zone-e">
+                <div class="zone-label">Zone E</div>
+                <div class="zone-content">
+                    <div class="works-breaks">
+                        <div class="works-column">
+                            <h5>✓ Works Well</h5>
+                            <ul class="item-list">
+                                <li>Sequential workflows</li>
+                                <li>Reviewable outputs</li>
+                                <li>Repeatable processes</li>
+                                <li>Content production</li>
+                                <li>Research workflows</li>
+                                <li>Policy analysis</li>
+                            </ul>
+                        </div>
+                        <div class="breaks-column">
+                            <h5>✗ Breaks (Sec. 5.2)</h5>
+                            <ul class="item-list">
+                                <li>Real-time multi-agent collaboration</li>
+                                <li>High-concurrency systems</li>
+                                <li>Complex AI-driven branching</li>
+                                <li>Dynamic routing patterns</li>
+                                <li>Highly unpredictable outcomes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone F: Research Questions -->
+            <div class="zone zone-f">
+                <div class="zone-label">Zone F</div>
+                <div class="zone-content">
+                    <div class="research-questions">
+                        <div class="question">
+                            <span class="question-number">1</span>
+                            <span class="question-text">Does the hierarchy generalise across model families beyond Claude?</span>
+                        </div>
+                        <div class="question">
+                            <span class="question-number">2</span>
+                            <span class="question-text">As context windows grow to 200k+, does scoped loading matter less?</span>
+                        </div>
+                        <div class="question">
+                            <span class="question-number">3</span>
+                            <span class="question-text">Does ordering of context within a stage affect output quality?</span>
+                        </div>
+                        <div class="question">
+                            <span class="question-number">4</span>
+                            <span class="question-text">Does Layer 3/4 structural separation measurably improve consistency?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                Based on Van Clief & McDermott, "Information Hiding in AI Workflows: A Folder-Driven Architecture"
+            </p>
+            <p class="footer-note">
+                This concept map anchors the core teaching question: <em>How does folder structure become an AI orchestration method?</em>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

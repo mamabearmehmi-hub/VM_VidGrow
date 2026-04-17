@@ -1,0 +1,1384 @@
+<!--
+name: CEO/Board Evaluation Rubric
+type: rubric
+version: 1.0
+status: promoted
+audience: [CEO, Board, Executives]
+level: [beginner, intermediate]
+provenance: created/2026-04-17
+owner: V
+course: CEO & Board AI Literacy (6 modules)
+certification: Process Pro AI-Ready Leader
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO/Board AI Literacy — Evaluation Rubric</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1a1f3a;
+            --surface-light: #2d3748;
+            --accent: #10b981;
+            --accent-dark: #047857;
+            --accent-light: #6ee7b7;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--surface-light);
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--surface-light);
+            background: transparent;
+            color: var(--text);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-table thead {
+            background: var(--surface-light);
+        }
+
+        .rubric-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.95rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--surface-light);
+            vertical-align: top;
+        }
+
+        .rubric-table tbody tr {
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rubric-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: monospace;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .level-1 {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .level-2 {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+
+        .level-3 {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .level-4 {
+            background: rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            border: 1px solid #a78bfa;
+        }
+
+        .expandable-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--surface-light);
+            border-top: 2px solid var(--accent);
+            margin-top: 1rem;
+        }
+
+        .expandable-content.visible {
+            display: block;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .row-expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        .criteria-box {
+            background: var(--surface);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .criteria-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .criteria-text {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .observable-behavior {
+            color: var(--accent-light);
+        }
+
+        .evidence-required {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checklist-input {
+            margin-top: 0.3rem;
+            cursor: pointer;
+        }
+
+        .checklist-label {
+            flex: 1;
+        }
+
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .assessment-table td,
+        .assessment-table th {
+            padding: 0.75rem;
+            border: 1px solid var(--surface-light);
+            text-align: left;
+        }
+
+        .assessment-table th {
+            background: var(--surface-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .assessment-table input[type="radio"] {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .certification-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .certification-title {
+            font-size: 1.3rem;
+            color: var(--bg);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .certification-criteria {
+            color: var(--bg);
+            margin-top: 1rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .certification-criteria li {
+            margin: 0.5rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 1rem;
+            }
+
+            .mode-toggle {
+                display: none;
+            }
+
+            .expandable-content {
+                display: block;
+                background: #f5f5f5;
+                page-break-inside: avoid;
+            }
+
+            .rubric-table {
+                background: white;
+                border: 1px solid #ccc;
+            }
+
+            .rubric-table tr {
+                page-break-inside: avoid;
+            }
+
+            .level-badge,
+            .criteria-box {
+                border: 1px solid #ccc;
+            }
+
+            :root {
+                --text: black;
+                --text-secondary: #333;
+                --accent: #047857;
+            }
+        }
+
+        .hidden-mode {
+            display: none;
+        }
+
+        .hidden-mode.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CEO & Board AI Literacy</h1>
+            <p class="subtitle">Evaluation Rubric — 6-Module Course</p>
+            <div class="meta">
+                <span>📋 Version 1.0</span>
+                <span>👤 Coach-led assessment</span>
+                <span>✓ Certification path included</span>
+            </div>
+        </header>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="toggleMode('self')">Self-Assessment</button>
+            <button class="mode-btn" onclick="toggleMode('coach')">Coach Assessment</button>
+        </div>
+
+        <!-- SELF-ASSESSMENT MODE -->
+        <div id="self-mode" class="hidden-mode visible">
+            <div class="section">
+                <h2 class="section-title">📌 Pre-Course Self-Check</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Complete this before Module 1. Be honest — this baseline helps us track your progress.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Question</th>
+                        <th style="width: 150px;">Yes</th>
+                        <th style="width: 150px;">No</th>
+                        <th style="width: 150px;">Not Sure</th>
+                    </tr>
+                    <tr>
+                        <td>I can explain what AI is in one sentence without jargon</td>
+                        <td><input type="radio" name="q1" value="yes"></td>
+                        <td><input type="radio" name="q1" value="no"></td>
+                        <td><input type="radio" name="q1" value="unsure"></td>
+                    </tr>
+                    <tr>
+                        <td>I understand what the 60/30/10 rule means</td>
+                        <td><input type="radio" name="q2" value="yes"></td>
+                        <td><input type="radio" name="q2" value="no"></td>
+                        <td><input type="radio" name="q2" value="unsure"></td>
+                    </tr>
+                    <tr>
+                        <td>I can identify a compliance or audit risk in my organisation</td>
+                        <td><input type="radio" name="q3" value="yes"></td>
+                        <td><input type="radio" name="q3" value="no"></td>
+                        <td><input type="radio" name="q3" value="unsure"></td>
+                    </tr>
+                    <tr>
+                        <td>I know what an AI roadmap is for</td>
+                        <td><input type="radio" name="q4" value="yes"></td>
+                        <td><input type="radio" name="q4" value="no"></td>
+                        <td><input type="radio" name="q4" value="unsure"></td>
+                    </tr>
+                    <tr>
+                        <td>I've read about a 12-month AI transformation plan in my industry</td>
+                        <td><input type="radio" name="q5" value="yes"></td>
+                        <td><input type="radio" name="q5" value="no"></td>
+                        <td><input type="radio" name="q5" value="unsure"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎯 Module-by-Module Proficiency Levels</h2>
+
+                <!-- MODULE 1 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 1: What AI Is</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Can define AI without magic language; identifies it as pattern-matching + prediction</td>
+                                <td>Worksheet A1 completed</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Uses analogy (e.g., "like a fast intern who learned from examples") when explaining AI to a peer. Does not use buzzwords like "machine learning," "neural networks," or "intelligence."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Defines AI as "learning patterns from data and using them to predict or automate"</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet A1: "Explain AI in your own words (max 3 sentences)" — graded for clarity, no jargon</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Explains AI + gives 2 real examples from their industry</td>
+                                <td>Worksheet A2 with examples</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Names 2 AI uses in their sector (e.g., fraud detection in banking, demand forecasting in retail). Correctly identifies the pattern-matching part in each example.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Both examples are real, contextual to their industry; ✓ Pattern-matching is identified</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet A2: "Two AI applications in my sector — what patterns are they learning?"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Evaluates whether a use case is AI-solvable vs requiring human judgment</td>
+                                <td>Case study analysis (2 scenarios)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Given 2 business scenarios, correctly flags which one AI can solve (pattern-based, historical data available) and which requires human judgment (novel, value-dependent, ethical call).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 2 out of 2 scenarios correctly categorised; ✓ Reasoning is sound (mentions data availability, pattern-repetition, or judgment requirement)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Case study worksheet: "Is this AI-solvable? Why or why not?" for 2 scenarios from their domain</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Advises a peer on whether their organisation's AI plan is viable</td>
+                                <td>Peer review + verbal debrief</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Reviews a peer's AI proposal and flags 3+ critical questions: Is the problem pattern-based? Do you have the data? Is accuracy "good enough"? Does this require judgment calls your team would need to make?</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Flags 3+ valid questions; ✓ Identifies at least 1 risk (missing data, poor problem fit, human judgment required); ✓ Concludes with "viable" or "needs rework"</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Peer review memo (1 page): "Can this problem be solved by AI? What would I ask before funding it?"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 2: The 60/30/10 Rule</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Defines 60/30/10 and gives one example of it in action</td>
+                                <td>Worksheet B1: definition + example</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Explains: "60% is what AI does well, 30% is human oversight, 10% is the messy bit that breaks rules." Gives a real-world analogy (e.g., "like a house: 60% is the solid frame, 30% is inspections, 10% is the unexpected foundation issues").</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Correct definition of 60/30/10; ✓ Analogy is clear and contextual</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet B1: "Define 60/30/10 and give an example from your domain"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Breaks down a process into 60/30/10 components</td>
+                                <td>Worksheet B2: process map with labels</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Takes a current business process (e.g., "customer onboarding") and labels each step: Which 60% can AI automate? Which 30% needs a human sign-off? Which 10% will have exceptions?</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 3 categories are identified; ✓ Allocations make sense for the process; ✓ 10% section includes realistic exceptions</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet B2: Simple process map (flowchart or list) with "60% AI," "30% Human check," "10% Exception" labels</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Evaluates a vendor's proposal using 60/30/10 — identifies where they're underestimating complexity</td>
+                                <td>Proposal critique (1-2 pages)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Reviews a vendor pitch and asks: "Where's your 30%? Who is the human oversight?" and "What's in your 10% — have you thought through edge cases?" Spots when vendors claim 80% automation (unrealistic) or ignore the exception handling.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Identifies each component in the proposal; ✓ Flags at least 1 gap (e.g., "no mention of human review"); ✓ Questions are specific and answerable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Proposal critique: "Does this vendor's 60/30/10 split make sense? What are they missing?"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Builds a risk-weighted 60/30/10 for their own AI roadmap; adjusts the split based on regulatory/compliance constraints</td>
+                                <td>Custom roadmap (60/30/10 by use case)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">For 2+ AI initiatives in their roadmap, defines custom 60/30/10 splits: e.g., fraud detection needs 40/50/10 (more human oversight due to regulatory risk); internal process automation can be 70/25/5 (lower risk). Explains the trade-off.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 2+ use cases with custom splits; ✓ Splits vary based on risk/regulatory constraints; ✓ Reasoning is sound (e.g., "higher risk = more human oversight")</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Roadmap worksheet: 2+ AI initiatives with their custom 60/30/10 split and brief justification</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 3: Risk, Compliance & Audit Trails</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Identifies 1 risk in their organisation from AI; explains what an audit trail is</td>
+                                <td>Worksheet C1: risk + audit trail definition</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Names a risk: "We could automate claims approval and never know why we denied someone" or "Our AI could violate fair lending rules." Defines audit trail: "A record of what happened, who made the call, and why — so regulators can see how a decision was made."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Risk is real and organisation-specific; ✓ Audit trail definition is correct; ✓ Learner connects the two (audit trail = protection against the risk)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet C1: "One AI risk in my organisation" and "What is an audit trail?"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Identifies 3 risks + designs a basic audit trail for one process</td>
+                                <td>Risk register + audit trail mockup</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Creates a simple risk register: Model risk (accuracy), Compliance risk (fair treatment), Operational risk (system down). For one process, sketches what an audit trail should capture: "When decision made, who approved, what data was used, why AI said yes/no, who overrode it."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 distinct risk categories identified; ✓ Audit trail includes: timestamp, actor, inputs, reasoning, override; ✓ Format is clear and implementable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet C2: Risk register (3 categories) + simple table/outline of audit trail fields for 1 process</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Maps risks to controls; proposes audit logging for 2 regulated processes</td>
+                                <td>Risk-control matrix + logging spec</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">For 2 regulated processes (e.g., loan approval, claims payout), builds a matrix: Risk → What control prevents it → How audit trail proves the control worked. Example: "Model bias risk → human review at 30% → audit shows every decision and override rate by demographic."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 2 processes with identified controls; ✓ Each risk has a measurable control; ✓ Audit trail proves control execution; ✓ Logic is sound (control actually prevents the risk)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Risk-control matrix (1-2 pages): Risk | Control | How audit trail proves it works</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Drafts an AI governance policy; specifies audit requirements for board reporting</td>
+                                <td>Governance policy doc (2-3 pages)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes a policy that covers: (1) Which decisions require AI audit trails, (2) Retention period, (3) Who can access/modify them, (4) How the board gets a quarterly report (e.g., "override rate by use case, anomalies flagged"). Shows understanding of regulatory intent.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Policy covers all 4 areas above; ✓ Audit requirements are specific and measurable; ✓ Board reporting includes key metrics (accuracy, override rate, exceptions); ✓ Policy is implementable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Governance policy (2-3 pages): "AI Audit & Transparency Policy" covering scope, retention, access, board reporting</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 4 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 4: Reading an AI Roadmap</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Understands the 3 components of an AI roadmap: capability, risk, timeline</td>
+                                <td>Worksheet D1: component definitions</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Explains: Capability = what AI will do; Risk = what could go wrong; Timeline = phased roll-out. Gives example: "Q1: automate 60% with human review, Q2: improve accuracy to 95%, Q3: reduce human oversight to 30%."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 3 components defined; ✓ Example shows progression/phases; ✓ Learner sees roadmap as a plan, not a project</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet D1: "Name the 3 parts of an AI roadmap + give an example of each"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Reads a vendor's AI roadmap; identifies gaps or red flags</td>
+                                <td>Roadmap review: strengths + gaps</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Given a vendor's roadmap, questions: "Where's the risk mitigation?" "When do you hit 60/30/10 balance?" "What's your fallback if accuracy drops?" "Who's accountable for each phase?" Flags red flags: aggressive timelines, no mention of testing/validation, missing compliance gates.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Identifies 3+ questions or gaps; ✓ At least 1 red flag is flagged; ✓ Questions show understanding of roadmap components</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Roadmap review (1 page): "Roadmap assessment — what's strong, what's missing, what would I ask before funding?"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Writes a 12-month AI roadmap for their organisation's top 2 AI initiatives</td>
+                                <td>Roadmap doc with phases, gates, metrics</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">For 2 initiatives (e.g., "document classification," "customer churn prediction"), sketches: Phase 1 (Months 1-4): Build, test, 60/30/10 baseline. Phase 2 (Months 5-8): Expand coverage, hit accuracy target. Phase 3 (Months 9-12): Scale, reduce human oversight to 30%, governance. Each phase has a success metric and a go/no-go gate.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 phases with clear progression; ✓ 60/30/10 is visible (improves over time); ✓ Each phase has a metric and gate; ✓ Realistic timelines; ✓ Risks mentioned</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Roadmap (1-2 pages): 12-month plan for 2 initiatives with phases, metrics, gates, risk mitigation</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Presents AI roadmap to a board/exec team; anticipates and answers hard questions</td>
+                                <td>Presentation + Q&A debrief</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Presents roadmap (10 mins) covering: Business case, phased approach, 60/30/10 baseline + improvement plan, key risks + mitigation, board governance (metrics, reporting cadence, escalation path). In Q&A, answers: "What if accuracy is bad?" "How much human oversight is needed?" "Can we speed this up?" "What's the ROI?" with credible, roadmap-backed responses.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Presentation covers all 5 areas above; ✓ Answers 3+ hard questions without fudging; ✓ Shows confidence in roadmap + realism about risks; ✓ Board would fund this</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Board pitch (slides + notes) + debrief summary of Q&A and how you'd handle the toughest question</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 5 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 5: The 12-Month Transformation</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Names 3 phases of AI transformation: Foundation, Scaling, Optimisation</td>
+                                <td>Worksheet E1: phase descriptions</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Explains: Foundation (Months 1-4) = build + test one pilot with 60/30/10 split. Scaling (Months 5-8) = expand to 3-5 use cases, improve accuracy. Optimisation (Months 9-12) = reduce human oversight, automate governance, measure ROI. Gives one real example of each.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 phases defined; ✓ Each has a clear purpose; ✓ Examples are contextual and realistic</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet E1: "Describe the 3 transformation phases + one example of each from my domain"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Maps their organisation's current state to a transformation phase; identifies next 3 steps</td>
+                                <td>Self-assessment matrix + action plan</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Says: "We're in Foundation — we've piloted claims automation with 70% accuracy and basic audit trail, but we're not yet at 60/30/10." Identifies next 3 steps: "1) Hire audit person, 2) Build override tracking, 3) Expand to 2nd use case." Each step is concrete and doable in 30 days.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Current state is self-aware and accurate; ✓ 3 next steps identified; ✓ Each step is specific, time-bound, and measurable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Self-assessment (1 page): "Where we are in the transformation + 3 next actions (30 days each)"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Designs a 12-month transformation plan for their organisation; includes people, process, governance</td>
+                                <td>Transformation plan (3-4 pages)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds a 12-month plan covering: Phase 1 (Foundation) — which 1-2 use cases, who's on the team, success metrics. Phase 2 (Scaling) — how many more use cases, what new skills do teams need, org changes. Phase 3 (Optimisation) — how to reduce human oversight, measure enterprise ROI, board reporting. Includes hiring, training, process changes, governance milestones.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 3 phases planned; ✓ People/process/governance are addressed; ✓ Metrics are measurable; ✓ Risks and dependencies noted; ✓ Budget/resource estimate provided</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Transformation plan (3-4 pages): Phase breakdown, team/skills, milestones, metrics, budget, governance structure</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Leads and monitors transformation; adjusts roadmap based on learning; reports to board quarterly</td>
+                                <td>Quarterly transformation review + board update</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">After 6+ months in Foundation, leads a quarterly review: "We achieved X% accuracy faster than planned, but teams need more governance training. Adjusting Phase 2 timeline." Reports to board: "Foundation is complete. 3 use cases live. Moving to Scaling with 5 new initiatives." Shows metrics (accuracy, human overhead, ROI), risks (skill gaps, model drift), and what's working.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Review is data-driven (metrics, learnings); ✓ Roadmap is adjusted thoughtfully; ✓ Board update is clear, metrics-heavy, realistic; ✓ Risks are owned and mitigated</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Quarterly transformation review (2 pages) + board update slide deck (8-10 slides)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 6 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 6: Speaking AI to the Board</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Names the 4 board-level AI questions; defines what each one means</td>
+                                <td>Worksheet F1: question definitions</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Lists: (1) Can we audit this? (Can we show regulators how decisions are made?) (2) Who's liable? (If it goes wrong, who's responsible?) (3) Is the model drift-safe? (Will it stay accurate or do we need retraining?) (4) What's the compliance gap? (What rules does this touch? Do we need legal approval?)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 questions listed; ✓ Each definition is clear and non-technical; ✓ Learner understands why each matters to a board</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet F1: "The 4 board-level AI questions — define each and explain why it matters"</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Informed</span></td>
+                                <td>Answers all 4 board questions for a real AI initiative in their org</td>
+                                <td>Board brief (1 page per question)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">For their org's AI initiative (e.g., fraud detection), answers: (1) Auditability: "Every fraud decision is logged with what signals triggered it, reviewed by analyst within 48h." (2) Liability: "Team lead owns false positives, CRO owns regulatory breaches." (3) Drift safety: "Retraining monthly, accuracy monitored weekly, alert if drops >2%." (4) Compliance: "Fair lending review done, no demographic bias detected, model card filed with legal."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 questions answered specifically; ✓ Answers are grounded in real controls/metrics; ✓ No hand-waving; ✓ Each answer shows a clear owner and process</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Board brief (4 pages, 1 per question): For each question, provide a clear, one-page answer with metrics and owner</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Strategic</span></td>
+                                <td>Delivers a 15-minute board presentation on an AI initiative; handles pushback</td>
+                                <td>Presentation + Q&A notes</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Presents in plain English: Business problem → AI solution → 60/30/10 approach → 3 risks + how you're controlling them → key metrics → board's role (set tolerance, approve policy, get quarterly updates). When pushed ("Won't AI eliminate jobs?" "Can we guarantee 99% accuracy?"), answers honestly: "We expect 15% admin reduction, retraining budget is $X." "No, accuracy will be 92%, human review catches the 8%."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Clear, jargon-free presentation (15 mins); ✓ Covers all 4 board questions; ✓ Handles 3+ pushback questions; ✓ Shows executive presence; ✓ Board would vote yes</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Presentation (10-12 slides) + Q&A debrief (1 page) — how you'd handle the top 3 tough questions</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Governing</span></td>
+                                <td>Leads board AI governance; conducts quarterly AI risk review; escalates appropriately</td>
+                                <td>Governance charter + 3-month review</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Creates an "AI Governance Charter" outlining: Board's role (approve major initiatives, review risks quarterly, set risk tolerance). Escalation rules (accuracy drop >5% = immediate escalation, new regulation = emergency review). Quarterly reporting: accuracy by use case, model retraining schedule, compliance status, accidents/near-misses. Conducts first review: "We have model drift on 1 initiative — moving to monthly retraining. Compliance team flagged new GDPR implication — legal to advise in Q2."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Governance charter is clear and actionable; ✓ Roles/responsibilities defined; ✓ Escalation rules are specific; ✓ First quarterly review is metrics-heavy and candid about risks; ✓ Board would adopt this</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">AI Governance Charter (2 pages) + first quarterly review memo (1.5 pages, metrics + escalations)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✓ Post-Module 3 Checkpoint</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">After completing Modules 1, 2, 3 (roughly end of week 3-4), take this checkpoint. You should be at Level 2 minimum across all three modules.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Module</th>
+                        <th>Level 1 (Aware)</th>
+                        <th>Level 2 (Informed)</th>
+                        <th>Level 3 (Strategic)</th>
+                    </tr>
+                    <tr>
+                        <td>Module 1: What AI Is</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td>Module 2: 60/30/10 Rule</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td>Module 3: Risk & Compliance</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                </table>
+                <p style="margin-top: 1rem; color: var(--text-secondary); font-style: italic;">If you're below Level 2 on any module, loop back and redo the worksheet before continuing.</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✓ Post-Course Proficiency Summary</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">End-of-course checklist. You should be Level 3+ on all modules to earn certification.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Module</th>
+                        <th>L1</th>
+                        <th>L2</th>
+                        <th>L3</th>
+                        <th>L4</th>
+                        <th>Certifiable?</th>
+                    </tr>
+                    <tr>
+                        <td>Module 1: What AI Is</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 2: 60/30/10</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 3: Risk & Compliance</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 4: Reading Roadmaps</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 5: 12-Month Transformation</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 6: Speaking to the Board</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- COACH ASSESSMENT MODE -->
+        <div id="coach-mode" class="hidden-mode">
+            <div class="section">
+                <h2 class="section-title">📋 Coach Assessment Template</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Use this after each module (or after final capstone) to score learner proficiency. Mark the highest level achieved.</p>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Learner Name</label>
+                        <input type="text" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Assessment Date</label>
+                        <input type="date" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Module(s) Assessed</label>
+                        <input type="text" placeholder="e.g., All 6 modules or Module 3 only" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 1: What AI Is</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Can explain AI; defines 60/30/10; identifies 1 risk)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Gives 2 industry examples; identifies pattern-matching)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Evaluates AI-solvable vs human judgment; 2/2 scenarios correct)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m1" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Reviews peer proposal; flags 3+ questions and 1+ risk)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 2: The 60/30/10 Rule</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Defines 60/30/10; gives one example)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Breaks down process into 60/30/10 components; labels make sense)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Evaluates vendor proposal; identifies gaps in 30% or 10%)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m2" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Custom 60/30/10 for 2+ use cases; varies by risk; reasoning is sound)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 3: Risk, Compliance & Audit Trails</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Identifies 1 org risk; explains audit trail)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Identifies 3 risks; designs basic audit trail with key fields)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Maps 2 regulated processes to controls; audit trail proves control works)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m3" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Drafts AI governance policy; specifies audit/board reporting requirements)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 4: Reading an AI Roadmap</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Names 3 components: capability, risk, timeline)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Reads vendor roadmap; identifies 3+ gaps or red flags)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Writes 12-month roadmap for 2 initiatives with phases, gates, metrics)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m4" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Presents to board; answers 3+ hard questions credibly)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 5: The 12-Month Transformation</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Names 3 phases: Foundation, Scaling, Optimisation)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Maps current state to phase; identifies 3 next steps)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Designs 12-month plan covering people, process, governance)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m5" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Leads transformation; adjusts roadmap; quarterly board updates)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 6: Speaking AI to the Board</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="1" style="margin-right: 0.75rem;"> Level 1: Aware (Names 4 board questions; defines each)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="2" style="margin-right: 0.75rem;"> Level 2: Informed (Answers all 4 board questions for a real initiative)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="3" style="margin-right: 0.75rem;"> Level 3: Strategic (Delivers 15-min board presentation; handles 3+ pushback questions)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m6" value="4" style="margin-right: 0.75rem;"> Level 4: Governing (Leads AI governance; quarterly risk review; escalates appropriately)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..." style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Overall Assessment</h3>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">Ready for Certification?</label>
+                        <div style="display: flex; gap: 2rem;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="yes" style="margin-right: 0.5rem;"> ✓ Yes (Level 3+ on all 6 modules)
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="loop" style="margin-right: 0.5rem;"> ⟳ Loop (Needs rework on specific modules)
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">If looping, which modules?</label>
+                        <textarea placeholder="e.g., Module 3 and 4 — learner needs to strengthen risk analysis and roadmap reading" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="certification-box">
+            <h2 class="certification-title">🏆 Process Pro AI-Ready Leader Certification</h2>
+            <p style="color: var(--bg); margin-bottom: 1rem;">Earned by completing the CEO & Board AI Literacy course with Level 3+ proficiency across all 6 modules.</p>
+            <ul class="certification-criteria">
+                <li><strong>Module 1 (What AI Is):</strong> Level 3+ — Evaluate AI-solvable problems; advise peers on viability</li>
+                <li><strong>Module 2 (60/30/10):</strong> Level 3+ — Map processes; evaluate vendor proposals; build risk-weighted splits</li>
+                <li><strong>Module 3 (Risk & Compliance):</strong> Level 3+ — Identify risks; design audit trails; map controls to regulations</li>
+                <li><strong>Module 4 (Roadmap Reading):</strong> Level 3+ — Write 12-month AI roadmap; present to board with metrics</li>
+                <li><strong>Module 5 (Transformation):</strong> Level 3+ — Design transformation plan; lead quarterly reviews; adjust roadmap</li>
+                <li><strong>Module 6 (Board Speaking):</strong> Level 3+ — Deliver board presentation; answer hard questions; govern AI governance</li>
+            </ul>
+            <p style="color: var(--bg); margin-top: 1.5rem; font-style: italic;">Upon certification, learner is qualified to: Lead AI initiatives in their organisation, Approve/evaluate AI proposals, Report to board on AI governance, Advise C-suite on AI strategy.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode(mode) {
+            const selfMode = document.getElementById('self-mode');
+            const coachMode = document.getElementById('coach-mode');
+            const buttons = document.querySelectorAll('.mode-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'self') {
+                selfMode.classList.add('visible');
+                coachMode.classList.remove('visible');
+            } else {
+                selfMode.classList.remove('visible');
+                coachMode.classList.add('visible');
+            }
+        }
+
+        function toggleRow(row) {
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.classList.contains('expandable-row')) {
+                nextRow.style.display = nextRow.style.display === 'none' ? 'table-row' : 'none';
+                row.classList.toggle('row-expanded');
+            }
+        }
+    </script>
+</body>
+</html>

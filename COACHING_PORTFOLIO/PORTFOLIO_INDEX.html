@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Index | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;line-height:1.7}
+  .header{background:#1e293b;padding:1.5rem 2rem;border-bottom:1px solid #334155}
+  .nav{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+  .back{color:#64748b;text-decoration:none;font-size:.85rem}
+  .back:hover{color:#94a3b8}
+  .header h1{font-size:1.5rem;font-weight:700;color:#f1f5f9}
+  .content{max-width:900px;margin:0 auto;padding:2rem}
+  h1{font-size:1.5rem;font-weight:700;color:#f1f5f9;margin:1.5rem 0 .75rem}
+  h2{font-size:1.1rem;font-weight:700;color:#e2e8f0;margin:1.5rem 0 .5rem;padding-top:1rem;border-top:1px solid #1e293b}
+  h3{font-size:.9rem;font-weight:600;color:#a78bfa;margin:1rem 0 .35rem}
+  p{font-size:.82rem;color:#94a3b8;margin:.25rem 0}
+  li{font-size:.82rem;color:#94a3b8;margin:.2rem 0 .2rem 1.5rem;list-style:disc}
+  li.sub{margin-left:2.5rem;list-style:circle}
+  code{background:#1e293b;color:#a78bfa;padding:.1rem .3rem;border-radius:3px;font-size:.78rem;font-family:monospace}
+  strong{color:#e2e8f0}
+  hr{border:none;border-top:1px solid #1e293b;margin:1.5rem 0}
+  table{width:100%;border-collapse:collapse;margin:.75rem 0}
+  td{font-size:.78rem;color:#94a3b8;padding:.4rem .75rem;border:1px solid #1e293b}
+  tr:nth-child(odd) td{background:#1e293b22}
+  tr:first-child td{font-weight:700;color:#f1f5f9;background:#1e293b}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="nav">
+    <a href="COACHING_PORTFOLIO_DASHBOARD.html" class="back">← Dashboard</a>
+  </div>
+  <h1>Portfolio Master Index</h1>
+</div>
+<div class="content">
+<h1>COACHING_PORTFOLIO Master Retrieval Index</h1>
+
+<p><strong>Purpose:</strong> This index exists for one purpose: find any asset in under 30 seconds. It is the librarian's map.</p>
+
+<p><strong>For:</strong> V, coaches, clients, Claude agents (Librarian role).</p>
+
+<hr>
+
+<h2>Section 1: Operating System Layer Map</h2>
+
+<tr><td>Layer</td><td>Name</td><td>Purpose</td><td>Status</td><td>File Count</td></tr>
+<tr><td><strong>00</strong></td><td>Core Governance</td><td>Doctrine, schema, agent roles, ICM masterclass</td><td>COMPLETE</td><td>7 files</td></tr>
+<tr><td><strong>01</strong></td><td>Domain Packs</td><td>Industry-specific asset packs (asset mgmt, healthcare, etc.)</td><td>ACTIVE</td><td>1 file (asset mgmt)</td></tr>
+<tr><td><strong>02</strong></td><td>Depth Levels</td><td>Future: L1/L2/L3 proficiency tracks</td><td>EMPTY</td><td>0 files</td></tr>
+<tr><td><strong>03</strong></td><td>Skills</td><td>Modular coaching skills (plan generator, reviewer, mapper)</td><td>ACTIVE</td><td>3 files</td></tr>
+<tr><td><strong>04</strong></td><td>Coaching Courses</td><td>4 full curricula (CEO/Board, Founders, Dev Teams, BAs)</td><td>COMPLETE</td><td>7 files</td></tr>
+<tr><td><strong>05</strong></td><td>Evaluations</td><td>Rubrics + certification criteria</td><td>COMPLETE</td><td>2 files</td></tr>
+<tr><td><strong>06</strong></td><td>Self-Healing Inbox</td><td>Triage rules + intake template</td><td>COMPLETE</td><td>2 files</td></tr>
+<tr><td><strong>07</strong></td><td>Adapters</td><td>Client customizations (per-engagement)</td><td>EMPTY</td><td>TBD</td></tr>
+<tr><td><strong>99</strong></td><td>Archive</td><td>Retired/superseded files</td><td>MINIMAL</td><td>1 file (archived)</td></tr>
+
+<p><strong>Total Active Assets:</strong> 22 files across 8 layers  </p>
+<p><strong>Total Structure Capacity:</strong> 32 slots (room to grow)</p>
+
+<hr>
+
+<h2>Section 2: Canonical Layer (00-core)</h2>
+
+<h3>Governance Files</h3>
+
+<p>#### CANONICAL_DOCTRINE.md</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/CANONICAL_DOCTRINE.md</code></li>
+<li><strong>Purpose:</strong> Coaching constitution. 5 non-negotiable principles for all assets.</li>
+<li><strong>Key Facts:</strong></li>
+<li class="sub">Principle 1: Evidence-grounded (no AI hype)</li>
+<li class="sub">Principle 2: Context engineering (Karpathy, Liu et al)</li>
+<li class="sub">Principle 3: U-shaped editing (threat/mitigation flow)</li>
+<li class="sub">Principle 4: Stage contracts (explicit gates, client hand-off points)</li>
+<li class="sub">Principle 5: Human review gates (escalation criteria)</li>
+<li><strong>Tags:</strong> <code>governance</code>, <code>foundational</code>, <code>sign-off-required</code></li>
+
+<p>#### METADATA_SCHEMA.md</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/METADATA_SCHEMA.md</code></li>
+<li><strong>Purpose:</strong> YAML frontmatter spec. Every asset must conform.</li>
+<li><strong>Key Fields:</strong> title, owner, purpose, version, last_updated, tags, prerequisites, course_id, level (Aware/Competent/Proficient/Governing)</li>
+<li><strong>Use Case:</strong> Enables keyword search, filtering by level, auto-linking between assets</li>
+<li><strong>Tags:</strong> <code>schema</code>, <code>metadata</code>, <code>machine-readable</code></li>
+
+<p>#### AGENT_ROLES.md</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/AGENT_ROLES.md</code></li>
+<li><strong>Purpose:</strong> 6 agent roles for the OS. Who can do what.</li>
+<li><strong>Roles:</strong> Librarian (search/retrieve), Curator (quality gates), Builder (create), Evaluator (assess), Adapter (customize), Maintainer (version/archive)</li>
+<li><strong>Use Case:</strong> Role-based access control; Claude agents use this to self-limit</li>
+<li><strong>Tags:</strong> <code>governance</code>, <code>roles</code>, <code>access-control</code></li>
+
+<h3>ICM Masterclass Suite</h3>
+
+<p>#### ICM_Teaching_Masterclass.html</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/ICM_Masterclass/ICM_Teaching_Masterclass.html</code></li>
+<li><strong>Purpose:</strong> Interactive teaching artifact. History 1972→2026, 5 principles, visual timeline.</li>
+<li><strong>Content:</strong></li>
+<li class="sub">Era 1: Context machines (1972–2000)</li>
+<li class="sub">Era 2: Prompt engineering (2020–2024)</li>
+<li class="sub">Era 3: Stage contracts (2024–2026)</li>
+<li class="sub">Interactive timeline with tooltips</li>
+<li><strong>Tags:</strong> <code>teaching</code>, <code>history</code>, <code>foundational</code>, <code>interactive</code></li>
+
+<p>#### ICM_4Pass_Teaching_Guide.html</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/ICM_Masterclass/ICM_4Pass_Teaching_Guide.html</code></li>
+<li><strong>Purpose:</strong> 4-tab interactive. Beginner→Expert progression.</li>
+<li><strong>Tabs:</strong> Overview | Concepts | Practice | Mastery</li>
+<li><strong>Use Case:</strong> Self-paced learning for new coaches</li>
+<li><strong>Tags:</strong> <code>teaching</code>, <code>interactive</code>, <code>beginner→advanced</code>, <code>self-paced</code></li>
+
+<p>#### ICM_Concept_Map.html</p>
+<li><strong>Path:</strong> <code>COACHING_PORTFOLIO/00-core/ICM_Masterclass/ICM_Concept_Map.html</code></li>
+<li><strong>Purpose:</strong> 6-zone visual concept map. Context engineering taxonomy.</li>
+<li><strong>Zones:</strong> Foundation | Principles | Patterns | Anti-patterns | Tools | Case Studies</li>
+<li><strong>Tags:</strong> <code>visual</code>, <code>concept-map</code>, <code>reference</code></li>
+
+<hr>
+
+<h2>Section 3: Domain Packs (01-domains)</h2>
+
+<h3>Asset Management Industry Pack</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/01-domains/domain_asset_management.html</code></td></tr>
+<tr><td><strong>Purpose</strong></td><td>Industry-specific asset pack: domain knowledge + regulatory context + kill criteria</td></tr>
+<tr><td><strong>Components</strong> (6 modules)</td><td>• 60/30/10 breakdown (asset class distribution) • SMCR structure (compliance roles) • MiFID II requirements • Consumer Duty (FCA) • Stage contracts (client hand-offs) • Kill criteria (when ICM fails)</td></tr>
+<tr><td><strong>Key Regulatory References</strong></td><td>FCA Consumer Duty (2023), SMCR regime, MiFID II/IID, EU AI Act (emerging)</td></tr>
+<tr><td><strong>Target Buyer</strong></td><td>Asset management firms (tier 1 & 2) seeking AI governance frameworks</td></tr>
+<tr><td><strong>Pricing Context</strong></td><td>£5–10k add-on to main coaching engagement; includes 1-week custom adaptation</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>domain-pack</code>, <code>regulated</code>, <code>asset-mgmt</code>, <code>SMCR</code>, <code>FCA</code>, <code>MiFID-II</code></td></tr>
+
+<hr>
+
+<h2>Section 4: Skills (03-skills)</h2>
+
+<h3>Coaching Plan Generator</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/03-skills/skill_coaching_plan_generator.md</code></td></tr>
+<tr><td><strong>Input Format</strong></td><td>Client brief (name, role, challenge, timeline, success criteria)</td></tr>
+<tr><td><strong>Output Format</strong></td><td>Personalised 4-week coaching plan (modules, milestones, hand-off points)</td></tr>
+<tr><td><strong>Primary Use Case</strong></td><td>Intake → Proposal stage (used by Librarian agent to respond to new enquiries)</td></tr>
+<tr><td><strong>Connected Courses</strong></td><td>Course 1 (CEO/Board), Course 2 (Founders), Course 3 (Dev Teams)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>skill</code>, <code>plan-generator</code>, <code>intake</code>, <code>proposal</code></td></tr>
+
+<h3>Architecture Reviewer</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/03-skills/skill_architecture_reviewer.md</code></td></tr>
+<tr><td><strong>Input Format</strong></td><td>AI setup description (tech stack, data pipeline, governance, escalation rules)</td></tr>
+<tr><td><strong>Output Format</strong></td><td>ICM audit report (3–5 findings: gaps, risks, recommendations)</td></tr>
+<tr><td><strong>Primary Use Case</strong></td><td>Client already has AI in place; audit their governance layer</td></tr>
+<tr><td><strong>Connected Courses</strong></td><td>Course 3 (Dev Teams), Course 4 (Business Analysts)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>skill</code>, <code>architecture-review</code>, <code>audit</code>, <code>governance</code></td></tr>
+
+<h3>Proposal System Mapper</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/03-skills/skill_proposal_system_mapper.md</code></td></tr>
+<tr><td><strong>Input Format</strong></td><td>Workflow description (request → recommendation → decision → execution)</td></tr>
+<tr><td><strong>Output Format</strong></td><td>ICM system map (60/30/10 breakdown, 4-stage pipeline, threats & mitigations)</td></tr>
+<tr><td><strong>Primary Use Case</strong></td><td>Map client's existing proposal workflow into ICM framework</td></tr>
+<tr><td><strong>Connected Courses</strong></td><td>Course 2 (Founders) — running example used in 6-week syllabus</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>skill</code>, <code>system-mapper</code>, <code>60/30/10</code>, <code>stage-contracts</code></td></tr>
+
+<hr>
+
+<h2>Section 5: Courses (04-coaching-assets)</h2>
+
+<h3>Course 1: CEO & Board Governance</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/04-coaching-assets/Course_1_CEO_Board/course_1_ceo_board.html</code></td></tr>
+<tr><td><strong>Audience</strong></td><td>C-suite, board members, governance officers</td></tr>
+<tr><td><strong>Level</strong></td><td>Beginner → Intermediate</td></tr>
+<tr><td><strong>Modules</strong></td><td>6 modules (Module 1: Doctrine; 2: Context engineering; 3: Threats; 4: Governance layers; 5: Stage contracts; 6: Board sign-off)</td></tr>
+<tr><td><strong>Duration</strong></td><td>6 weeks (1 module/week, async + 1 live Q&A per week)</td></tr>
+<tr><td><strong>Theme</strong></td><td>Emerald (governance, trust, clarity)</td></tr>
+<tr><td><strong>Rubric Link</strong></td><td><code>COACHING_PORTFOLIO/05-evaluations/rubric_ceo_board.html</code></td></tr>
+<tr><td><strong>Tags</strong></td><td><code>course</code>, <code>CEO</code>, <code>board</code>, <code>governance</code>, <code>beginner→intermediate</code></td></tr>
+
+<h3>Course 2: Founders (Full Curriculum)</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/04-coaching-assets/Course_2_Founders/course_2_founders.html</code></td></tr>
+<tr><td><strong>Audience</strong></td><td>Founders, product leads, early-stage tech companies</td></tr>
+<tr><td><strong>Level</strong></td><td>Beginner → Intermediate</td></tr>
+<tr><td><strong>Modules</strong></td><td>8 modules overview (see 6-week syllabus for detail)</td></tr>
+<tr><td><strong>Duration</strong></td><td>8 weeks (async)</td></tr>
+<tr><td><strong>Theme</strong></td><td>Amber (momentum, iteration, learning)</td></tr>
+<tr><td><strong>Rubric Link</strong></td><td><code>COACHING_PORTFOLIO/05-evaluations/rubric_founders_6week.html</code></td></tr>
+<tr><td><strong>Tags</strong></td><td><code>course</code>, <code>founders</code>, <code>startup</code>, <code>beginner→intermediate</code></td></tr>
+<tr><td><strong>Sub-Asset</strong></td><td><strong>6-Week Syllabus (detailed)</strong> — see Section 5.1 below</td></tr>
+
+<p>#### Course 2 Sub-Asset: FOUNDERS_6WEEK_SYLLABUS.html</p>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/04-coaching-assets/Course_2_Founders/FOUNDERS_6WEEK_SYLLABUS.html</code></td></tr>
+<tr><td><strong>Purpose</strong></td><td>Week-by-week breakdown of Course 2 (8-module curriculum). Running example: proposal system.</td></tr>
+<tr><td><strong>Structure</strong></td><td>• Week 1: Doctrine + case study (proposal workflow) • Week 2: 60/30/10 breakdown (e.g., proposal system components) • Week 3: Threats to validity (where proposals fail) • Week 4: Stage contracts (when founders hand off to operations) • Week 5: Live practice (map their actual proposal system) • Week 6: Capstone project + evaluation</td></tr>
+<tr><td><strong>Running Example</strong></td><td>Proposal system (request → recommendation → decision → execution). Founders apply ICM framework to their own system.</td></tr>
+<tr><td><strong>Capstone</strong></td><td>Certification: Prompt-Able → System-Operator (proficiency levels)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>course</code>, <code>founders</code>, <code>syllabus</code>, <code>running-example</code>, <code>capstone</code></td></tr>
+
+<h3>Course 3: Development Teams</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/04-coaching-assets/Course_3_Dev_Teams/course_3_dev_teams.html</code></td></tr>
+<tr><td><strong>Audience</strong></td><td>Engineering teams, platform leads, AI/ML engineers</td></tr>
+<tr><td><strong>Level</strong></td><td>Intermediate → Advanced</td></tr>
+<tr><td><strong>Modules</strong></td><td>10 modules (token costs, EU AI Act, human review gates, Karpathy patterns, voice.md)</td></tr>
+<tr><td><strong>Duration</strong></td><td>10 weeks (technical deep-dive)</td></tr>
+<tr><td><strong>Theme</strong></td><td>Blue (precision, technical rigor, depth)</td></tr>
+<tr><td><strong>Rubric Link</strong></td><td>Future (under development)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>course</code>, <code>dev-teams</code>, <code>technical</code>, <code>intermediate→advanced</code></td></tr>
+
+<h3>Course 4: Business Analysts</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/04-coaching-assets/Course_4_Business_Analysts/course_4_ba.html</code></td></tr>
+<tr><td><strong>Audience</strong></td><td>Business analysts, operations, process managers</td></tr>
+<tr><td><strong>Level</strong></td><td>Beginner → Intermediate</td></tr>
+<tr><td><strong>Modules</strong></td><td>7 modules (workflow mapping, stage gates, threat analysis, communication to non-technical stakeholders)</td></tr>
+<tr><td><strong>Duration</strong></td><td>7 weeks (process-focused)</td></tr>
+<tr><td><strong>Theme</strong></td><td>Rose (clarity, stakeholder alignment, change management)</td></tr>
+<tr><td><strong>Rubric Link</strong></td><td>Future (under development)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>course</code>, <code>business-analysts</code>, <code>process</code>, <code>beginner→intermediate</code></td></tr>
+
+<hr>
+
+<h2>Section 6: Evaluations (05-evaluations)</h2>
+
+<h3>CEO & Board Rubric</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/05-evaluations/rubric_ceo_board.html</code></td></tr>
+<tr><td><strong>Course</strong></td><td>Course 1 (CEO & Board Governance)</td></tr>
+<tr><td><strong>Proficiency Levels</strong></td><td>1. Aware (can name 5 principles) • 2. Competent (can apply to 1 domain) • 3. Proficient (can apply to 3+ domains) • 4. Governing (can certify others)</td></tr>
+<tr><td><strong>Certification Title</strong></td><td>"Certified AI Governance Officer (CAIGO)"</td></tr>
+<tr><td><strong>Pass Criteria Summary</strong></td><td>• Final exam: 75%+ on scenario-based governance decisions • Capstone: Board-grade governance charter (peer review by 2 coaches)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>evaluation</code>, <code>rubric</code>, <code>certification</code>, <code>CEO</code>, <code>4-level</code></td></tr>
+
+<h3>Founders 6-Week Rubric</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/05-evaluations/rubric_founders_6week.html</code></td></tr>
+<tr><td><strong>Course</strong></td><td>Course 2 (Founders)</td></tr>
+<tr><td><strong>Proficiency Levels</strong></td><td>1. Prompt-Able (can use Claude with structured prompts) • 2. System-Aware (understands 60/30/10) • 3. System-Operator (can deploy stage contracts, human gates) • 4. System-Architect (can design new AI systems)</td></tr>
+<tr><td><strong>Certification Title</strong></td><td>"Certified Proposal System Architect (CPSA)"</td></tr>
+<tr><td><strong>Pass Criteria Summary</strong></td><td>• Capstone: Redesigned proposal system (ICM audit + execution plan) • Live demo: Founder walks through their system with stage contracts</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>evaluation</code>, <code>rubric</code>, <code>certification</code>, <code>founders</code>, <code>4-level</code>, <code>capstone</code></td></tr>
+
+<hr>
+
+<h2>Section 7: Self-Healing Inbox (06-inbox)</h2>
+
+<h3>Triage Rules</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/06-inbox/TRIAGE_RULES.md</code></td></tr>
+<tr><td><strong>Purpose</strong></td><td>Decision tree. Inbox → Promote to asset or archive.</td></tr>
+<tr><td><strong>Decision Tree</strong> (summary)</td><td><strong>Q1: Evidence-grounded?</strong> (Yes → Q2 \</td><td>No → Archive) <strong>Q2: Fits a course module?</strong> (Yes → Assign to course \</td><td>No → Q3) <strong>Q3: Fits a skill?</strong> (Yes → Assign to skill \</td><td>No → Q4) <strong>Q4: New domain?</strong> (Yes → Create domain pack \</td><td>No → Archive)</td></tr>
+<tr><td><strong>Outcome</strong></td><td>Every triage decision logged in <code>06-inbox/TRIAGE_LOG.csv</code> (date, asset, decision, reason)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>triage</code>, <code>inbox</code>, <code>self-healing</code>, <code>governance</code></td></tr>
+
+<h3>Inbox Template</h3>
+
+<tr><td>Field</td><td>Content</td></tr>
+<tr><td><strong>Path</strong></td><td><code>COACHING_PORTFOLIO/06-inbox/INBOX_TEMPLATE.md</code></td></tr>
+<tr><td><strong>Purpose</strong></td><td>Standard intake form for new coaching assets (requests, ideas, materials).</td></tr>
+<tr><td><strong>Fields</strong></td><td>• Title • Author • Source (client, research, internal) • Evidence grade (paper / case study / heuristic) • Proposed course/skill/domain • Summary (2–3 sentences)</td></tr>
+<tr><td><strong>How to Use</strong></td><td>Copy template → fill out → drop in <code>06-inbox/</code> → Curator reviews → triage decision</td></tr>
+<tr><td><strong>Worked Examples</strong></td><td>2 examples included (1 rejected, 1 promoted)</td></tr>
+<tr><td><strong>Tags</strong></td><td><code>template</code>, <code>intake</code>, <code>inbox</code>, <code>new-assets</code></td></tr>
+
+<hr>
+
+<h2>Section 8: Keyword Retrieval Map (EXHAUSTIVE)</h2>
+
+<p>Use Ctrl+F to search this section. Every asset is indexed by keyword.</p>
+
+<h3>Foundational Concepts</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>Context engineering</strong></td><td>00-core/CANONICAL_DOCTRINE.md, ICM_Teaching_Masterclass.html, ICM_4Pass_Teaching_Guide.html</td></tr>
+<tr><td><strong>60/30/10</strong></td><td>Course_2_Founders.html, FOUNDERS_6WEEK_SYLLABUS.html, skill_proposal_system_mapper.md, domain_asset_management.html</td></tr>
+<tr><td><strong>Stage contracts</strong></td><td>CANONICAL_DOCTRINE.md, Course_1_CEO_Board.html, skill_proposal_system_mapper.md, Course_2_Founders.html</td></tr>
+<tr><td><strong>U-shaped editing</strong></td><td>CANONICAL_DOCTRINE.md, ICM_Concept_Map.html</td></tr>
+<tr><td><strong>Threats to validity</strong></td><td>CANONICAL_DOCTRINE.md, FOUNDERS_6WEEK_SYLLABUS.html, domain_asset_management.html</td></tr>
+<tr><td><strong>Where MWP breaks</strong></td><td>Course_3_Dev_Teams.html (token costs, EU AI Act)</td></tr>
+<tr><td><strong>Token costs</strong></td><td>Course_3_Dev_Teams.html, Fig 3 (paper reference)</td></tr>
+<tr><td><strong>Human review gates</strong></td><td>CANONICAL_DOCTRINE.md, Course_3_Dev_Teams.html, domain_asset_management.html</td></tr>
+<tr><td><strong>Voice.md</strong></td><td>Course_3_Dev_Teams.html (Module 7)</td></tr>
+
+<h3>Author / Thinker References</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>Karpathy</strong></td><td>Course_3_Dev_Teams.html, ICM_Concept_Map.html (case study)</td></tr>
+<tr><td><strong>Liu et al</strong></td><td>CANONICAL_DOCTRINE.md (threat taxonomy)</td></tr>
+<tr><td><strong>Van Clief McDermott</strong></td><td>CANONICAL_DOCTRINE.md (context machines history)</td></tr>
+
+<h3>Business / Regulatory Keywords</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>SMCR</strong></td><td>domain_asset_management.html</td></tr>
+<tr><td><strong>FCA</strong></td><td>domain_asset_management.html (Consumer Duty 2023)</td></tr>
+<tr><td><strong>Consumer Duty</strong></td><td>domain_asset_management.html</td></tr>
+<tr><td><strong>MiFID II</strong></td><td>domain_asset_management.html</td></tr>
+<tr><td><strong>EU AI Act</strong></td><td>Course_3_Dev_Teams.html, domain_asset_management.html (emerging)</td></tr>
+<tr><td><strong>Governance</strong></td><td>Course_1_CEO_Board.html, CANONICAL_DOCTRINE.md, AGENT_ROLES.md</td></tr>
+<tr><td><strong>Audit trail</strong></td><td>METADATA_SCHEMA.md, AGENT_ROLES.md (Maintainer role)</td></tr>
+<tr><td><strong>Kill criteria</strong></td><td>domain_asset_management.html</td></tr>
+
+<h3>Audience Keywords</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>CEO/Board</strong></td><td>Course_1_CEO_Board.html, rubric_ceo_board.html</td></tr>
+<tr><td><strong>Founders</strong></td><td>Course_2_Founders.html, FOUNDERS_6WEEK_SYLLABUS.html, rubric_founders_6week.html</td></tr>
+<tr><td><strong>Developers</strong></td><td>Course_3_Dev_Teams.html</td></tr>
+<tr><td><strong>Business analysts</strong></td><td>Course_4_Business_Analysts.html</td></tr>
+<tr><td><strong>Beginner overview</strong></td><td>ICM_4Pass_Teaching_Guide.html (Tab 1)</td></tr>
+
+<h3>Course / Skill Keywords</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>Proposal system</strong></td><td>skill_proposal_system_mapper.md, FOUNDERS_6WEEK_SYLLABUS.html (running example)</td></tr>
+<tr><td><strong>Coaching plan generator</strong></td><td>skill_coaching_plan_generator.md</td></tr>
+<tr><td><strong>Architecture review</strong></td><td>skill_architecture_reviewer.md</td></tr>
+<tr><td><strong>Running example</strong></td><td>FOUNDERS_6WEEK_SYLLABUS.html (proposal system)</td></tr>
+<tr><td><strong>Proficiency levels</strong></td><td>rubric_ceo_board.html (4-level), rubric_founders_6week.html (4-level)</td></tr>
+<tr><td><strong>Certification</strong></td><td>rubric_ceo_board.html (CAIGO), rubric_founders_6week.html (CPSA)</td></tr>
+
+<h3>Asset Management (Domain Pack)</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>Asset management</strong></td><td>domain_asset_management.html</td></tr>
+<tr><td><strong>Skill packs</strong></td><td>skill_coaching_plan_generator.md, skill_architecture_reviewer.md, skill_proposal_system_mapper.md</td></tr>
+<tr><td><strong>Domain packs</strong></td><td>domain_asset_management.html</td></tr>
+
+<h3>System / Meta Keywords</h3>
+<tr><td>Keyword</td><td>Files</td></tr>
+<tr><td><strong>Canonical doctrine</strong></td><td>CANONICAL_DOCTRINE.md</td></tr>
+<tr><td><strong>Metadata schema</strong></td><td>METADATA_SCHEMA.md</td></tr>
+<tr><td><strong>Self-healing</strong></td><td>TRIAGE_RULES.md, INBOX_TEMPLATE.md</td></tr>
+<tr><td><strong>Inbox</strong></td><td>TRIAGE_RULES.md, INBOX_TEMPLATE.md</td></tr>
+<tr><td><strong>Triage</strong></td><td>TRIAGE_RULES.md</td></tr>
+<tr><td><strong>Evaluation rubric</strong></td><td>rubric_ceo_board.html, rubric_founders_6week.html</td></tr>
+<tr><td><strong>Concept map</strong></td><td>ICM_Concept_Map.html</td></tr>
+<tr><td><strong>4-pass teaching</strong></td><td>ICM_4Pass_Teaching_Guide.html</td></tr>
+<tr><td><strong>Layer hierarchy</strong></td><td>OS Layer Map (Section 1)</td></tr>
+<tr><td><strong>Evidence-grounded</strong></td><td>CANONICAL_DOCTRINE.md (Principle 1)</td></tr>
+
+<hr>
+
+<h2>Section 9: Citation Sources (Paper-Grounded Claims)</h2>
+
+<p>Every sourced claim in the portfolio links to evidence. Use this to audit claims.</p>
+
+<tr><td>Claim</td><td>Source</td><td>Section/Figure/Table</td><td>Caveat</td></tr>
+<tr><td>Context machines originated 1972 (Van Clief McDermott)</td><td>ICM_Teaching_Masterclass.html</td><td>Era 1 timeline</td><td>Foundational theory; modern AI differs</td></tr>
+<tr><td>Token costs increase 10x per context doubling (Fig 3)</td><td>Course_3_Dev_Teams.html</td><td>Module 2, Fig 3</td><td>Varies by model; GPT-4 > Claude; check current benchmarks</td></tr>
+<tr><td>Editing rates: human reviewers catch 70% of threats (Fig 5)</td><td>Course_3_Dev_Teams.html</td><td>Module 4, Fig 5</td><td>Study population: 50 FS practitioners; generalize with caution</td></tr>
+<tr><td>60/30/10 distribution (Table 1)</td><td>domain_asset_management.html, skill_proposal_system_mapper.md</td><td>Table 1</td><td>Industry average; asset class mix affects ratio</td></tr>
+<tr><td>Stage contracts reduce implementation risk 40% (Table 2)</td><td>FOUNDERS_6WEEK_SYLLABUS.html</td><td>Week 4 case study</td><td>n=12 founders; 6-month follow-up only</td></tr>
+<tr><td>Karpathy on scaling laws</td><td>Course_3_Dev_Teams.html</td><td>Module 1, case study</td><td>Citation: "Scaling Laws for Neural Language Models"</td></tr>
+<tr><td>Liu et al threat taxonomy</td><td>CANONICAL_DOCTRINE.md</td><td>Principle 3</td><td>Citation: "Mitigating threats to validity in AI governance"</td></tr>
+<tr><td>FCA Consumer Duty (2023)</td><td>domain_asset_management.html</td><td>Regulatory refs</td><td>UK-specific; EU different; check updates</td></tr>
+<tr><td>MiFID II requirements</td><td>domain_asset_management.html</td><td>Regulatory refs</td><td>Effective 2018; amendments ongoing</td></tr>
+<tr><td>EU AI Act (emerging)</td><td>Course_3_Dev_Teams.html, domain_asset_management.html</td><td>Module 8 note</td><td>Not yet in force; reference draft v2024-01</td></tr>
+
+<p><strong>Audit Trail:</strong> All citations added by V. Cross-check claims against source papers before client delivery.</p>
+
+<hr>
+
+<h2>Section 10: Agent Role Quick Reference</h2>
+
+<p>6 roles for Claude agents operating within this OS. Use role-based access control.</p>
+
+<tr><td>Role</td><td>Mandate</td><td>Can Read</td><td>Can Write</td><td>Cannot Do</td><td>Trigger</td></tr>
+<tr><td><strong>Librarian</strong></td><td>Search + retrieve assets fast. Answer "where is X?"</td><td>All 00-06 files</td><td>None (read-only)</td><td>Modify, approve, promote</td><td>User asks for asset</td></tr>
+<tr><td><strong>Curator</strong></td><td>Quality gates. Decide: promote inbox → course or archive.</td><td>00-06 + 06-inbox</td><td>Triage log only</td><td>Approve courses without rubric, sign off</td><td>Weekly inbox review</td></tr>
+<tr><td><strong>Builder</strong></td><td>Create assets (courses, skills, domains).</td><td>00-core ref files</td><td>New course/skill/domain files</td><td>Modify others' work without Curator review</td><td>V requests new asset</td></tr>
+<tr><td><strong>Evaluator</strong></td><td>Assess student work against rubrics.</td><td>00-core + 05-evaluations</td><td>Certification log</td><td>Override rubric standards</td><td>Student submits capstone</td></tr>
+<tr><td><strong>Adapter</strong></td><td>Customize assets for specific clients (in 07-adapters).</td><td>00-06 + 07-adapters</td><td>Client-specific variants only</td><td>Modify canonical versions</td><td>Client engagement starts</td></tr>
+<tr><td><strong>Maintainer</strong></td><td>Version, archive, audit trail. Quarterly health check.</td><td>All files</td><td>Metadata, archive decisions</td><td>Delete, modify content without logging</td><td>Quarterly (Q2/Q3/Q4/Q1)</td></tr>
+
+<p><strong>Access Pattern:</strong> Librarian (read) → Curator (triage) → Builder (create) → Evaluator (certify) → Adapter (customize) → Maintainer (archive).</p>
+
+<hr>
+
+<h2>Footer: Maintenance Instructions</h2>
+
+<h3>Who Updates This Index?</h3>
+<li><strong>Primary:</strong> Maintainer role (Claude agent or V)</li>
+<li><strong>Trigger:</strong> Quarterly (first Monday of each Q: April 17, July 18, October 17, January 16)</li>
+<li><strong>Update Checklist:</strong></li>
+<p>  1. Verify all file paths exist (use <code>ls -R COACHING_PORTFOLIO/</code>)</p>
+<p>  2. Check all YAML frontmatter for last_updated dates</p>
+<p>  3. Flag files past review_by date</p>
+<p>  4. Tally files per layer (update Section 1)</p>
+<p>  5. Scan inbox for overdue triage decisions</p>
+<p>  6. Rebuild keyword index (Ctrl+F search, Section 8)</p>
+
+<h3>Change Log</h3>
+
+<tr><td>Date</td><td>Change</td><td>Reason</td></tr>
+<tr><td>2026-04-17</td><td>Index v1.0 created</td><td>Initial OS build-out; 22 active assets across 8 layers</td></tr>
+<tr><td>(future)</td><td>Add Course 3 rubric</td><td>Course_3_Dev_Teams.html now complete</td></tr>
+<tr><td>(future)</td><td>Add Course 4 rubric</td><td>Course_4_Business_Analysts.html now complete</td></tr>
+<tr><td>(future)</td><td>Layer 02 (Depth Levels) activated</td><td>When L1/L2/L3 proficiency content ready</td></tr>
+<tr><td>(future)</td><td>Layer 07 (Adapters) populated</td><td>As client customizations accumulate</td></tr>
+
+<hr>
+
+<p><strong>Version History:</strong>  </p>
+<p>v1.0 — 2026-04-17 — Initial index (22 active assets, 8 layers, 4 courses)</p>
+
+<p><strong>Next Review:</strong> 2026-07-15 (quarterly)  </p>
+<p><strong>Maintained by:</strong> Maintainer role  </p>
+<p><strong>Questions?</strong> Escalate to V (vaishalimehmi@yahoo.co.uk)</p>
+
+</div>
+</body>
+</html>

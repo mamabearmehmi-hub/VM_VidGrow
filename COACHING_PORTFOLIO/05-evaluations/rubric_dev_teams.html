@@ -1,0 +1,1392 @@
+<!--
+name: Dev Teams AI Literacy Evaluation Rubric
+type: rubric
+version: 1.0
+status: promoted
+audience: [Software Engineers, Tech Leads, Developers]
+level: [intermediate, advanced]
+provenance: created/2026-04-17
+owner: V
+course: Dev Teams AI Literacy (6 modules)
+certification: Process Pro AI-Ready Developer
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Teams AI Literacy — Evaluation Rubric</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1a1f3a;
+            --surface-light: #2d3748;
+            --accent: #6366f1;
+            --accent-dark: #4f46e5;
+            --accent-light: #818cf8;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--surface-light);
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--surface-light);
+            background: transparent;
+            color: var(--text);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-table thead {
+            background: var(--surface-light);
+        }
+
+        .rubric-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.95rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--surface-light);
+            vertical-align: top;
+        }
+
+        .rubric-table tbody tr {
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rubric-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: monospace;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .level-1 {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .level-2 {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px solid #6366f1;
+        }
+
+        .level-3 {
+            background: rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            border: 1px solid #a78bfa;
+        }
+
+        .level-4 {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .expandable-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--surface-light);
+            border-top: 2px solid var(--accent);
+            margin-top: 1rem;
+        }
+
+        .expandable-content.visible {
+            display: block;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .row-expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        .criteria-box {
+            background: var(--surface);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .criteria-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .criteria-text {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .observable-behavior {
+            color: var(--accent-light);
+        }
+
+        .evidence-required {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checklist-input {
+            margin-top: 0.3rem;
+            cursor: pointer;
+        }
+
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .assessment-table td,
+        .assessment-table th {
+            padding: 0.75rem;
+            border: 1px solid var(--surface-light);
+            text-align: left;
+        }
+
+        .assessment-table th {
+            background: var(--surface-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .assessment-table input[type="radio"] {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .certification-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .certification-title {
+            font-size: 1.3rem;
+            color: var(--bg);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .certification-criteria {
+            color: var(--bg);
+            margin-top: 1rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .certification-criteria li {
+            margin: 0.5rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 1rem;
+            }
+
+            .mode-toggle {
+                display: none;
+            }
+
+            .expandable-content {
+                display: block;
+                background: #f5f5f5;
+                page-break-inside: avoid;
+            }
+
+            .rubric-table {
+                background: white;
+                border: 1px solid #ccc;
+            }
+
+            .rubric-table tr {
+                page-break-inside: avoid;
+            }
+
+            .level-badge,
+            .criteria-box {
+                border: 1px solid #ccc;
+            }
+
+            :root {
+                --text: black;
+                --text-secondary: #333;
+                --accent: #4f46e5;
+            }
+        }
+
+        .hidden-mode {
+            display: none;
+        }
+
+        .hidden-mode.visible {
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: monospace;
+            min-height: 80px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--surface-light);
+            border: 1px solid var(--surface-light);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="../../COACHING_PORTFOLIO_DASHBOARD.html">← Back to Coaching Portfolio</a>
+        </div>
+
+        <header>
+            <h1>Dev Teams AI Literacy</h1>
+            <p class="subtitle">Evaluation Rubric — 6-Module Course</p>
+            <div class="meta">
+                <span>📋 Version 1.0</span>
+                <span>👤 Coach-led assessment</span>
+                <span>✓ Certification path included</span>
+            </div>
+        </header>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="toggleMode('self')">Self-Assessment</button>
+            <button class="mode-btn" onclick="toggleMode('coach')">Coach Assessment</button>
+        </div>
+
+        <!-- SELF-ASSESSMENT MODE -->
+        <div id="self-mode" class="hidden-mode visible">
+            <div class="section">
+                <h2 class="section-title">📌 Pre-Course Self-Check</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Complete before Module 1. Rate your current comfort level.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Question</th>
+                        <th style="width: 120px;">Unfamiliar</th>
+                        <th style="width: 120px;">Familiar</th>
+                        <th style="width: 120px;">Comfortable</th>
+                    </tr>
+                    <tr>
+                        <td>I can write a clear prompt to an AI model to help with a coding task</td>
+                        <td><input type="radio" name="q1" value="1"></td>
+                        <td><input type="radio" name="q1" value="2"></td>
+                        <td><input type="radio" name="q1" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I understand what CLAUDE.md is and why it matters for AI projects</td>
+                        <td><input type="radio" name="q2" value="1"></td>
+                        <td><input type="radio" name="q2" value="2"></td>
+                        <td><input type="radio" name="q2" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I can design error handling and audit logging for production AI</td>
+                        <td><input type="radio" name="q3" value="1"></td>
+                        <td><input type="radio" name="q3" value="2"></td>
+                        <td><input type="radio" name="q3" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I know what the Ingest → Enrich → Score → Report pattern does</td>
+                        <td><input type="radio" name="q4" value="1"></td>
+                        <td><input type="radio" name="q4" value="2"></td>
+                        <td><input type="radio" name="q4" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I've integrated an AI API or tool into a production system</td>
+                        <td><input type="radio" name="q5" value="1"></td>
+                        <td><input type="radio" name="q5" value="2"></td>
+                        <td><input type="radio" name="q5" value="3"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎯 Module-by-Module Proficiency Levels</h2>
+
+                <!-- MODULE 1 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 1: Prompt Engineering Fundamentals</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Can write a basic prompt to an AI model; understands input/output</td>
+                                <td>Prompt + code review</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes a prompt like: "Write a function to parse JSON" and gets working code back. Can describe what the AI did (generated a function) and why it's useful (saves typing).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Prompt is clear and specific; ✓ Code output is tested and works; ✓ Developer can explain what AI did</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Code sample + prompt used to generate it</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Uses AI for code review, test generation, documentation with 60/30/10 thinking</td>
+                                <td>3 use cases shown</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Uses AI for: (1) Code review ("Find bugs in this auth flow"), (2) Test writing ("Generate 5 edge case tests"), (3) Docs ("Write a README explaining this API"). For each, identifies what's 60% (deterministic), 30% (needs review), and 10% (human judgment required).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 use cases with clear 60/30/10 breakdown; ✓ AI output is integrated thoughtfully (not blindly copied); ✓ Knows when to accept vs. edit</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Pull request or code review showing AI-assisted work with 60/30/10 annotation</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Writes prompts with context, constraints, schema; iterates to improve quality</td>
+                                <td>Prompt library + refinements</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes prompts with: (1) Clear persona ("You are a senior code reviewer"), (2) Context ("This code is for a payment system, FCA-regulated"), (3) Output schema ("Return JSON with fields: severity, line_no, fix"), (4) Constraints ("Ignore style preferences"). Tests and refines iteratively.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Prompts include 4+ structured elements; ✓ Output consistently matches schema; ✓ Shows 2+ iterations of refinement; ✓ Documents reasoning for each change</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Documented prompt library (10+ prompts) with CLAUDE.md-style structure: PERSONA, STAGE, REFERENCE, CONSTRAINTS</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Designs end-to-end AI system with prompts, validation, monitoring, cost optimization</td>
+                                <td>Production system + metrics</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs a system where: (1) Prompts are versioned and tested in CI/CD, (2) Outputs validated against schema with fallback, (3) Costs monitored per-request, (4) Failures logged to audit trail, (5) A/B testing framework for prompt variations. Explains trade-offs: latency vs. cost, accuracy vs. speed.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ architectural components present; ✓ Testing and monitoring are automated; ✓ Cost/performance trade-offs documented; ✓ System is production-ready and auditable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Architecture document (2-3 pages) + code showing: prompt versioning, schema validation, cost tracking, audit logging, A/B test framework</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 2: ICM Context Methodology</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Understands CLAUDE.md structure and reads one effectively</td>
+                                <td>CLAUDE.md annotation exercise</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Given a CLAUDE.md file, can identify: PERSONA (who is this agent?), STAGE (what phase?), REFERENCE (where is knowledge?), CONSTRAINTS (what can't it do?). Explains why each section matters and how it helps developers understand scope.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 sections identified correctly; ✓ Can explain purpose of each; ✓ Sees connection to project success</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Annotated CLAUDE.md or worksheet explaining structure and reasoning</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Creates a CLAUDE.md for a small agent (single stage or module)</td>
+                                <td>CLAUDE.md file (single agent)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes a CLAUDE.md for a simple agent: "Email classifier that categorizes incoming mail into 4 buckets." Includes: PERSONA, STAGE (Ingest/Score), REFERENCE (rules folder), CONSTRAINTS (no sensitive data logging, escalate uncertain cases).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 sections present and clear; ✓ <15KB; ✓ Constraints are specific and testable; ✓ Covers one agent completely</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Single CLAUDE.md file for a simple agent (email classifier, invoice parser, etc.)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Designs multi-layer ICM structure for complex system (global + domain + workspace)</td>
+                                <td>Layered CLAUDE.md hierarchy</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs a 3-layer system: (1) Global CLAUDE.md (10KB, universal rules), (2) Domain CLAUDE.md (10KB, finance-specific), (3) Workspace CLAUDE.md (10KB, specific project constraints). Explains why rules are split and what's referenced vs. cached.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 layers properly separated; ✓ Each <15KB; ✓ No duplication across layers; ✓ Clear references from domain→global; ✓ Shows understanding of load-on-demand</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">File tree with 3 CLAUDE.md files + architecture document explaining the split</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Audits and optimises ICM for a large codebase; consolidates and refactors</td>
+                                <td>Audit report + refactored CLAUDE.md suite</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Audits 5+ agent CLAUDE.md files. Identifies: duplicated rules (move to global), stale decisions (update or remove), violations of 15KB ceiling (split into layers), missing references. Consolidates and delivers consolidated suite with no duplication and proper layering.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Audit flags 5+ issues; ✓ Refactoring reduces total context by 20%+; ✓ No rule appears in 2 files; ✓ All layers within budget; ✓ Improvements documented</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Audit report (findings + recommendations) + refactored CLAUDE.md suite with consolidation summary</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 3: AI-Augmented Development (Code Review, Tests, Docs)</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Uses AI to generate boilerplate code, tests, or docs; evaluates output quality</td>
+                                <td>Generated artifact + evaluation</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Uses AI to: "Write tests for this login function" or "Generate API docs for this endpoint". Receives output and describes what's good (covers main paths), what's missing (edge cases), what needs human touch (integration test setup).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ AI-generated artifact is working code/docs; ✓ Developer evaluates quality (not blindly used); ✓ Can identify improvements needed</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Pull request with AI-generated code/tests + comments showing quality assessment</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Uses AI for refactoring, performance optimization, security analysis</td>
+                                <td>3 refactoring examples</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Shows 3 examples: (1) "Refactor this loop to use functional patterns" → applies suggestion and benchmarks (2) "Find security risks in this auth code" → AI flags input validation gap, developer fixes, (3) "Optimize this query" → AI suggests index strategy, developer implements and measures improvement.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 different AI use cases; ✓ Each shows before/after + metrics; ✓ Developer made informed decision on each suggestion; ✓ Improvements are measurable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">3 pull requests or commits with AI-assisted refactoring + performance/security impact notes</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Designs AI-assisted development workflow (CI/CD integration, quality gates)</td>
+                                <td>Documented workflow + implementation</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs a workflow where: (1) CI pipeline auto-generates test suggestions on PR, (2) Code review checklist includes "AI-flagged security issues reviewed?", (3) Docs generation triggered on API changes, (4) Before merge: AI validates test coverage >80%. Workflow is documented and adopted by team.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 4+ workflow steps automated; ✓ Quality gates enforced (not just suggestions); ✓ Team adoption shown; ✓ Metrics tracked (time saved, quality improvements)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Workflow documentation (architecture diagram + automation code) + metrics showing adoption and impact</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Builds production AI system for code generation (quality, validation, monitoring)</td>
+                                <td>Live system with audit trail</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds a system where AI generates code (e.g., CRUD endpoints, test cases) that is: (1) Automatically validated against schema + style guide, (2) Tested in isolated sandbox, (3) Requires human approval before merge, (4) All suggestions logged (who asked, what was suggested, what was used, why). System reduces boilerplate time by 60% with zero compliance risks.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Validation and testing automated; ✓ Approval workflow in place; ✓ Complete audit trail; ✓ Metrics show time saved + quality maintained; ✓ Production-ready with safeguards</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">System documentation (architecture) + code showing validation, testing, audit logging + 30 days of metrics</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 4 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 4: Building Agent Pipelines (Ingest/Enrich/Score/Report)</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Understands the 4-stage pattern; can explain each stage with examples</td>
+                                <td>Written explanation + diagram</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Explains: "Ingest = load invoice PDF, validate format. Enrich = look up vendor in DB, get payment terms. Score = decide approve/deny/escalate. Report = send decision to accounting with reasoning." Can draw the flow and identify decision points.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 stages explained clearly; ✓ Example is realistic and domain-appropriate; ✓ Can identify inputs/outputs per stage; ✓ Sees how stages connect</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Written explanation (1 page) + simple flow diagram showing 4 stages for a use case</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Implements a simple 4-stage agent (scripts for each stage, passes data through)</td>
+                                <td>Working agent (single file or 4 scripts)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds a working agent: ingest.py loads CSV, enrich.py adds calculated fields, score.py applies rules (if-then), report.py formats output as JSON + logs. Data flows through cleanly. Error handling is basic (try-except per stage).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 4 stages implemented and working; ✓ Data passes through correctly; ✓ Each stage has input/output validation; ✓ Can run end-to-end with sample data; ✓ Error handling present</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Code repository with 4 stage files + README showing how to run + sample input/output</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Designs production agent pipeline with validation, logging, tool integration</td>
+                                <td>Agent folder structure (complete)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds: (1) 00_ingest: Loads data, validates schema, rejects malformed input, (2) 01_enrich: Adds context from APIs/DB, handles timeouts gracefully, (3) 02_score: Applies rules and ML models, returns confidence scores, (4) 03_report: Formats outputs, logs all decisions to JSON (timestamp, reasoning, outcome). Includes CLAUDE.md and README.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Folder structure matches spec (00/01/02/03); ✓ Each stage has README; ✓ Full validation + error handling; ✓ Audit trail (runs/ folder); ✓ CLAUDE.md defines scope; ✓ Tested on real data</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Agent folder (stages/ + ref/ + CLAUDE.md + README + demo/) with working code + audit logs from test runs</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Designs scalable agent system with parallelization, monitoring, cost optimization</td>
+                                <td>Production system + performance report</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs system that: (1) Parallelizes enrich stage (fetch 10 records at once), (2) Caches reference data to reduce API calls, (3) Monitors latency per stage (logs P50/P95/P99), (4) Tracks cost per record, (5) Gracefully handles failures (retry with backoff, dead-letter queue), (6) Auto-scales based on queue depth. Deployed and monitored in production.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Parallelization improves throughput by 5x+; ✓ Caching reduces API costs by 40%+; ✓ Monitoring shows all key metrics; ✓ Failure handling tested and working; ✓ Auto-scaling documented; ✓ Cost per record tracked</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Architecture doc + code + 30-day performance metrics showing throughput, latency, cost, error rate</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 5 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 5: Production AI Systems (Error Handling, Audit Trails, Cost Management)</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Implements basic error handling and logging for AI calls</td>
+                                <td>Code sample with try/except + logging</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes: try-except around AI API call, catches network errors, logs success/failure with timestamp. Example: "2026-04-17 10:30:15 | AI_CALL | status=success | model=claude | tokens=150 | cost=$0.015".</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Try-except catches specific exceptions (not bare); ✓ Logs include: timestamp, event, status, result; ✓ Can read logs to debug failures</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Code sample (10-20 lines) showing error handling + log output</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Builds audit trail (structured logging) and implements retry logic with backoff</td>
+                                <td>Production logs + retry test</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Implements: (1) Structured logging to JSON (timestamp, request_id, inputs, model_response, confidence, decision), (2) Exponential backoff for rate limits (retry at 1s, 2s, 4s, 8s), (3) Max retry limit (3 tries), (4) Fall back to deterministic rule if AI fails. Logs show full decision path.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Audit trail includes: inputs, outputs, reasoning, confidence; ✓ Retry logic working (tested with failure); ✓ Fallback rule is defined and tested; ✓ Logs are structured (JSON) and queryable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Code + sample audit logs (10 entries) showing retry attempts + fallback + full decision path</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Designs cost-aware system with budget tracking and optimisation</td>
+                                <td>Cost dashboard + optimization report</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds system that: (1) Tracks cost per request, (2) Sets budget alerts ($5000/month?), (3) Routes simple requests to cheaper model (gpt-3.5 vs gpt-4), (4) Batches API calls to reduce overhead, (5) Caches frequent queries. Dashboard shows: cost trend, cost per use case, waste (failed calls). Identifies $2k/month optimization opportunity (caching).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Budget tracking automated; ✓ Alerts working; ✓ Multi-model routing implemented; ✓ Caching/batching show 30%+ cost reduction; ✓ Dashboard shows trend over time</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Cost dashboard screenshot + optimization report (cost before/after caching, model routing impact)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Designs compliance-ready system (audit, SLAs, incident response, cost governance)</td>
+                                <td>Production system + compliance checklist</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">System has: (1) Immutable audit log (writes to read-only storage, tamper-evident), (2) SLA tracking (P99 latency, error rate), (3) Incident response (automated alerts, runbook for common failures), (4) Cost governance (usage-based quotas per team), (5) Security (no PII in logs, encryption in transit). Passes FCA audit readiness check.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Audit trail immutable and queryable; ✓ SLA targets met 99%+ of time; ✓ Incident detection/response automated; ✓ Cost controls enforced; ✓ Security baseline met; ✓ Passes compliance checklist (10+ items)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">System documentation + compliance checklist (signed off) + 30-day SLA metrics + incident log showing detection/response</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 6 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 6: Team AI Governance (Version Control, Review, Policy)</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Code-Aware</span></td>
+                                <td>Understands why AI code needs version control and code review</td>
+                                <td>Written explanation</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Explains: "We version CLAUDE.md and prompts because they're code. We review AI-generated code to ensure it's tested and follows our standards. We track when prompts changed so we can debug accuracy drops."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Sees AI artifacts (CLAUDE.md, prompts, generated code) as code that needs version control; ✓ Understands code review value; ✓ Can explain one use case</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">1-page written explanation of why governance matters for AI development</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: AI-Augmented</span></td>
+                                <td>Implements team AI code review process (checklist + GitHub integration)</td>
+                                <td>Review checklist + 5 reviewed PRs</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Creates PR template with checklist: "CLAUDE.md updated? [ ] Prompts versioned? [ ] Tests added? [ ] Audit logging present? [ ] Cost impact reviewed? [ ] Security review passed?" Applies to team's AI PRs. Shows 5 reviews with checklist applied.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Checklist covers 5+ AI-specific concerns; ✓ Integrated into GitHub workflow; ✓ 5 PRs reviewed with checklist applied; ✓ Team adoption shown (comments referencing checklist)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">PR template file + GitHub screenshots showing 5 reviewed PRs with checklist enforcement</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Prompt Engineer</span></td>
+                                <td>Drafts and implements AI policy for engineering team</td>
+                                <td>Policy document (2-3 pages)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes policy covering: (1) What AI tools team can use (approved models, APIs), (2) How to handle AI output (review, test, document), (3) When to escalate (security concerns, compliance questions), (4) Version control rules (CLAUDE.md in all repos, prompts versioned), (5) Audit requirements (logging, retention). Policy is adopted by team.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Policy covers 5+ areas; ✓ Clear and actionable rules; ✓ Escalation path defined; ✓ Team awareness/adoption shown; ✓ Policy is implementable (not just aspirational)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Policy document (2-3 pages) + adoption evidence (team Slack, kickoff meeting notes, initial PRs following policy)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System Architect</span></td>
+                                <td>Leads governance maturity; audits compliance; drives continuous improvement</td>
+                                <td>Governance audit + improvement roadmap</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Audits team's AI practices against policy: (1) Are all repos using CLAUDE.md? (2) Are AI PRs hitting >80% test coverage? (3) Are audit logs queryable? (4) Has cost control prevented runaway spending? (5) Are escalations happening appropriately? Identifies gaps. Drives improvements (e.g., "We need automated prompt testing"). Tracks maturity score quarterly.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Audit covers 5+ compliance areas; ✓ Gap analysis is specific and actionable; ✓ Improvements driven (not just identified); ✓ Metrics tracked (compliance %, maturity score); ✓ Roadmap shows continuous improvement</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Audit report (findings + scores) + improvement roadmap (next 6 months) + metrics showing compliance trend</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✓ Post-Course Proficiency Summary</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">End-of-course checklist. You should be Level 3+ on all modules to earn certification.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Module</th>
+                        <th>L1</th>
+                        <th>L2</th>
+                        <th>L3</th>
+                        <th>L4</th>
+                        <th>Certifiable?</th>
+                    </tr>
+                    <tr>
+                        <td>Module 1: Prompt Engineering</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 2: ICM Context</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 3: AI-Augmented Dev</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 4: Agent Pipelines</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 5: Production Systems</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 6: Team Governance</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- COACH ASSESSMENT MODE -->
+        <div id="coach-mode" class="hidden-mode">
+            <div class="section">
+                <h2 class="section-title">📋 Coach Assessment Template</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Use after each module (or final capstone) to score learner proficiency. Mark highest level achieved.</p>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Developer Name</label>
+                        <input type="text" placeholder="e.g., Alex Chen">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Assessment Date</label>
+                        <input type="date">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Module(s) Assessed</label>
+                        <input type="text" placeholder="e.g., All 6 modules or Module 3 only">
+                    </div>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 1: Prompt Engineering Fundamentals</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Basic prompts, understands input/output)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Uses AI for review/tests/docs with 60/30/10 thinking)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Structured prompts with context, constraints, schema)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m1" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (End-to-end system with versioning, validation, monitoring)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 2: ICM Context Methodology</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Reads and annotates CLAUDE.md structure)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Creates CLAUDE.md for single agent)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Designs multi-layer ICM structure)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m2" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (Audits and optimises large CLAUDE.md suite)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 3: AI-Augmented Development</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Uses AI for boilerplate, tests, docs)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Refactoring, optimisation, security analysis)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Designs AI-assisted workflow, CI/CD integration)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m3" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (Production system for code generation with quality gates)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 4: Building Agent Pipelines</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Understands 4-stage pattern with examples)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Implements simple 4-stage agent)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Designs production pipeline with validation, logging)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m4" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (Scalable system with parallelization, monitoring, optimisation)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 5: Production AI Systems</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Basic error handling and logging)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Audit trail, retry logic with backoff)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Cost-aware system with budget tracking, optimisation)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m5" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (Compliance-ready with audit, SLAs, incident response, cost governance)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 6: Team AI Governance</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="1" style="margin-right: 0.75rem;"> Level 1: Code-Aware (Understands why governance matters)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="2" style="margin-right: 0.75rem;"> Level 2: AI-Augmented (Implements code review checklist)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="3" style="margin-right: 0.75rem;"> Level 3: Prompt Engineer (Drafts and implements AI policy)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m6" value="4" style="margin-right: 0.75rem;"> Level 4: System Architect (Leads governance maturity, audits compliance, drives improvement)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Overall Assessment</h3>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">Ready for Certification?</label>
+                        <div style="display: flex; gap: 2rem;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="yes" style="margin-right: 0.5rem;"> ✓ Yes (Level 3+ on all 6 modules)
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="loop" style="margin-right: 0.5rem;"> ⟳ Loop (Needs rework on specific modules)
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">If looping, which modules?</label>
+                        <textarea placeholder="e.g., Modules 2 and 4 — developer needs stronger foundation in ICM and system design"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="certification-box">
+            <h2 class="certification-title">🏆 Process Pro AI-Ready Developer Certification</h2>
+            <p style="color: var(--bg); margin-bottom: 1rem;">Earned by completing the Dev Teams AI Literacy course with Level 3+ proficiency across all 6 modules.</p>
+            <ul class="certification-criteria">
+                <li><strong>Module 1 (Prompt Engineering):</strong> Level 3+ — Write structured prompts with context, constraints, schema</li>
+                <li><strong>Module 2 (ICM Context):</strong> Level 3+ — Design multi-layer CLAUDE.md structures; optimise for clarity</li>
+                <li><strong>Module 3 (AI-Augmented Dev):</strong> Level 3+ — Integrate AI into development workflow with validation</li>
+                <li><strong>Module 4 (Agent Pipelines):</strong> Level 3+ — Implement production 4-stage agents with error handling</li>
+                <li><strong>Module 5 (Production Systems):</strong> Level 3+ — Design cost-aware systems with audit trails and SLAs</li>
+                <li><strong>Module 6 (Team Governance):</strong> Level 3+ — Lead AI policy and code review practices</li>
+            </ul>
+            <p style="color: var(--bg); margin-top: 1.5rem; font-style: italic;">Upon certification, developer is qualified to: Lead AI feature implementation in teams, Design agents and pipelines, Maintain AI code quality and governance, Mentor other developers on AI practices.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode(mode) {
+            const selfMode = document.getElementById('self-mode');
+            const coachMode = document.getElementById('coach-mode');
+            const buttons = document.querySelectorAll('.mode-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'self') {
+                selfMode.classList.add('visible');
+                coachMode.classList.remove('visible');
+            } else {
+                selfMode.classList.remove('visible');
+                coachMode.classList.add('visible');
+            }
+        }
+
+        function toggleRow(row) {
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.classList.contains('expandable-row')) {
+                nextRow.style.display = nextRow.style.display === 'none' ? 'table-row' : 'none';
+                row.classList.toggle('row-expanded');
+            }
+        }
+    </script>
+</body>
+</html>

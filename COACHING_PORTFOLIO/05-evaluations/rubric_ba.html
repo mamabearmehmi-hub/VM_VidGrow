@@ -1,0 +1,1373 @@
+<!--
+name: Business Analysts AI Literacy Evaluation Rubric
+type: rubric
+version: 1.0
+status: promoted
+audience: [Business Analysts, Operations Managers, Data Analysts]
+level: [intermediate, advanced]
+provenance: created/2026-04-17
+owner: V
+course: Business Analysts AI Literacy (6 modules)
+certification: Process Pro AI-Ready Analyst
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analysts AI Literacy — Evaluation Rubric</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1a1f3a;
+            --surface-light: #2d3748;
+            --accent: #8b5cf6;
+            --accent-dark: #7c3aed;
+            --accent-light: #d8b4fe;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--surface-light);
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--surface-light);
+            background: transparent;
+            color: var(--text);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-table thead {
+            background: var(--surface-light);
+        }
+
+        .rubric-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.95rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--surface-light);
+            vertical-align: top;
+        }
+
+        .rubric-table tbody tr {
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rubric-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: monospace;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .level-1 {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .level-2 {
+            background: rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            border: 1px solid #a78bfa;
+        }
+
+        .level-3 {
+            background: rgba(168, 85, 247, 0.2);
+            color: #e9d5ff;
+            border: 1px solid #c084fc;
+        }
+
+        .level-4 {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .expandable-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--surface-light);
+            border-top: 2px solid var(--accent);
+            margin-top: 1rem;
+        }
+
+        .expandable-content.visible {
+            display: block;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .row-expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        .criteria-box {
+            background: var(--surface);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .criteria-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .criteria-text {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .observable-behavior {
+            color: var(--accent-light);
+        }
+
+        .evidence-required {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .assessment-table td,
+        .assessment-table th {
+            padding: 0.75rem;
+            border: 1px solid var(--surface-light);
+            text-align: left;
+        }
+
+        .assessment-table th {
+            background: var(--surface-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .assessment-table input[type="radio"] {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .certification-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .certification-title {
+            font-size: 1.3rem;
+            color: var(--bg);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .certification-criteria {
+            color: var(--bg);
+            margin-top: 1rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .certification-criteria li {
+            margin: 0.5rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 1rem;
+            }
+
+            .mode-toggle {
+                display: none;
+            }
+
+            .expandable-content {
+                display: block;
+                background: #f5f5f5;
+                page-break-inside: avoid;
+            }
+
+            .rubric-table {
+                background: white;
+                border: 1px solid #ccc;
+            }
+
+            .rubric-table tr {
+                page-break-inside: avoid;
+            }
+
+            .level-badge {
+                border: 1px solid #ccc;
+            }
+
+            :root {
+                --text: black;
+                --text-secondary: #333;
+                --accent: #7c3aed;
+            }
+        }
+
+        .hidden-mode {
+            display: none;
+        }
+
+        .hidden-mode.visible {
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: monospace;
+            min-height: 80px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--surface-light);
+            border: 1px solid var(--surface-light);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="../../COACHING_PORTFOLIO_DASHBOARD.html">← Back to Coaching Portfolio</a>
+        </div>
+
+        <header>
+            <h1>Business Analysts AI Literacy</h1>
+            <p class="subtitle">Evaluation Rubric — 6-Module Course</p>
+            <div class="meta">
+                <span>📋 Version 1.0</span>
+                <span>👤 Coach-led assessment</span>
+                <span>✓ Certification path included</span>
+            </div>
+        </header>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="toggleMode('self')">Self-Assessment</button>
+            <button class="mode-btn" onclick="toggleMode('coach')">Coach Assessment</button>
+        </div>
+
+        <!-- SELF-ASSESSMENT MODE -->
+        <div id="self-mode" class="hidden-mode visible">
+            <div class="section">
+                <h2 class="section-title">📌 Pre-Course Self-Check</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Complete before Module 1. Rate your current comfort with AI and process discovery.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Question</th>
+                        <th style="width: 120px;">No Experience</th>
+                        <th style="width: 120px;">Some Experience</th>
+                        <th style="width: 120px;">Very Comfortable</th>
+                    </tr>
+                    <tr>
+                        <td>I can map a business process end-to-end (identify steps, decision points, blockers)</td>
+                        <td><input type="radio" name="q1" value="1"></td>
+                        <td><input type="radio" name="q1" value="2"></td>
+                        <td><input type="radio" name="q1" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I understand what AI can and cannot do (pattern-matching vs judgment)</td>
+                        <td><input type="radio" name="q2" value="1"></td>
+                        <td><input type="radio" name="q2" value="2"></td>
+                        <td><input type="radio" name="q2" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I can calculate ROI for a business automation project</td>
+                        <td><input type="radio" name="q3" value="1"></td>
+                        <td><input type="radio" name="q3" value="2"></td>
+                        <td><input type="radio" name="q3" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I know what an AI agent is and how it processes data</td>
+                        <td><input type="radio" name="q4" value="1"></td>
+                        <td><input type="radio" name="q4" value="2"></td>
+                        <td><input type="radio" name="q4" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>I've written technical requirements that a developer could build from</td>
+                        <td><input type="radio" name="q5" value="1"></td>
+                        <td><input type="radio" name="q5" value="2"></td>
+                        <td><input type="radio" name="q5" value="3"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎯 Module-by-Module Proficiency Levels</h2>
+
+                <!-- MODULE 1 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 1: Process Analysis with AI</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Can map a process and identify manual steps; understands bottlenecks</td>
+                                <td>Process map (AS-IS)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Maps a process: "Customer fills form → Data entry → Manager review → Approval → System update." Labels each step (manual or automated) and identifies where time is lost ("Manager review takes 3 days").</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Process mapped end-to-end; ✓ Manual vs. automated steps identified; ✓ 1+ bottleneck named with impact (time or cost)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Process map (flow diagram or list) showing steps, actors, and bottlenecks</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Identifies 60/30/10 split; flags what AI could automate vs human judgment</td>
+                                <td>60/30/10 annotated process map</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Takes process map and labels each step: "Data entry (60% — rules-based, AI can do), Manager review (30% — needs human judgment on edge cases), Approval (10% — final human sign-off for legal)." Explains why each split.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All steps categorised into 60/30/10; ✓ Reasoning is sound (60% = deterministic, 30% = patterns, 10% = judgment); ✓ AI opportunities are clear</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Annotated process map with 60/30/10 labels and brief explanations</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Designs TO-BE process with AI layer; identifies quick wins and risks</td>
+                                <td>TO-BE process design + impact analysis</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Redesigns process: "Customer form (unchanged) → AI extracts data (60%) + flags uncertain fields (30%) → Manager reviews only flagged cases (instead of all) → Approval (unchanged, 10%)." Shows: time saved (15 hours/week), risk mitigation (AI catches 85% of errors before human review), change impact (manager role changes).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ TO-BE process designed with clear AI layer; ✓ Quantified impact (time, quality, cost); ✓ Risks identified (accuracy, change management); ✓ Feasibility assessed</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">TO-BE process design (diagram or detailed map) + impact analysis (1-2 pages: benefits, risks, resource changes)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Leads portfolio of AI automations; measures impact; optimises continuously</td>
+                                <td>Portfolio dashboard + optimisation report</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Manages 3+ AI-driven processes: (1) Invoice classification (95% accuracy, £2M saved/year), (2) Lead scoring (92% recall, improved conversion), (3) Claims triage (88% routed correctly). Tracks: accuracy, cost per case, human override rate, ROI. Monthly review: "Invoice classifier drifting (accuracy down to 90%), triggering retraining next sprint." Proposes new use case based on data patterns.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3+ processes monitored with metrics; ✓ All metrics show current status (accuracy, cost, ROI); ✓ Drift detected and action taken; ✓ New opportunities identified from data; ✓ Portfolio generates £5M+ net value/year</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Portfolio dashboard (3+ processes with metrics) + monthly review meeting notes + optimisation roadmap (next 2 use cases)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 2: Data Preparation & Quality</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Understands data quality issues; can identify missing/dirty data</td>
+                                <td>Data quality assessment</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Looks at a dataset (1000 customer records) and flags: "200 records (20%) missing phone_number. 50 records have mismatched zip/city (data entry error). Date format varies (MM/DD/YYYY vs DD/MM/YYYY)." Understands impact: "AI won't learn well from dirty data."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3+ quality issues identified; ✓ Impact on AI is explained; ✓ Prioritised (which issues matter most?); ✓ Understanding of why data matters</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Data quality audit (1-2 pages): issues found, impact, priority ranking</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Designs data schema and validation rules; cleans a dataset</td>
+                                <td>Schema design + cleaned dataset</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs schema for customer data: "customer_id (required, int), name (required, str, max 100), phone (optional, str, regex pattern), email (required, valid email). Validation: missing phone → flag for review. Mismatched zip/city → lookup against postcode database, auto-correct or flag." Implements rules and cleans the 1000 records. Result: 98% valid data.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Schema covers all fields with types and constraints; ✓ Validation rules are specific (not vague); ✓ Cleaning is documented (what was fixed, what was flagged); ✓ Data quality improves by 10%+</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Schema document + validation rules + cleaned dataset + quality report (before/after)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Builds data pipeline (extract, validate, enrich, store); monitors quality</td>
+                                <td>Pipeline code + quality dashboard</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds pipeline: (1) Extract: daily pull from CRM, (2) Validate: check against schema, (3) Enrich: lookup postal code database, calculate age, add segment, (4) Store: write to data warehouse. Monitors quality: daily dashboard showing missing %, duplicate %, validation pass rate. Alert: if quality drops below 95%.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Pipeline handles 4 stages (extract/validate/enrich/store); ✓ Quality metrics tracked; ✓ Alerts working; ✓ Enrichment adds value (new fields useful for AI); ✓ Runs automatically without manual intervention</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Pipeline code/configuration + quality dashboard screenshot (last 30 days) + alert log</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Owns enterprise data strategy; optimises for AI; governs quality organisation-wide</td>
+                                <td>Data strategy document + governance framework</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Creates data strategy for 10+ use cases: (1) Centralized data warehouse (single source of truth), (2) Quality SLA (96% valid data within 4 hours of source), (3) Schema registry (all data catalogued, lineage tracked), (4) Governance: who owns each dataset, change approval process, (5) Cost optimisation: archival policy, compression. Implements across organisation. Achieves: 97% quality, 40% cost reduction, 10 AI models now running on trusted data.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Strategy covers 5+ areas (warehouse, SLA, catalog, governance, cost); ✓ Organisation-wide adoption shown; ✓ Metrics exceed targets (97% quality, 40% cost); ✓ AI models enabled; ✓ Governance enforced (change control working)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Data strategy document (3-4 pages) + governance framework (roles, approvals, SLAs) + metrics dashboard (last 90 days)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 3: Requirements for AI Systems</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Can read and critique a requirements spec; spots vagueness</td>
+                                <td>Requirements review with comments</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Reviews spec: "System shall classify invoices" and flags: "Vague. How accurate? What happens if it's unsure? Who decides then?" Sees that spec is missing: accuracy target, confidence threshold, human review gate.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Identifies 3+ gaps or unclear requirements; ✓ Asks clarifying questions; ✓ Sees importance of specificity</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Requirements spec with marked-up comments (3+ issues flagged)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Writes clear, AI-specific requirements (accuracy, confidence, escalation)</td>
+                                <td>Requirements spec (5+ AI requirements)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes: "AI shall classify invoices into 3 categories (Approve, Review, Reject) with >90% accuracy on training data. Confidence score <80% triggers human review. All decisions logged to audit_log with timestamp, classification, confidence, reviewer, approval status. Escalation: if no human review within 4 hours, notify manager."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ AI-specific requirements (accuracy, confidence, escalation, logging); ✓ Each is measurable and testable; ✓ Human review gate is clear; ✓ Audit trail defined</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Requirements spec (1-2 pages) with 5+ AI-specific requirements clearly written</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Designs full spec for a complex agent system (multiple stages, multiple gates)</td>
+                                <td>Complete requirements document</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs spec for claims processing: Ingest (extract fields from 5 doc types), Enrich (lookup claimant history, check for fraud patterns), Score (classify as auto-approve/escalate, determine payout), Report (send decision + reasoning). Requirements: >92% accuracy, escalation for confidence <80% or anomaly score >0.7, human review SLA 24 hours, audit trail with all signals, monthly accuracy monitoring, drift alert if accuracy drops >3%.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Covers all 4 stages (Ingest/Enrich/Score/Report); ✓ 10+ AI-specific requirements; ✓ Multiple gates/escalations defined; ✓ Monitoring and drift detection in spec; ✓ Audit trail comprehensive; ✓ Testable and implementable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Complete requirements document (3-4 pages) covering stages, accuracy, gates, audit, monitoring, testing strategy</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Manages portfolio of AI system specs; ensures consistency; drives quality</td>
+                                <td>Requirements repository + governance</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Maintains requirements repository for 8 AI systems. Enforces standard: all specs include accuracy target, confidence threshold, escalation path, audit trail, monitoring. Monthly review identifies template improvements (e.g., "We should add fairness metrics"). Spec quality score: 96% (all required sections present). Zero post-deployment requirement mismatches (98% developer satisfaction).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 8+ AI systems documented with consistent specs; ✓ Spec quality score >90%; ✓ Standard template enforced; ✓ Quarterly improvements driven; ✓ Post-deployment satisfaction >95%</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Requirements repository (link or summary) + quality report (8 systems assessed) + feedback from developers/stakeholders</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 4 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 4: AI-Assisted Reporting & Dashboards</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Can read an AI report; understands metrics and limitations</td>
+                                <td>Report review with notes</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Reads an AI report: "Invoice classifier: accuracy 94%, precision 92%, recall 96%, 200 invoices processed, 8 escalated to human review." Understands: high recall = good (catches most invoices), precision = acceptable (false positives are low), escalation rate is healthy.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Can explain what metrics mean; ✓ Spot-checks one insight ("Is 96% recall realistic?"); ✓ Asks one clarifying question</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Report with annotated comments (3+ insights explained)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Designs AI-generated reports (automated, metrics-driven)</td>
+                                <td>Report template + sample output</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs weekly report template: "AI Performance: accuracy, precision, recall, escalation rate, high-impact errors (top 5 misclassifications), trend vs. last week, alert if accuracy drops >2%." Implemented, runs automatically, emailed to stakeholders every Monday.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Report covers 5+ metrics; ✓ Automated generation; ✓ Actionable insights included (top errors, trends); ✓ Alerts present; ✓ Stakeholders use it for decisions</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Report template + 4 weeks of sample reports + email distribution log</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Builds AI dashboard with live metrics, drill-down, and anomaly detection</td>
+                                <td>Dashboard (live or screenshots) + documentation</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds dashboard: Live KPIs (accuracy, escalation rate, cost per case), Charts (accuracy trend, escalation by reason), Drill-down (click "Top Errors" → see 10 misclassified cases + why), Anomalies (red alert if accuracy drops >2% in last 24h or cost spikes). Accessed by 12 stakeholders daily, used for weekly team meetings.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ KPIs tracked live; ✓ Charts show trends (daily/weekly); ✓ Drill-down works (click to see details); ✓ Anomalies detected and alerted; ✓ Used by team for decisions; ✓ Dashboards updates in real-time (or hourly)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Dashboard screenshots (KPIs, charts, drill-down, anomaly alert) + architecture doc + usage analytics (12+ users, daily access)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Owns AI reporting strategy; integrates AI outputs into business intelligence</td>
+                                <td>BI strategy + reporting ecosystem</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Designs reporting ecosystem: (1) Operational dashboards for 8 AI systems (real-time), (2) Executive summary (weekly: ROI, accuracy, recommendations), (3) Ad-hoc analysis (analysts can query any AI decision), (4) Compliance reporting (FCA audit ready). Tools: Tableau, Postgres, alerting. Monthly board review: "AI systems generated £5M value, accuracy stable at 94%, 3 minor incidents resolved." Team confidence in AI is high (85% satisfaction).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 8+ systems reported; ✓ Dashboards, reports, and ad-hoc analysis all present; ✓ Compliance-ready; ✓ Board engaged and satisfied; ✓ BI tool maturity high; ✓ Decisions made from insights</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">BI strategy doc (3-4 pages) + dashboard/report inventory + board presentation + stakeholder survey (satisfaction >80%)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 5 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 5: Business Case Development</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Can calculate basic ROI; understands labour cost and payback period</td>
+                                <td>ROI calculation worksheet</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Calculates: "Process takes 30 min/case, 500 cases/month. Cost = 30 min × £40/hr × 500 × 12 months = £120k/year. AI reduces to 5 min (25 min saved). Savings = £100k/year. Cost to build = £20k. Payback = 2.4 months."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Labour cost calculated; ✓ Time savings identified; ✓ Annual savings quantified; ✓ Payback period computed; ✓ Numbers are reasonable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">ROI worksheet or spreadsheet with assumptions and calculations</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Builds comprehensive business case (benefits, costs, risks, timeline)</td>
+                                <td>Business case document (1-2 pages)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Builds case: Benefits (£100k labour saved, £50k error reduction, £30k avoided penalties = £180k/year). Costs (Dev £20k, Maintenance £5k/year, Training £2k = £27k first year). Risks (accuracy <92% = delay, staff resistance = slower adoption). Timeline (Month 1: build, Month 2: test, Month 3: launch, Break-even: Month 2). Sensitivity: if accuracy is 85% (instead of 92%), payback extends to 4 months (acceptable).</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Benefits quantified (labour, errors, avoidance); ✓ Costs itemised (dev, maintenance, training); ✓ Net ROI calculated (3-year); ✓ Risks identified with mitigation; ✓ Timeline clear; ✓ Sensitivity tested (what-if scenarios)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Business case (1-2 pages): problem, solution, benefits table, costs table, ROI summary, risks, timeline, sensitivity analysis</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Develops investment portfolio; prioritises and sequences AI initiatives</td>
+                                <td>Portfolio analysis + roadmap</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Evaluates 5 AI ideas. Scores each on: impact (labour saved, risk reduced), cost (development effort), payback (months). Prioritises: (1) Invoice classification (high impact £150k, low cost £20k, 1.6m payback) → start now, (2) Claims triage (medium impact £100k, medium cost £40k, 4.8m payback) → start in 3 months after first success, (3) Lead scoring (low cost £10k but low impact £30k, 4m payback) → defer. Portfolio: £150k net benefit Year 1, £350k Year 3 with sequencing.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ initiatives evaluated with consistent metrics; ✓ Prioritisation logic clear (impact vs. cost vs. payback); ✓ Sequencing accounts for resource constraints; ✓ Portfolio ROI calculated (multi-year); ✓ Risks considered in prioritisation</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Portfolio analysis (1 page summary + 5 detailed cases) + prioritisation matrix + 3-year roadmap</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Manages enterprise AI investment; optimises budget; tracks realisation</td>
+                                <td>AI investment strategy + tracking dashboard</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Manages £2M AI budget across 10 initiatives. Tracks: planned ROI vs. realised (8 live, 2 in planning). Results: Planned return £5M/year, actual £5.2M/year (104% realisation). 2 initiatives ahead of schedule (realised benefits faster), 1 behind (accuracy challenges, remediation in progress). Portfolio dashboard: investment by initiative, payback status, risk flags. Board confidence: "AI portfolio is delivering and low-risk."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ £2M+ portfolio managed; ✓ 8+ initiatives tracked with ROI; ✓ Realisation >90% of plan; ✓ Risk management in place; ✓ Board/exec satisfied; ✓ Benefits flowing to business</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">AI investment strategy (3-4 pages) + portfolio dashboard (8 initiatives, ROI tracked) + realisation report (last 12 months, planned vs. actual)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- MODULE 6 -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;">Module 6: Stakeholder Communication</h3>
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Process-Aware</span></td>
+                                <td>Can explain an AI project in non-technical terms; tailors message to audience</td>
+                                <td>3 communication examples (exec, ops, IT)</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Same project explained 3 ways: (1) To exec: "Saves £150k/year, payback 2 months, low risk" (2) To ops: "Automates data entry, 30 min/case becomes 5 min. You review exceptions. No job loss, job changes." (3) To IT: "Python agent, pulls from API, validates schema, logs to Postgres, SLA 99.5% uptime."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 messages tailored to audience (no jargon for execs, clear workflow for ops, technical detail for IT); ✓ All true to the same project; ✓ Each message resonates with audience priorities</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">3 written communication samples (1 page total) showing audience-specific messaging</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Data-Ready</span></td>
+                                <td>Delivers project status updates and handles stakeholder concerns</td>
+                                <td>5 status updates + Q&A notes</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Delivers weekly status: "On track (Dev 60% → 80% this week). Risk: accuracy is at 89% (need >92%). Mitigation: adding training data this sprint. Blocker: waiting for API access from Finance (Joe is helping, due Friday). Impact: on schedule." When asked "Will this replace people?", responds: "No. It automates 60% of the entry work, freeing you for 30% judgment calls and 10% edge cases. You stay, role evolves."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Updates are regular (weekly or bi-weekly); ✓ Status clear (on track, risk, blocker); ✓ Mitigation explained; ✓ Concerns addressed directly (no spin); ✓ Stakeholder trust builds (updates are accurate, predictable)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">5 status update emails/messages + Q&A notes from team meetings (how concerns were addressed)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Automation Designer</span></td>
+                                <td>Leads change management; prepares team for AI; addresses resistance</td>
+                                <td>Change plan + training materials + team feedback</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Leads change: (1) Kickoff: "Here's what's coming. Your job won't disappear." (2) Training: "See how AI works, how to use the dashboard, how to override it." (3) Pilot: Launch with 20% of data first, get feedback. (4) Full launch: "You're now all AI-assisted. Feedback loop: report issues, we improve." Result: 90% team adoption, "I was worried but this is better — less tedious work, more judgment work."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Change plan covers: communication, training, pilot, feedback; ✓ Team fears addressed head-on; ✓ Training is hands-on (not just slides); ✓ Adoption >80%; ✓ Team satisfaction >75%</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Change plan (1 page) + training materials (slides/docs) + team feedback survey (5+ respondents) + adoption metrics</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: Intelligence Operator</span></td>
+                                <td>Champions AI culture; communicates portfolio impact; shapes org strategy</td>
+                                <td>Communications strategy + board/exec presentations</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Shapes narrative: (1) Board: "AI portfolio delivered £5M value this year, low risk, team engaged." (2) All-hands: "AI is not replacing us, it's making us faster. See how it works in [3 use cases]." (3) Recruiting: "We're an AI-forward company. Join teams using AI daily." (4) Process owners: "Your process could be next. Let's explore." Result: 95% board confidence in AI, 200 employee applications citing "AI" as draw, 3 new AI initiatives in pipeline based on team suggestions.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Communications across 4+ stakeholder groups; ✓ Consistent narrative (AI is value-add, not threat); ✓ Impact is clear and measurable; ✓ Culture shift visible (employees suggest ideas, org attracts talent); ✓ Board/exec very confident</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Communications strategy doc (3-4 pages, for board/execs/teams/recruits) + 3 sample comms (board deck, all-hands, recruiting) + impact metrics (board confidence, employee engagement, recruitment impact)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✓ Post-Course Proficiency Summary</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">End-of-course checklist. You should be Level 3+ on all modules to earn certification.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Module</th>
+                        <th>L1</th>
+                        <th>L2</th>
+                        <th>L3</th>
+                        <th>L4</th>
+                        <th>Certifiable?</th>
+                    </tr>
+                    <tr>
+                        <td>Module 1: Process Analysis</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 2: Data Preparation</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 3: Requirements Writing</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 4: AI-Assisted Reporting</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 5: Business Case Dev</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Module 6: Stakeholder Comms</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- COACH ASSESSMENT MODE -->
+        <div id="coach-mode" class="hidden-mode">
+            <div class="section">
+                <h2 class="section-title">📋 Coach Assessment Template</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Use after each module (or final capstone) to score learner proficiency. Mark highest level achieved.</p>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Analyst Name</label>
+                        <input type="text" placeholder="e.g., Sarah Johnson">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Assessment Date</label>
+                        <input type="date">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Module(s) Assessed</label>
+                        <input type="text" placeholder="e.g., All 6 modules or Module 4 only">
+                    </div>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 1: Process Analysis with AI</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Maps process, identifies bottlenecks)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (60/30/10 split, AI opportunities)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m1" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Designs TO-BE with AI layer, impact analysis)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m1" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Manages AI portfolio, measures ROI)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 2: Data Preparation & Quality</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Identifies data quality issues)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (Designs schema, cleans dataset)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m2" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Builds data pipeline, monitors quality)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m2" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Owns enterprise data strategy)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 3: Requirements for AI Systems</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Reads and critiques specs)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (Writes AI-specific requirements)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m3" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Designs full spec for complex agent)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m3" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Manages AI system specs portfolio)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 4: AI-Assisted Reporting & Dashboards</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Reads AI reports, understands metrics)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (Designs AI-generated reports)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m4" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Builds AI dashboard with metrics and drill-down)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m4" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Owns AI reporting strategy)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 5: Business Case Development</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Calculates basic ROI)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (Builds comprehensive business case)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m5" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Develops AI investment portfolio)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m5" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Manages enterprise AI investment)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Module 6: Stakeholder Communication</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="1" style="margin-right: 0.75rem;"> Level 1: Process-Aware (Explains AI in non-technical terms)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="2" style="margin-right: 0.75rem;"> Level 2: Data-Ready (Delivers status updates, handles concerns)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="m6" value="3" style="margin-right: 0.75rem;"> Level 3: Automation Designer (Leads change management)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="m6" value="4" style="margin-right: 0.75rem;"> Level 4: Intelligence Operator (Champions AI culture, shapes strategy)
+                        </label>
+                    </div>
+                    <textarea placeholder="Notes on evidence / reasoning for this level..."></textarea>
+                </div>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Overall Assessment</h3>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">Ready for Certification?</label>
+                        <div style="display: flex; gap: 2rem;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="yes" style="margin-right: 0.5rem;"> ✓ Yes (Level 3+ on all 6 modules)
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="certified" value="loop" style="margin-right: 0.5rem;"> ⟳ Loop (Needs rework on specific modules)
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">If looping, which modules?</label>
+                        <textarea placeholder="e.g., Modules 2 and 5 — analyst needs stronger data fundamentals and cost/ROI analysis skills"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="certification-box">
+            <h2 class="certification-title">🏆 Process Pro AI-Ready Analyst Certification</h2>
+            <p style="color: var(--bg); margin-bottom: 1rem;">Earned by completing the Business Analysts AI Literacy course with Level 3+ proficiency across all 6 modules.</p>
+            <ul class="certification-criteria">
+                <li><strong>Module 1 (Process Analysis):</strong> Level 3+ — Design TO-BE processes with AI layers; identify quick wins</li>
+                <li><strong>Module 2 (Data Preparation):</strong> Level 3+ — Build data pipelines; monitor quality enterprise-wide</li>
+                <li><strong>Module 3 (Requirements):</strong> Level 3+ — Write AI system specifications that developers can build</li>
+                <li><strong>Module 4 (Reporting):</strong> Level 3+ — Design dashboards and reports powered by AI agents</li>
+                <li><strong>Module 5 (Business Case):</strong> Level 3+ — Develop AI investment portfolios; prioritise by ROI</li>
+                <li><strong>Module 6 (Communication):</strong> Level 3+ — Lead change and manage AI adoption across teams</li>
+            </ul>
+            <p style="color: var(--bg); margin-top: 1.5rem; font-style: italic;">Upon certification, analyst is qualified to: Lead AI process transformation initiatives, Own end-to-end data quality, Write production AI requirements, Manage AI investment portfolio, Lead cross-functional AI rollouts.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode(mode) {
+            const selfMode = document.getElementById('self-mode');
+            const coachMode = document.getElementById('coach-mode');
+            const buttons = document.querySelectorAll('.mode-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'self') {
+                selfMode.classList.add('visible');
+                coachMode.classList.remove('visible');
+            } else {
+                selfMode.classList.remove('visible');
+                coachMode.classList.add('visible');
+            }
+        }
+
+        function toggleRow(row) {
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.classList.contains('expandable-row')) {
+                nextRow.style.display = nextRow.style.display === 'none' ? 'table-row' : 'none';
+                row.classList.toggle('row-expanded');
+            }
+        }
+    </script>
+</body>
+</html>

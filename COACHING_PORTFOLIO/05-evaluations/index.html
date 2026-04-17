@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluation Rubrics | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);padding:2rem;border-bottom:1px solid #1e293b}
+  .header-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .back-link{color:#64748b;text-decoration:none;font-size:.85rem;transition:color .2s}
+  .back-link:hover{color:#94a3b8}
+  .header h1{font-size:2rem;font-weight:700;color:#f1f5f9}
+  .header p{color:#94a3b8;margin-top:.5rem;font-size:1rem}
+  .badge{display:inline-block;border-radius:99px;padding:.2rem .75rem;font-size:.75rem;font-weight:600;margin-top:.75rem}
+  .container{max-width:1000px;margin:0 auto;padding:2rem}
+  .section-title{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:#64748b;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid #1e293b}
+  .rubric-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem}
+  .rubric-row{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;display:flex;align-items:center;gap:1.5rem;transition:all .2s;text-decoration:none;color:inherit}
+  .rubric-row:hover{border-color:#4a5568;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+  .rubric-number{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+  .rubric-info{flex:1}
+  .rubric-info h3{font-size:1rem;font-weight:700;color:#f1f5f9;margin-bottom:.25rem}
+  .rubric-info p{font-size:.8rem;color:#94a3b8;margin-bottom:.5rem}
+  .rubric-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+  .tag{font-size:.68rem;padding:.15rem .5rem;border-radius:4px;border:1px solid transparent}
+  .rubric-arrow{color:#64748b;font-size:1.2rem;flex-shrink:0}
+  .levels-section{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+  .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}
+  .level-card{background:#0f172a;border-radius:8px;padding:1rem;text-align:center}
+  .level-num{font-size:1.5rem;font-weight:800;margin-bottom:.25rem}
+  .level-name{font-size:.72rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}
+  @media(max-width:600px){.levels-grid{grid-template-columns:repeat(2,1fr)}.rubric-row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="header-nav">
+      <a href="../COACHING_PORTFOLIO_DASHBOARD.html" class="back-link">← Dashboard</a>
+      <span style="color:#334155">/</span>
+      <span style="color:#64748b;font-size:.85rem">05-evaluations</span>
+    </div>
+    <h1>Evaluation Rubrics</h1>
+    <p>4-rubric suite — one per course audience. Self-assessment + coach-led assessment modes. 4 proficiency levels each.</p>
+    <span class="badge" style="background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed44">Complete Suite — 4/4 Rubrics</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="levels-section">
+    <p class="section-title">Universal Proficiency Scale</p>
+    <p style="font-size:.8rem;color:#94a3b8">All 4 rubrics use same 4-level scale — vocabulary differs per audience, structure is consistent.</p>
+    <div class="levels-grid">
+      <div class="level-card">
+        <div class="level-num" style="color:#64748b">L1</div>
+        <div class="level-name">Orientation</div>
+        <div style="font-size:.68rem;color:#475569;margin-top:.25rem">Aware. Can describe.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num" style="color:#3b82f6">L2</div>
+        <div class="level-name">Foundation</div>
+        <div style="font-size:.68rem;color:#475569;margin-top:.25rem">Can apply with guidance.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num" style="color:#10b981">L3</div>
+        <div class="level-name">Practice</div>
+        <div style="font-size:.68rem;color:#475569;margin-top:.25rem">Independently operational.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num" style="color:#f59e0b">L4</div>
+        <div class="level-name">Mastery</div>
+        <div style="font-size:.68rem;color:#475569;margin-top:.25rem">Teaches & innovates.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Rubrics (4)</p>
+  <div class="rubric-list">
+
+    <a href="rubric_ceo_board.html" class="rubric-row">
+      <div class="rubric-number" style="background:#f59e0b22;color:#fbbf24">C1</div>
+      <div class="rubric-info">
+        <h3>CEO & Board Rubric</h3>
+        <p>Strategic AI literacy assessment for executive leaders. 6 competencies: Vision, Governance, Risk, ROI, Change, Oversight.</p>
+        <div class="rubric-tags">
+          <span class="tag" style="color:#fbbf24;border-color:#f59e0b44;background:#f59e0b11">Executives</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Strategic</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">No-technical</span>
+        </div>
+      </div>
+      <div class="rubric-arrow">→</div>
+    </a>
+
+    <a href="rubric_founders_6week.html" class="rubric-row">
+      <div class="rubric-number" style="background:#10b98122;color:#34d399">C2</div>
+      <div class="rubric-info">
+        <h3>Founders 6-Week Rubric</h3>
+        <p>Operational AI assessment for founders & ops leads. 6 modules mapped to 6-week bootcamp. Hands-on evidence required.</p>
+        <div class="rubric-tags">
+          <span class="tag" style="color:#34d399;border-color:#10b98144;background:#10b98111">Founders</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Operations</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Practical</span>
+        </div>
+      </div>
+      <div class="rubric-arrow">→</div>
+    </a>
+
+    <a href="rubric_dev_teams.html" class="rubric-row">
+      <div class="rubric-number" style="background:#6366f122;color:#818cf8">C3</div>
+      <div class="rubric-info">
+        <h3>Dev Teams Rubric</h3>
+        <p>Technical AI assessment for developers. 4 levels: Code-Aware → AI-Augmented → Prompt Engineer → System Architect. 6 modules.</p>
+        <div class="rubric-tags">
+          <span class="tag" style="color:#818cf8;border-color:#6366f144;background:#6366f111">Dev Teams</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Technical</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Agent Pipelines</span>
+        </div>
+      </div>
+      <div class="rubric-arrow">→</div>
+    </a>
+
+    <a href="rubric_ba.html" class="rubric-row">
+      <div class="rubric-number" style="background:#8b5cf622;color:#a78bfa">C4</div>
+      <div class="rubric-info">
+        <h3>Business Analysts Rubric</h3>
+        <p>Process-to-AI assessment for BAs. 4 levels: Process-Aware → Data-Ready → Automation Designer → Intelligence Operator. 6 modules.</p>
+        <div class="rubric-tags">
+          <span class="tag" style="color:#a78bfa;border-color:#8b5cf644;background:#8b5cf611">Business Analysts</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Process</span>
+          <span class="tag" style="color:#94a3b8;border-color:#33415544;background:#1e293b">Data</span>
+        </div>
+      </div>
+      <div class="rubric-arrow">→</div>
+    </a>
+
+  </div>
+
+  <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.25rem">
+    <p style="font-size:.8rem;color:#64748b">💡 <strong style="color:#94a3b8">Assessment modes</strong> — Each rubric supports self-assessment (client completes) and coach-led assessment (coach observes and scores). Results used to set course entry point and track progress.</p>
+  </div>
+</div>
+</body>
+</html>

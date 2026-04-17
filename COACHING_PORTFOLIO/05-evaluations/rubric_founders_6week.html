@@ -1,0 +1,1177 @@
+<!--
+name: Founders 6-Week Evaluation Rubric
+type: rubric
+version: 1.0
+status: promoted
+audience: [Founders, Product Leaders, Operators]
+level: [intermediate, advanced]
+provenance: created/2026-04-17
+owner: V
+course: Founders AI Literacy (6 weeks)
+certification: Process Pro AI Operator
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founders 6-Week AI — Evaluation Rubric</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1a1f3a;
+            --surface-light: #2d3748;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --accent-light: #fcd34d;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--surface-light);
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--surface-light);
+            background: transparent;
+            color: var(--text);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-table thead {
+            background: var(--surface-light);
+        }
+
+        .rubric-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.95rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--surface-light);
+            vertical-align: top;
+        }
+
+        .rubric-table tbody tr {
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rubric-table tbody tr:hover {
+            background: var(--surface-light);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: monospace;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .level-1 {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .level-2 {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+
+        .level-3 {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .level-4 {
+            background: rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            border: 1px solid #a78bfa;
+        }
+
+        .expandable-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--surface-light);
+            border-top: 2px solid var(--accent);
+            margin-top: 1rem;
+        }
+
+        .expandable-content.visible {
+            display: block;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .row-expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        .criteria-box {
+            background: var(--surface);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .criteria-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .criteria-text {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .observable-behavior {
+            color: var(--accent-light);
+        }
+
+        .evidence-required {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .example-output {
+            background: var(--surface);
+            padding: 0.75rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checklist-input {
+            margin-top: 0.3rem;
+            cursor: pointer;
+        }
+
+        .checklist-label {
+            flex: 1;
+        }
+
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .assessment-table td,
+        .assessment-table th {
+            padding: 0.75rem;
+            border: 1px solid var(--surface-light);
+            text-align: left;
+        }
+
+        .assessment-table th {
+            background: var(--surface-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .assessment-table input[type="radio"],
+        .assessment-table input[type="checkbox"] {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .week-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .week-card:hover {
+            background: var(--surface-light);
+            border-color: var(--accent);
+        }
+
+        .week-number {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .week-title {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+
+        .week-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .certification-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .certification-title {
+            font-size: 1.3rem;
+            color: var(--bg);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .certification-criteria {
+            color: var(--bg);
+            margin-top: 1rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .certification-criteria li {
+            margin: 0.5rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 1rem;
+            }
+
+            .mode-toggle {
+                display: none;
+            }
+
+            .expandable-content {
+                display: block;
+                background: #f5f5f5;
+                page-break-inside: avoid;
+            }
+
+            .rubric-table {
+                background: white;
+                border: 1px solid #ccc;
+            }
+
+            .rubric-table tr {
+                page-break-inside: avoid;
+            }
+
+            .level-badge,
+            .criteria-box,
+            .week-card {
+                border: 1px solid #ccc;
+            }
+
+            :root {
+                --text: black;
+                --text-secondary: #333;
+                --accent: #d97706;
+            }
+        }
+
+        .hidden-mode {
+            display: none;
+        }
+
+        .hidden-mode.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Founders: AI Literacy 6-Week</h1>
+            <p class="subtitle">Evaluation Rubric — From Prompt-Able to AI Operator</p>
+            <div class="meta">
+                <span>📋 Version 1.0</span>
+                <span>👤 Self-assessed weekly + capstone review</span>
+                <span>✓ Certification: AI Operator status</span>
+            </div>
+        </header>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="toggleMode('self')">Self-Assessment (Weekly)</button>
+            <button class="mode-btn" onclick="toggleMode('capstone')">Capstone Rubric (Week 6)</button>
+        </div>
+
+        <!-- SELF-ASSESSMENT MODE -->
+        <div id="self-mode" class="hidden-mode visible">
+            <div class="section">
+                <h2 class="section-title">🎯 6-Week Proficiency Path</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Complete each week's checklist. Mark your highest level achieved by end of week. A mark (✓) means you can move forward.</p>
+
+                <!-- WEEK 1 -->
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 1.5rem;">Week 1: Prompt-Able — Get Useful Output from Claude</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">Running Example: Customer Proposal System (Manual → Automated). This week: Write your first prompt for the proposal system.</p>
+
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Prompt-Able</span></td>
+                                <td>Uses 4-part prompt structure consistently; identifies 3 personal use cases; completes first Task Map</td>
+                                <td>Worksheet W1A + 3 prompts</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes a prompt with 4 parts: (1) Role/context ("You are a proposal writer"), (2) Task ("Draft a customer proposal for X"), (3) Constraints ("2 pages max, formal tone"), (4) Output format ("Return as markdown"). Uses it 3+ times with Claude. Writes a Task Map: "Input: customer request → Output: draft proposal"</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All 4 prompt parts present; ✓ Output is usable (not perfect, but a real draft); ✓ Task Map is clear and testable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet W1A: "My first prompt" (full 4-part structure) + 3 test runs showing variations</span>
+                                        </div>
+                                        <div class="example-output">
+Example: "You are a B2B proposal writer. Draft a [PRODUCT] proposal for [CUSTOMER NAME]. Include: Executive summary, 3 key benefits, pricing, timeline. Format: markdown, 2 pages max. Tone: professional but friendly. Output: Proposal text ready to send (no meta-commentary)."
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Context-Builder</span></td>
+                                <td>Maintains voice.md + company.md; Claude output matches your writing style; reference files used in 3+ interactions</td>
+                                <td>voice.md + company.md + 3 test runs</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes voice.md: "Our voice is direct, data-first, no jargon. Example: 'We cut your proposal time from 2 days to 2 hours.'" Writes company.md: "Founded 2022, SaaS, B2B proposal software, 150 customers." Uses both in prompts: "Using the voice and context in my knowledge base, draft a proposal..." Claude's outputs sound like your company.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ voice.md has 3+ specific voice rules; ✓ company.md has key facts; ✓ Claude outputs pass the "sounds like us" test; ✓ Reference files used in 3+ prompts</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">voice.md + company.md files + 3 prompt-response pairs showing consistent voice</span>
+                                        </div>
+                                        <div class="example-output">
+voice.md: "Avoid 'leverage,' 'synergy,' 'ecosystem.' Use: 'saves time,' 'cuts costs,' 'increases revenue.' Prefer short sentences (8 words avg). Conversational but professional. Numbers over adjectives."
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Skill-Builder</span></td>
+                                <td>Has 3+ written skills with spec format; skills reduce prompt writing by 80%+; tested with 3 variations each</td>
+                                <td>3 skill files + test runs</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Writes 3 reusable skills: (1) draft-proposal (input: customer data, output: 2-page proposal); (2) extract-objections (input: sales call notes, output: 3 objections); (3) email-follow-up (input: proposal sent date, output: follow-up sequence). Each skill has: input schema, prompt template, output format. Uses them 3+ times each. Prompts drop from 200 words to 50 words.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3 skills with input/output specs; ✓ Prompt length reduced 80%+ (e.g., "Run draft-proposal skill with customer ABC" vs full prompt); ✓ Each skill tested 3+ times; ✓ Outputs are consistent and usable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">3 skill files (format: name, input schema, prompt template, output schema) + 3 test runs per skill</span>
+                                        </div>
+                                        <div class="example-output">
+Skill: draft-proposal
+Input: {customer_name, product, budget, timeline, pain_point}
+Template: "Draft a proposal for [CUSTOMER] for [PRODUCT]. They have $[BUDGET], need delivery in [TIMELINE]. Key pain: [PAIN_POINT]. Use voice.md and company.md."
+Output: {proposal_text, summary, next_steps}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System-Operator</span></td>
+                                <td>Full Week 1 + Week 2 skills documented; pipeline definition started; skill library has 5+ items</td>
+                                <td>Skill library + pipeline sketch</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Has 5+ documented skills covering the full proposal pipeline: (1) analyze-customer, (2) draft-proposal, (3) extract-objections, (4) email-follow-up, (5) proposal-status-check. Started sketching the pipeline: "Customer request → analyze-customer → draft-proposal → send → extract-objections → email-follow-up." Skill library is organized and versioned.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ skills documented with input/output schemas; ✓ Pipeline is clear (shows flow of data through skills); ✓ Each skill is tested; ✓ Library is version-controlled or organized</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Skill library (5+ files) + pipeline flowchart/diagram</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="background: var(--surface); padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 600;">End of Week 1 — Check your level:</p>
+                        <div class="checklist">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 1: I have a 4-part prompt and a Task Map</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 2: I have voice.md + company.md + Claude sounds like me</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 3: I have 3 reusable skills, tested 3 times each</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 4: I have 5+ skills + pipeline sketch (stretch goal)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 2 -->
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 1.5rem;">Week 2: Context-Builder — Working Context Library</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">Running Example: Proposal system now has context files (customer history, past proposals, objection patterns).</p>
+
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Has added memory to voice.md + company.md; shows Claude how to reference past data</td>
+                                <td>Worksheet W2A + one enhanced prompt</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Updates voice.md + company.md to include memory: "Past proposals for [customer] can be found in [folder]. Objection patterns from 2024 Q1: 'too expensive' (40%), 'timeline too aggressive' (30%), etc." Writes a prompt that says "Look at our objection patterns and tailor the proposal to avoid these."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ Context files updated with historical data; ✓ Prompt references context explicitly; ✓ Claude can access the context</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet W2A: Updated context files + one prompt showing context use</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Context-Builder</span></td>
+                                <td>Maintains 4-5 context files (voice.md, company.md, customer-history.md, objections.md, templates.md); all files used in prompts</td>
+                                <td>Context file set + 5 prompts using all files</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Has 5 context files: (1) voice.md (brand voice + tone), (2) company.md (mission, founding, customers), (3) customer-history.md (past deals with each customer), (4) objections.md (common objections + rebuttals), (5) templates.md (email templates, proposal sections). Each prompt starts with "Using context files: voice, company, customer-history, objections..." Claude references them naturally.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5 context files maintained; ✓ All files are current (updated within 2 weeks); ✓ All 5 used in a single prompt; ✓ Claude output is specific and contextual</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">5 context files + 3 prompts showing all files referenced + outputs showing context awareness</span>
+                                        </div>
+                                        <div class="example-output">
+Prompt: "Customer: ABC Corp. Using voice, company, customer-history, objections, templates — draft a proposal. Consider: ABC's past concern about timeline. Use our standard intro but customize for their budget constraint ($100k)."
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Skill-Builder</span></td>
+                                <td>Context library + skill library linked; 3+ skills reference context files; full proposal pipeline documented</td>
+                                <td>Skills + context files + pipeline diagram</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Skills now reference context. E.g., draft-proposal skill: "Input: customer name, budget. Context: customer-history, templates, objections. Template: 'Draft a proposal for [CUSTOMER] using their history from customer-history.md, our template from templates.md, and anticipating their objections from objections.md.'" Pipeline shows data flow: Customer request → extract-customer-context → draft-proposal (using context) → extract-objections → send → email-follow-up.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3+ skills explicitly reference context files; ✓ Context files are integrated into skill templates; ✓ Full pipeline is documented and clear</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">3+ skills showing context file references + full pipeline diagram with context integration</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System-Operator</span></td>
+                                <td>Context library + skills library + context versioning; started data lifecycle plan (who updates what, when)</td>
+                                <td>Complete context set + versioning system + lifecycle doc</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Context files have version numbers: voice.md v1.2, company.md v1.1, etc. Wrote a data lifecycle plan: "voice.md updated by head of marketing quarterly. customer-history.md updated by sales after every deal. objections.md updated monthly from feedback." Skills library shows which version of context files each skill uses.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ All context files versioned; ✓ Data lifecycle plan specifies owner + update frequency; ✓ Skills are pinned to context versions; ✓ System is maintainable</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Context files (versioned) + data lifecycle plan (1 page) + skills library showing context versions</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="background: var(--surface); padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 600;">End of Week 2 — Check your level:</p>
+                        <div class="checklist">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 1: Context files have memory/historical data</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 2: 5 context files maintained + all used in one prompt</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 3: Skills reference context files + full pipeline documented</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 4: Context versioning + data lifecycle plan in place (stretch goal)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 3 -->
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 1.5rem;">Week 3: Skill-Builder — Reusable Skill Library</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">Running Example: Proposal system has 5 reusable skills, each tested with variations.</p>
+
+                    <table class="rubric-table">
+                        <thead>
+                            <tr>
+                                <th>Proficiency</th>
+                                <th>Behaviour</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-1">Level 1: Aware</span></td>
+                                <td>Identifies 2 recurring tasks; writes skill spec for each (input/output, prompt template)</td>
+                                <td>Worksheet W3A + 2 skill specs</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Identifies: (1) "Write proposal" — happens 10+ times/month. (2) "Answer objection" — happens after every discovery call. Writes spec for each: "Input: customer_name, pain_point. Output: proposal_draft. Template: [full prompt]." Specs are clear enough that someone else could run them.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 2 high-frequency tasks identified; ✓ Each has input/output spec; ✓ Prompt template is complete</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Worksheet W3A: "2 recurring tasks I can automate" + spec for each</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-2">Level 2: Skill-Builder</span></td>
+                                <td>Has 5+ documented skills; each tested with 3 variations; skills reduce repetitive prompting by 80%+</td>
+                                <td>5 skill files + 3 test runs per skill + usage metrics</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">5 skills fully documented: (1) draft-proposal, (2) extract-objections, (3) email-follow-up, (4) proposal-personalise, (5) sales-email-sequence. Each tested with 3 variations: "draft-proposal tested with [customer_type=startup, mid-market, enterprise]." Before skills: 5-minute prompt writing. After skills: 30-second skill run. Time saved measured: 4 hours/week.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 5+ documented skills; ✓ Each tested 3+ times with varied inputs; ✓ Skills are being used regularly (5+ runs/week); ✓ Measurable time savings (80%+ reduction in repetitive prompt work)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">5 skill files + test log (date, input, output for 3 runs per skill) + time-tracking data (before/after skill usage)</span>
+                                        </div>
+                                        <div class="example-output">
+Skill: draft-proposal
+Tested with:
+1. Startup (budget $10k, timeline 2 weeks) → Output: aggressive, fast-track section
+2. Enterprise (budget $500k, timeline 3 months) → Output: formal, detailed implementation plan
+3. Mid-market (budget $100k, timeline 1 month) → Output: balanced
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-3">Level 3: Skill-Builder (Advanced)</span></td>
+                                <td>Skills are chained in sub-pipelines; error handling documented; skill library is versioned and shared</td>
+                                <td>Chained skills + error handling doc + shared skill library</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">Chains skills: "extract-customer-data → draft-proposal → send → wait 3 days → email-follow-up → extract-objections → answer-objections." Error handling: "If draft-proposal output is <200 words, flag for manual review. If email bounce rate >10%, escalate." Shared skills with team: "Sales team can run draft-proposal skill without writing a single prompt."</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ 3+ skills chained in sequence; ✓ Error handling documented for each skill; ✓ Skills are shared and used by others; ✓ Skill library is version-controlled</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Pipeline diagram showing chained skills + error handling document + skill library shared with team + usage by team members</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr onclick="toggleRow(this)">
+                                <td><span class="level-badge level-4">Level 4: System-Operator</span></td>
+                                <td>Full skill-based operating system: skills + context + pipelines + governance; team running 3+ pipelines daily</td>
+                                <td>Complete OS map + governance doc + usage metrics</td>
+                            </tr>
+                            <tr class="expandable-row" style="display: none;">
+                                <td colspan="3">
+                                    <div class="expandable-content">
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Observable Behaviour</span>
+                                            <span class="criteria-text observable-behavior">OS map shows: (1) Skills (5+), (2) Context files (5+), (3) Pipelines (3: proposal-to-send, objection-handling, sales-email). Governance doc specifies: "Sales uses proposal-to-send daily. Product uses email-feedback pipeline for customer insights. Each pipeline has owner." Metrics: 10+ team members using skills. 50+ pipelines runs/week.</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Pass Criteria</span>
+                                            <span class="criteria-text">✓ OS map is complete and clear; ✓ 3+ pipelines operationalized; ✓ Governance doc specifies owners, update cadence, escalation; ✓ Team is using the system daily; ✓ Metrics show value (time saved, volume handled)</span>
+                                        </div>
+                                        <div class="criteria-box">
+                                            <span class="criteria-label">Evidence Required</span>
+                                            <span class="criteria-text evidence-required">Complete OS map (1 page) + governance document (1.5 pages) + usage metrics (week of data)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="background: var(--surface); padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 600;">End of Week 3 — Check your level:</p>
+                        <div class="checklist">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 1: 2 skills identified + specs written</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 2: 5+ skills documented + tested with 3 variations each</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 3: Skills chained + error handling documented + shared with team</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-input">
+                                <span class="checklist-label">✓ Level 4: Full OS map + governance + team usage (stretch goal)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEKS 4-6 SUMMARY -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 1rem;">Weeks 4–6: Tools, Orchestration, and Operating System</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Weeks 4 and 5 build on skills foundation. Week 6 is capstone: full OS with 60/30/10 map, governance, and rollout plan.</p>
+                    <div style="background: var(--surface); padding: 1.5rem; border-radius: 8px;">
+                        <div style="margin-bottom: 1rem;">
+                            <span style="color: var(--accent); font-weight: 600;">Week 4: Tools & 60/30/10 for Proposal System</span>
+                            <p style="color: var(--text-secondary); margin-top: 0.5rem;">What's Claude doing (60%), what needs human review (30%), what exceptions exist (10%)? Document the split and show how your skills support it.</p>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="color: var(--accent); font-weight: 600;">Week 5: Orchestration — Multi-Skill Pipelines</span>
+                            <p style="color: var(--text-secondary); margin-top: 0.5rem;">How do your 5+ skills work together? Define 2–3 end-to-end pipelines (e.g., "new lead → proposal → objection handling → close") and test each.</p>
+                        </div>
+                        <div>
+                            <span style="color: var(--accent); font-weight: 600;">Week 6: Operating System — Governance, Rollout, 90-Day Roadmap</span>
+                            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Full OS map. Who uses it? How is it maintained? What's the rollout plan? 90-day roadmap with owner/deadline for each item.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--surface-light); padding: 2rem; border-radius: 8px; margin-top: 2rem; margin-bottom: 3rem;">
+                <h2 style="color: var(--accent); margin-bottom: 1rem;">📊 6-Week Progress Tracker</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">End of each week, mark your highest level achieved.</p>
+                <table class="assessment-table">
+                    <tr>
+                        <th>Week</th>
+                        <th>L1</th>
+                        <th>L2</th>
+                        <th>L3</th>
+                        <th>L4</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 1: Prompt-Able</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 2: Context-Builder</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 3: Skill-Builder</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 4: Tools & 60/30/10</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 5: Orchestration</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 6: Operating System</strong></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="text" style="width: 100%; padding: 0.5rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px;"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- CAPSTONE RUBRIC MODE -->
+        <div id="capstone-mode" class="hidden-mode">
+            <div class="section">
+                <h2 class="section-title">🏆 Week 6 Capstone: AI Operating System Assessment</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-secondary);">Final assessment. You've built a full OS with skills, context, pipelines, and governance. This rubric evaluates your end-to-end system.</p>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Founder/Team Name</label>
+                        <input type="text" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Running Example / Core Process Automated</label>
+                        <input type="text" placeholder="e.g., Customer Proposal System" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--accent); font-weight: 600;">Assessment Date</label>
+                        <input type="date" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: inherit;">
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">1. Skill Library Completeness</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="skills" value="1" style="margin-right: 0.75rem;"> L1: 3–4 skills documented with input/output specs
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="skills" value="2" style="margin-right: 0.75rem;"> L2: 5–6 skills, each tested 2+ variations
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="skills" value="3" style="margin-right: 0.75rem;"> L3: 7+ skills, tested 3+ variations, used daily
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="skills" value="4" style="margin-right: 0.75rem;"> L4: 10+ skills, versioned, shared with team, error handling documented
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: List skills, test coverage, usage frequency" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">2. Context Library Coverage</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="context" value="1" style="margin-right: 0.75rem;"> L1: 2 context files (voice, company) with basic info
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="context" value="2" style="margin-right: 0.75rem;"> L2: 4–5 context files maintained + all updated within 2 weeks
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="context" value="3" style="margin-right: 0.75rem;"> L3: 6+ context files, versioned, integrated into all skills
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="context" value="4" style="margin-right: 0.75rem;"> L4: 7+ context files, data lifecycle plan, automated updates for some files
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: List context files, update frequency, integration with skills" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">3. Pipeline Definition & Testing</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="pipelines" value="1" style="margin-right: 0.75rem;"> L1: 1–2 simple pipelines sketched (no formal testing)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="pipelines" value="2" style="margin-right: 0.75rem;"> L2: 2–3 pipelines defined, each tested 2+ times with real data
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="pipelines" value="3" style="margin-right: 0.75rem;"> L3: 3–4 pipelines, tested with variations, error handling mapped
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="pipelines" value="4" style="margin-right: 0.75rem;"> L4: 4+ pipelines, tested daily with monitoring, automated alerts
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: Describe pipelines, test results, error scenarios handled" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">4. 60/30/10 Map for Core Process</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="split" value="1" style="margin-right: 0.75rem;"> L1: 60/30/10 split estimated (no data to back it)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="split" value="2" style="margin-right: 0.75rem;"> L2: Split defined with reasoning; manual testing done
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="split" value="3" style="margin-right: 0.75rem;"> L3: Split is measured (e.g., "Claude writes 60% of content without edit, team reviews 30%, exceptions <10%"); validated with 50+ runs
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="split" value="4" style="margin-right: 0.75rem;"> L4: Split is measured, tracked weekly, adjusted as needed; dashboard showing trends
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: Show your 60/30/10 split for main process, data supporting it" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">5. Governance & Maintenance Plan</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="governance" value="1" style="margin-right: 0.75rem;"> L1: Basic list of who owns what (skills, context)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="governance" value="2" style="margin-right: 0.75rem;"> L2: Owner + update frequency for each component (e.g., "Sales owns objections.md, updated weekly")
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="governance" value="3" style="margin-right: 0.75rem;"> L3: Full governance doc: owners, update cadence, versioning, escalation rules
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="governance" value="4" style="margin-right: 0.75rem;"> L4: Governance + SLAs for skill performance, monitoring dashboard, monthly review process
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: Governance document or org chart showing owners and maintenance schedule" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 80px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">6. 90-Day Roadmap</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="roadmap" value="1" style="margin-right: 0.75rem;"> L1: Ideas for next steps (not structured)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="roadmap" value="2" style="margin-right: 0.75rem;"> L2: 3–5 items with owner + deadline, grouped by month
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="roadmap" value="3" style="margin-right: 0.75rem;"> L3: 5–8 items with dependencies, success criteria, owner/deadline; covers skills, context, governance
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="roadmap" value="4" style="margin-right: 0.75rem;"> L4: 8+ items with effort estimate, ROI, team dependencies, quarterly milestones
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: 90-day roadmap with items, owners, deadlines, success criteria" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 120px;"></textarea>
+                </div>
+
+                <h3 style="color: var(--accent); font-size: 1.2rem; margin-bottom: 1.5rem;">7. Business Impact & Metrics</h3>
+                <div style="background: var(--surface-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="impact" value="1" style="margin-right: 0.75rem;"> L1: Anecdotal improvement ("feels faster")
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="impact" value="2" style="margin-right: 0.75rem;"> L2: One metric tracked (e.g., "time per proposal: 30 mins → 5 mins")
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="impact" value="3" style="margin-right: 0.75rem;"> L3: 3–4 metrics tracked (time, quality, volume, cost); baseline + current data shown
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="impact" value="4" style="margin-right: 0.75rem;"> L4: 5+ metrics tracked, trended over 4+ weeks, business ROI calculated (e.g., "$X revenue unlocked")
+                        </label>
+                    </div>
+                    <textarea placeholder="Evidence: Metrics before/after, data from past 4+ weeks, ROI calculation" style="width: 100%; padding: 0.75rem; background: var(--surface); border: 1px solid var(--surface); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 120px;"></textarea>
+                </div>
+
+                <div style="background: var(--surface); padding: 2rem; border-radius: 8px; margin-top: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Overall Certification Decision</h3>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="cert_decision" value="certified" style="margin-right: 0.75rem;"> <strong>CERTIFIED: Process Pro AI Operator</strong> (Average L3+ across all areas)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="cert_decision" value="advanced" style="margin-right: 0.75rem;"> <strong>ADVANCED CERTIFIED</strong> (Average L3.5+ with demonstrated business impact)
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="cert_decision" value="emerging" style="margin-right: 0.75rem;"> <strong>EMERGING</strong> (Average L2, strong foundation, needs 2–4 more weeks)
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="cert_decision" value="continue" style="margin-right: 0.75rem;"> <strong>CONTINUE TRAINING</strong> (Below L2 average, needs foundational rework)
+                        </label>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">Assessor Notes</label>
+                        <textarea placeholder="Summary of strengths, areas for growth, recommendations for next phase" style="width: 100%; padding: 0.75rem; background: var(--surface-light); border: 1px solid var(--surface-light); color: var(--text); border-radius: 4px; font-family: monospace; min-height: 120px;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="certification-box">
+            <h2 class="certification-title">🏆 Process Pro AI Operator Certification</h2>
+            <p style="color: var(--bg); margin-bottom: 1rem;">Awarded to founders/operators who build and run a working AI operating system — with proven business impact.</p>
+            <ul class="certification-criteria">
+                <li><strong>Skill Library:</strong> 5+ documented, reusable skills tested with 3+ variations each</li>
+                <li><strong>Context Library:</strong> 5+ maintained context files, all integrated into skills</li>
+                <li><strong>Pipelines:</strong> 2+ end-to-end pipelines tested and running daily</li>
+                <li><strong>60/30/10 Map:</strong> Core process documented with measured split (not estimated)</li>
+                <li><strong>Governance:</strong> Documented owners, maintenance schedule, escalation rules</li>
+                <li><strong>90-Day Roadmap:</strong> 5+ items with clear owners, deadlines, success criteria</li>
+                <li><strong>Business Impact:</strong> 3+ metrics showing measurable improvement (time, quality, volume, or revenue)</li>
+            </ul>
+            <p style="color: var(--bg); margin-top: 1.5rem; font-style: italic;">Upon certification, founder is qualified to: Scale the system to new use cases, Train team members on skills/context/pipelines, Pitch the system to investors or customers as a differentiator.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode(mode) {
+            const selfMode = document.getElementById('self-mode');
+            const capstoneMode = document.getElementById('capstone-mode');
+            const buttons = document.querySelectorAll('.mode-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'self') {
+                selfMode.classList.add('visible');
+                capstoneMode.classList.remove('visible');
+            } else {
+                selfMode.classList.remove('visible');
+                capstoneMode.classList.add('visible');
+            }
+        }
+
+        function toggleRow(row) {
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.classList.contains('expandable-row')) {
+                nextRow.style.display = nextRow.style.display === 'none' ? 'table-row' : 'none';
+                row.classList.toggle('row-expanded');
+            }
+        }
+    </script>
+</body>
+</html>

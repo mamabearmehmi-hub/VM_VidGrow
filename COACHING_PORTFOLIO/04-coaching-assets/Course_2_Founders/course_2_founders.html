@@ -1,0 +1,814 @@
+<!--
+name: Build Your AI Workforce (Founders Overview)
+type: lesson
+version: 1.0
+status: promoted
+audience: [Founder]
+industry: [all]
+level: [beginner, advanced]
+provenance: created/2026-04-17
+owner: V
+layer: 04-coaching-assets
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 2: Build Your AI Workforce | Process Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0d1117;
+            --bg-darker: #010409;
+            --bg-card: #161b22;
+            --border-subtle: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-amber: #f59e0b;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(13, 17, 23, 0.95) 0%, rgba(22, 27, 34, 0.85) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-amber);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-amber) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .meta-value {
+            color: var(--text-primary);
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Modules Grid */
+        .modules-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+            opacity: 0.6;
+        }
+
+        .module:hover {
+            border-color: var(--accent-amber);
+            box-shadow: 0 12px 32px rgba(245, 158, 11, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-amber);
+            opacity: 0.3;
+            flex-shrink: 0;
+        }
+
+        .module-title-group {
+            flex: 1;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .level-beginner {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .level-intermediate {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .level-advanced {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .module-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .module-description {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .key-points {
+            background: rgba(245, 158, 11, 0.05);
+            border-left: 3px solid var(--accent-amber);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .key-points h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-amber);
+            margin-bottom: 0.75rem;
+        }
+
+        .key-points ul {
+            list-style: none;
+        }
+
+        .key-points li {
+            padding: 0.4rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .key-points li:before {
+            content: '→';
+            color: var(--accent-amber);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .analogy-box {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .analogy-box strong {
+            color: var(--accent-blue);
+            font-style: normal;
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--border-subtle);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-amber);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-amber);
+            color: var(--bg-dark);
+            border-color: var(--accent-amber);
+        }
+
+        /* Agent Grid (Module 6) */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .agent-card {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .agent-card:hover {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--accent-amber);
+            transform: translateY(-2px);
+        }
+
+        .agent-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .agent-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .agent-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-amber);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .summary-card {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .summary-card h3 {
+            font-size: 0.95rem;
+            color: var(--accent-amber);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-link {
+            color: var(--accent-amber);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            color: var(--border-subtle);
+            margin: 0 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .module {
+                padding: 1.5rem;
+            }
+
+            .module-header {
+                flex-direction: column;
+            }
+
+            .header-meta {
+                gap: 1rem;
+                flex-direction: column;
+            }
+
+            .module-title {
+                font-size: 1.25rem;
+            }
+
+            .agent-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .module:nth-child(1) { animation-delay: 0.05s; }
+        .module:nth-child(2) { animation-delay: 0.1s; }
+        .module:nth-child(3) { animation-delay: 0.15s; }
+        .module:nth-child(4) { animation-delay: 0.2s; }
+        .module:nth-child(5) { animation-delay: 0.25s; }
+        .module:nth-child(6) { animation-delay: 0.3s; }
+        .module:nth-child(7) { animation-delay: 0.35s; }
+        .module:nth-child(8) { animation-delay: 0.4s; }
+
+        .summary-section {
+            animation: fadeIn 0.6s ease-out 0.45s forwards;
+            opacity: 0;
+        }
+
+        footer {
+            animation: fadeIn 0.6s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="breadcrumb">
+                <a href="../../COACHING_PORTFOLIO_DASHBOARD.html">← Back to Dashboard</a>
+            </div>
+            <h1>COURSE 2: Build Your AI Workforce</h1>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <span class="meta-label">For:</span>
+                    <span class="meta-value">Startup Founders, Solo Operators, Agency Owners</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Level:</span>
+                    <span class="meta-value">Beginner → Advanced</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Duration:</span>
+                    <span class="meta-value">8 modules, ~8 hours total (2-day workshop or self-paced)</span>
+                </div>
+            </div>
+            <div class="header-subtitle">
+                You've heard AI can 10x your output. Here's the architecture that actually delivers on that promise — without the £30k failure.
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="modules-grid">
+            <!-- Module 1 -->
+            <div class="module" style="color: var(--accent-green);">
+                <div class="module-header">
+                    <div class="module-number">1</div>
+                    <div class="module-title-group">
+                        <div class="module-title">The AI Landscape — What's Real</div>
+                        <span class="level-badge level-beginner">Beginner</span>
+                        <div class="module-duration">⏱️ 45 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    Cut through the noise. Understand what AI can actually do today, what costs what, and which tools solve real problems.
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>LLMs vs traditional software (when to use which)</li>
+                        <li>The hype cycle vs reality — what works today</li>
+                        <li>Cost reality: API costs, token pricing, build vs subscribe</li>
+                        <li>Quick wins: document processing, email triage, content generation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module" style="color: var(--accent-green);">
+                <div class="module-header">
+                    <div class="module-number">2</div>
+                    <div class="module-title-group">
+                        <div class="module-title">The 60/30/10 Framework</div>
+                        <span class="level-badge level-beginner">Beginner</span>
+                        <div class="module-duration">⏱️ 50 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    The mental model that separates successful AI projects from expensive failures.
+                </div>
+                <div class="analogy-box">
+                    <strong>Restaurant Kitchen Analogy:</strong> 60% is prep work (washing, chopping, measuring — no chef needed). 30% is following recipes (if steak, then grill 4 mins each side). 10% is the head chef tasting and adjusting (that's the AI).
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>Full breakdown with founder-relevant examples</li>
+                        <li>Why most AI tools fail (they skip the 60% and 30%)</li>
+                        <li>Exercise: Map YOUR top process into 60/30/10</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module" style="color: var(--accent-amber);">
+                <div class="module-header">
+                    <div class="module-number">3</div>
+                    <div class="module-title-group">
+                        <div class="module-title">Context Engineering — The Paradigm Shift</div>
+                        <span class="level-badge level-intermediate">Intermediate</span>
+                        <div class="module-duration">⏱️ 1 hour</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    Why context beats prompts. The shift that cuts costs 8x and makes your outputs production-ready.
+                </div>
+                <div class="analogy-box">
+                    <strong>Hiring an Employee:</strong> Prompt engineering = shouting instructions at someone with no training. Context engineering = giving them an employee handbook, desk setup, relevant files, team contacts, and THEN asking the question.
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>Karpathy's insight (June 2025) — why it matters</li>
+                        <li>The 5-layer context hierarchy (CLAUDE.md → CONTEXT.md → Stage CONTEXT → Reference → Artifacts)</li>
+                        <li>Token efficiency: 42,000 monolithic vs 5,000 per stage = 8x cost reduction</li>
+                        <li>Why this matters for founders: lower costs, better outputs, scalable</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 4 -->
+            <div class="module" style="color: var(--accent-amber);">
+                <div class="module-header">
+                    <div class="module-number">4</div>
+                    <div class="module-title-group">
+                        <div class="module-title">Your First AI Agent — The 4-Stage Pipeline</div>
+                        <span class="level-badge level-intermediate">Intermediate</span>
+                        <div class="module-duration">⏱️ 1 hour 15 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    The production pattern every scalable AI system uses. Learn it once, build anything.
+                </div>
+                <div class="key-points">
+                    <h4>The Pipeline</h4>
+                    <ul>
+                        <li><strong>Stage 0: Ingest</strong> — Load, validate, normalise</li>
+                        <li><strong>Stage 1: Enrich</strong> — Add context, signals, reference data</li>
+                        <li><strong>Stage 2: Score</strong> — Apply rules, rank, threshold</li>
+                        <li><strong>Stage 3: Report</strong> — Format output, audit trail</li>
+                    </ul>
+                </div>
+                <div class="key-points" style="margin-top: 1rem; background: rgba(59, 130, 246, 0.05); border-left-color: var(--accent-blue);">
+                    <h4 style="color: var(--accent-blue);">Hands-On</h4>
+                    <ul>
+                        <li>Visual pipeline diagram</li>
+                        <li>Walk through a real agent: compliance checker example</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 5 -->
+            <div class="module" style="color: var(--accent-amber);">
+                <div class="module-header">
+                    <div class="module-number">5</div>
+                    <div class="module-title-group">
+                        <div class="module-title">Building Without Code — Low-Code Patterns</div>
+                        <span class="level-badge level-intermediate">Intermediate</span>
+                        <div class="module-duration">⏱️ 1 hour</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    Not every solution needs a developer. When to use no-code, when to hire, when it's cheaper to code.
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>When to use Make/Zapier vs code</li>
+                        <li>Claude Projects as your "no-code MWP"</li>
+                        <li>n8n for workflow orchestration</li>
+                        <li>The handover pattern — when low-code hits its ceiling</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 6 -->
+            <div class="module" style="color: var(--accent-red);">
+                <div class="module-header">
+                    <div class="module-number">6</div>
+                    <div class="module-title-group">
+                        <div class="module-title">The Agent Library — 10 Agents You Can Build</div>
+                        <span class="level-badge level-advanced">Advanced</span>
+                        <div class="module-duration">⏱️ 1 hour 30 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    A menu of proven agents. Pick patterns for your business. Templates included.
+                </div>
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <div class="agent-icon">📄</div>
+                        <div class="agent-name">Document Processor</div>
+                        <div class="agent-desc">PDF → structured data</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">⚖️</div>
+                        <div class="agent-name">Compliance Checker</div>
+                        <div class="agent-desc">Rules → flagged violations</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">📧</div>
+                        <div class="agent-name">Email Triage</div>
+                        <div class="agent-desc">Inbox → categorised + prioritised</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">✍️</div>
+                        <div class="agent-name">Content Generator</div>
+                        <div class="agent-desc">Brief → draft → review</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">🎯</div>
+                        <div class="agent-name">Lead Scorer</div>
+                        <div class="agent-desc">Data → ranked prospects</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">🎙️</div>
+                        <div class="agent-name">Meeting Summariser</div>
+                        <div class="agent-desc">Transcript → actions</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">🎟️</div>
+                        <div class="agent-name">Support Triage</div>
+                        <div class="agent-desc">Ticket → routing</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">💰</div>
+                        <div class="agent-name">Financial Reconciler</div>
+                        <div class="agent-desc">Data → matched + flagged</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">👤</div>
+                        <div class="agent-name">Onboarding Automator</div>
+                        <div class="agent-desc">New hire → setup tasks</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">📊</div>
+                        <div class="agent-name">Report Generator</div>
+                        <div class="agent-desc">Data → executive summary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 7 -->
+            <div class="module" style="color: var(--accent-red);">
+                <div class="module-header">
+                    <div class="module-number">7</div>
+                    <div class="module-title-group">
+                        <div class="module-title">Deployment & Handover</div>
+                        <span class="level-badge level-advanced">Advanced</span>
+                        <div class="module-duration">⏱️ 1 hour 15 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    How to package, test, and hand off AI agents so they work without you.
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>The handover package (README, CLAUDE.md, ref/, demo/, audit trail)</li>
+                        <li>Demo mode — why every agent must work offline</li>
+                        <li>Support SLA (P1/P2/P3 response times)</li>
+                        <li>Pricing your AI services (£10k-20k handover + £1-3k/month retainer)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 8 -->
+            <div class="module" style="color: var(--accent-red);">
+                <div class="module-header">
+                    <div class="module-number">8</div>
+                    <div class="module-title-group">
+                        <div class="module-title">Scaling to a Digital Workforce</div>
+                        <span class="level-badge level-advanced">Advanced</span>
+                        <div class="module-duration">⏱️ 1 hour 30 minutes</div>
+                    </div>
+                </div>
+                <div class="module-description">
+                    From 1 agent to 10. The systems, pricing, and revenue model that scales.
+                </div>
+                <div class="key-points">
+                    <h4>Key Topics</h4>
+                    <ul>
+                        <li>From 1 agent to 10: the Jarvis model</li>
+                        <li>Multi-agent orchestration patterns</li>
+                        <li>Knowledge sharing between agents (shared ref/ patterns)</li>
+                        <li>Revenue model: consulting → retainer → product</li>
+                        <li>V's path: £0 → £20k/month through agent delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <h2>What You'll Walk Away With</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Mental Model</h3>
+                    <p>The 60/30/10 framework you'll apply to every automation you build. Separates the work AI should do from what shouldn't.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Production Pattern</h3>
+                    <p>The 4-stage pipeline (Ingest → Enrich → Score → Report). Build once, scale infinitely.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Agent Templates</h3>
+                    <p>10 proven agent patterns with implementation guides. Copy what works, adapt to your business.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Pricing Framework</h3>
+                    <p>How to price AI consulting (£10-20k handover + £1-3k/month retainer). Turns agents into revenue.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Token Efficiency</h3>
+                    <p>Context engineering techniques that cut costs 8x. Build bigger systems for less money.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Scaling Playbook</h3>
+                    <p>How to go from 1 agent to a digital workforce of 10. Documented revenue model included.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="footer-link">← Back to Dashboard</a>
+            <span class="footer-divider">•</span>
+            <span>Process Pro AI & Automation Solutions</span>
+            <span class="footer-divider">•</span>
+            <span><strong>Vaishali Mehmi</strong></span>
+        </div>
+    </footer>
+</body>
+</html>

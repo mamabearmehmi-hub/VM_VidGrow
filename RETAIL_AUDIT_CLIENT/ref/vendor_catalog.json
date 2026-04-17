@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-04-17",
+  "vendors": [
+    {
+      "id": "VENDOR_001",
+      "canonical_name": "Chilled Foods Ltd",
+      "aliases": ["Chilled Foods", "Chilled", "CFoods"],
+      "category": "Protein & Dairy",
+      "region": "London",
+      "contact": "orders@chilledfoods.co.uk",
+      "phone": "+44 20 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_002",
+      "canonical_name": "Veg Direct",
+      "aliases": ["VegDirect", "Veg", "Vegetables Direct"],
+      "category": "Produce",
+      "region": "UK Wide",
+      "contact": "sales@vegdirect.co.uk",
+      "phone": "+44 123 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_003",
+      "canonical_name": "Fresh Produce Ltd",
+      "aliases": ["Fresh Produce", "Fresh", "Produce"],
+      "category": "Produce",
+      "region": "South East",
+      "contact": "orders@freshproduce.co.uk",
+      "phone": "+44 20 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_004",
+      "canonical_name": "Dairy & Deli",
+      "aliases": ["Dairy Deli", "D&D", "DairyDeli"],
+      "category": "Dairy & Deli Meat",
+      "region": "London",
+      "contact": "sales@dairyandeli.co.uk",
+      "phone": "+44 20 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_005",
+      "canonical_name": "Local Bakery",
+      "aliases": ["LocalBakery", "Bakery", "Local"],
+      "category": "Bakery",
+      "region": "Local",
+      "contact": "orders@localbakery.co.uk",
+      "phone": "+44 20 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_006",
+      "canonical_name": "Bread Wholesaler",
+      "aliases": ["BreadWholesaler", "Bread", "Wholesaler"],
+      "category": "Bakery",
+      "region": "UK Wide",
+      "contact": "sales@breadwholesaler.co.uk",
+      "phone": "+44 1234 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_007",
+      "canonical_name": "Meat Wholesaler",
+      "aliases": ["MeatWholesaler", "Meat", "Proteins"],
+      "category": "Protein",
+      "region": "UK Wide",
+      "contact": "orders@meatwholesaler.co.uk",
+      "phone": "+44 1234 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_008",
+      "canonical_name": "Fresh Protein Co",
+      "aliases": ["Fresh Protein", "Protein", "FreshProtein"],
+      "category": "Protein",
+      "region": "South East",
+      "contact": "sales@freshprotein.co.uk",
+      "phone": "+44 1234 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_009",
+      "canonical_name": "Supplies Plus",
+      "aliases": ["Supplies", "SuppliesPlus", "Plus"],
+      "category": "Supplies & Condiments",
+      "region": "UK Wide",
+      "contact": "orders@suppliesplus.co.uk",
+      "phone": "+44 800 XXXX XXXX"
+    },
+    {
+      "id": "VENDOR_010",
+      "canonical_name": "Wholesale Foods",
+      "aliases": ["Wholesale", "Foods", "WholsaleFoods"],
+      "category": "General Wholesale",
+      "region": "UK Wide",
+      "contact": "sales@wholesalefoods.co.uk",
+      "phone": "+44 800 XXXX XXXX"
+    }
+  ],
+  "notes": "System fuzzy-matches invoice vendor names against this canonical list (0.85 threshold). Aliases help catch variations. Edit this when you discover new supplier names."
+}

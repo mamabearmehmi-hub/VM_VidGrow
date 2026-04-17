@@ -1,0 +1,46 @@
+# Retail Invoice Processing Rules — Sandwich Shop Demo
+# Edit this file to customize for your business
+
+document_types:
+  - invoice
+  - receipt
+  - pos_slip
+  - delivery_note
+
+validation:
+  amount_tolerance_pence: 1        # ±£0.01 exact match
+  quantity_tolerance_percent: 2    # ±2% variance allowed
+  date_tolerance_days: 7           # Up to 7 days old
+  company_similarity_threshold: 0.85  # Fuzzy match threshold for vendor names
+
+risk_scoring:
+  high_threshold: 0.4              # >0.4 = review required
+  medium_threshold: 0.2            # 0.2-0.4 = monitor
+  thresholds:
+    approve: 0.15                  # <0.15 auto-approve
+    review: 0.60                   # 0.15-0.60 human review
+    reject: 1.0                    # >0.60 hold
+  anomaly_detection:
+    price_change_tolerance: 0.20   # >20% WoW = flag
+    outlier_std_dev: 2.0           # >2 std dev = flag
+    quantity_variance_percent: 30  # >30% variance = flag
+
+output:
+  append_to_sheets: true
+  sheet_name: "invoice_data"
+  audit_sheet_name: "audit_trail"
+  email_weekly: true
+  email_day: "monday"
+  email_time: "09:00"
+  email_recipient: "owner@sandwichshop.local"  # CUSTOMIZE THIS
+
+# Google Drive integration
+google_drive:
+  folder_name: "SandwichShop/Invoices/Inbox"
+  processed_folder: "SandwichShop/Invoices/Processed"
+  error_folder: "SandwichShop/Invoices/Errors"
+
+# Google Sheets integration
+google_sheets:
+  spreadsheet_name: "Sandwich Shop — Invoice Audit"
+  sheet_name: "invoice_data"

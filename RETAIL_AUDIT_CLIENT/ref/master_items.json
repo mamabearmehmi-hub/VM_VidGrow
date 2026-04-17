@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-04-17",
+  "items": [
+    {
+      "id": "SKU_001",
+      "name": "Chicken Breast",
+      "category": "Protein",
+      "unit": "lbs",
+      "suppliers": ["Chilled Foods Ltd", "Fresh Protein Co"],
+      "typical_price": 8.50,
+      "price_range_low": 7.50,
+      "price_range_high": 10.00
+    },
+    {
+      "id": "SKU_002",
+      "name": "Lettuce, Iceberg",
+      "category": "Vegetables",
+      "unit": "head",
+      "suppliers": ["Veg Direct", "Fresh Produce Ltd"],
+      "typical_price": 1.20,
+      "price_range_low": 0.80,
+      "price_range_high": 2.00
+    },
+    {
+      "id": "SKU_003",
+      "name": "Tomato",
+      "category": "Vegetables",
+      "unit": "lbs",
+      "suppliers": ["Veg Direct", "Fresh Produce Ltd"],
+      "typical_price": 2.10,
+      "price_range_low": 1.50,
+      "price_range_high": 3.50
+    },
+    {
+      "id": "SKU_004",
+      "name": "Cheese, Cheddar",
+      "category": "Dairy",
+      "unit": "lbs",
+      "suppliers": ["Dairy & Deli", "Chilled Foods Ltd"],
+      "typical_price": 6.80,
+      "price_range_low": 6.00,
+      "price_range_high": 8.00
+    },
+    {
+      "id": "SKU_005",
+      "name": "Bread, Sub Roll",
+      "category": "Bakery",
+      "unit": "dozen",
+      "suppliers": ["Local Bakery", "Bread Wholesaler"],
+      "typical_price": 4.50,
+      "price_range_low": 4.00,
+      "price_range_high": 5.50
+    },
+    {
+      "id": "SKU_006",
+      "name": "Ham, Sliced",
+      "category": "Protein",
+      "unit": "lbs",
+      "suppliers": ["Chilled Foods Ltd", "Meat Wholesaler"],
+      "typical_price": 7.20,
+      "price_range_low": 6.50,
+      "price_range_high": 8.50
+    },
+    {
+      "id": "SKU_007",
+      "name": "Turkey, Sliced",
+      "category": "Protein",
+      "unit": "lbs",
+      "suppliers": ["Chilled Foods Ltd", "Meat Wholesaler"],
+      "typical_price": 8.80,
+      "price_range_low": 7.50,
+      "price_range_high": 10.00
+    },
+    {
+      "id": "SKU_008",
+      "name": "Onion",
+      "category": "Vegetables",
+      "unit": "lbs",
+      "suppliers": ["Veg Direct", "Fresh Produce Ltd"],
+      "typical_price": 0.95,
+      "price_range_low": 0.60,
+      "price_range_high": 1.50
+    },
+    {
+      "id": "SKU_009",
+      "name": "Mayonnaise",
+      "category": "Condiments",
+      "unit": "quart",
+      "suppliers": ["Supplies Plus", "Wholesale Foods"],
+      "typical_price": 3.50,
+      "price_range_low": 3.00,
+      "price_range_high": 4.50
+    },
+    {
+      "id": "SKU_010",
+      "name": "Mustard, Yellow",
+      "category": "Condiments",
+      "unit": "quart",
+      "suppliers": ["Supplies Plus", "Wholesale Foods"],
+      "typical_price": 2.80,
+      "price_range_low": 2.20,
+      "price_range_high": 3.50
+    }
+  ],
+  "notes": "Add new items to this list as you source from new suppliers. Each item should have: id (unique SKU), name (canonical), category, unit, suppliers, and typical_price. System uses this for fuzzy matching and anomaly detection."
+}

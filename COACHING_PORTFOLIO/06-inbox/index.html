@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triage Inbox | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);padding:2rem;border-bottom:1px solid #1e293b}
+  .header-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .back-link{color:#64748b;text-decoration:none;font-size:.85rem;transition:color .2s}
+  .back-link:hover{color:#94a3b8}
+  .header h1{font-size:2rem;font-weight:700;color:#f1f5f9}
+  .header p{color:#94a3b8;margin-top:.5rem}
+  .badge{display:inline-block;border-radius:99px;padding:.2rem .75rem;font-size:.75rem;font-weight:600;margin-top:.75rem}
+  .container{max-width:900px;margin:0 auto;padding:2rem}
+  .section-title{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:#64748b;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid #1e293b}
+  .triage-flow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem;padding:1rem 1.25rem;background:#1e293b;border:1px solid #334155;border-radius:10px}
+  .triage-step{font-size:.75rem;font-weight:600;padding:.35rem .75rem;border-radius:6px}
+  .flow-arrow{color:#475569}
+  .inbox-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+  .inbox-item{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:1.25rem;display:flex;align-items:flex-start;gap:1rem}
+  .inbox-item.pending{border-left:3px solid #f59e0b}
+  .inbox-item.rules{border-left:3px solid #7c3aed}
+  .inbox-item.template{border-left:3px solid #64748b}
+  .item-icon{font-size:1.5rem;flex-shrink:0}
+  .item-info h4{font-size:.9rem;font-weight:600;color:#f1f5f9;margin-bottom:.3rem}
+  .item-info p{font-size:.78rem;color:#94a3b8;line-height:1.5;margin-bottom:.5rem}
+  .status-badge{display:inline-block;border-radius:4px;padding:.15rem .5rem;font-size:.68rem;font-weight:700}
+  .status-pending{background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44}
+  .status-canonical{background:#10b98122;color:#34d399;border:1px solid #10b98144}
+  .triage-rules{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+  .rule-row{display:flex;gap:.75rem;padding:.5rem 0;border-bottom:1px solid #0f172a;font-size:.8rem;align-items:flex-start}
+  .rule-row:last-child{border-bottom:none}
+  .rule-trigger{color:#a78bfa;font-weight:600;min-width:140px;flex-shrink:0}
+  .rule-action{color:#94a3b8;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="header-nav">
+      <a href="../COACHING_PORTFOLIO_DASHBOARD.html" class="back-link">← Dashboard</a>
+      <span style="color:#334155">/</span>
+      <span style="color:#64748b;font-size:.85rem">06-inbox</span>
+    </div>
+    <h1>Triage Inbox</h1>
+    <p>Self-healing governance layer — new content lands here, gets triaged, promoted to canonical or archived</p>
+    <span class="badge" style="background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44">2 Items Pending Triage</span>
+  </div>
+</div>
+<div class="container">
+
+  <div class="triage-flow">
+    <span class="triage-step" style="background:#334155;color:#94a3b8">📥 Inbox</span>
+    <span class="flow-arrow">→</span>
+    <span class="triage-step" style="background:#7c3aed22;color:#a78bfa">🔍 Triage</span>
+    <span class="flow-arrow">→</span>
+    <span class="triage-step" style="background:#3b82f622;color:#60a5fa">⚖️ Evaluate</span>
+    <span class="flow-arrow">→</span>
+    <span class="triage-step" style="background:#10b98122;color:#34d399">✅ Promote</span>
+    <span class="flow-arrow">→</span>
+    <span class="triage-step" style="background:#64748b22;color:#94a3b8">Canonical or Archive</span>
+  </div>
+
+  <p class="section-title">Current Inbox (2 items)</p>
+  <div class="inbox-list">
+    <div class="inbox-item pending">
+      <div class="item-icon">📰</div>
+      <div class="item-info">
+        <h4>Claude April 2026 Module <span class="status-badge status-pending">PENDING TRIAGE</span></h4>
+        <p>New Claude capabilities update — April 2026. Content covers extended thinking, new tool use patterns, context window improvements. Evaluate for inclusion in Course 3 (Dev Teams) or Course 2 (Founders) module updates.</p>
+        <code style="font-size:.68rem;color:#475569">CLAUDE_APRIL_2026_MODULE.md</code>
+      </div>
+    </div>
+    <div class="inbox-item pending">
+      <div class="item-icon">🎙️</div>
+      <div class="item-info">
+        <h4>Episode 002 — Claude April 2026 <span class="status-badge status-pending">PENDING TRIAGE</span></h4>
+        <p>Companion episode/transcript for Claude April 2026 update. Evaluate for use as supplementary material or standalone module addition to 06-inbox or 04-coaching-assets/examples.</p>
+        <code style="font-size:.68rem;color:#475569">EPISODE_002_CLAUDE_APRIL_2026.md</code>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Triage Rules (Summary)</p>
+  <div class="triage-rules">
+    <div class="rule-row">
+      <span class="rule-trigger">New AI update</span>
+      <span class="rule-action">Evaluate against current module content. Promote to relevant course if material adds depth or corrects existing guidance. Archive if superseded.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-trigger">New case study</span>
+      <span class="rule-action">Check if industry already covered in 01-domains. If yes, add to domain pack. If no, evaluate for new domain pack. Always add to 04-coaching-assets/examples.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-trigger">New framework</span>
+      <span class="rule-action">Check 00-core/frameworks for overlap. If novel, add with dated decision. If duplicate, merge and deprecate old version.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-trigger">New skill template</span>
+      <span class="rule-action">Test with 3 course variations before promoting to 03-skills. Document what it does and when to use it at top of file.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-trigger">Client feedback</span>
+      <span class="rule-action">Log in relevant adapter file. If pattern repeats across 2+ clients → evaluate for canonical content update.</span>
+    </div>
+    <div class="rule-row">
+      <span class="rule-trigger">Quarterly review</span>
+      <span class="rule-action">Run consolidate-memory skill. Flag stale items (review_by date passed). Merge duplicates. Archive unused assets.</span>
+    </div>
+  </div>
+
+  <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:1.25rem">
+    <p style="font-size:.8rem;color:#64748b">Full triage rules: <code>TRIAGE_RULES.md</code> · Inbox template: <code>INBOX_TEMPLATE.md</code> · Drop new content into this folder to enter the governance loop.</p>
+  </div>
+</div>
+</body>
+</html>

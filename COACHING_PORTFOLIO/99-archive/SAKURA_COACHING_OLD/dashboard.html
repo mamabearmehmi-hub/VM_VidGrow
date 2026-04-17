@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Coaching Programme — AI Strategy Tracks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #fafbfc; color: #1f2937; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 3rem 2rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.95; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin: 3rem 0; }
+        .track-card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #667eea; transition: all 0.3s; }
+        .track-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.12); transform: translateY(-2px); }
+        .track-card.track-2 { border-left-color: #764ba2; }
+        .track-card.track-3 { border-left-color: #f093fb; }
+
+        .track-number { display: inline-block; background: #667eea; color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: bold; margin-bottom: 1rem; font-size: 1.2rem; }
+        .track-card.track-2 .track-number { background: #764ba2; }
+        .track-card.track-3 .track-number { background: #f093fb; }
+
+        .track-card h2 { font-size: 1.5rem; margin: 1rem 0 0.5rem; }
+        .track-card .subtitle { color: #6b7280; font-size: 0.95rem; margin-bottom: 1rem; font-weight: 500; }
+        .track-card .duration { display: inline-block; background: #f3f4f6; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; color: #6b7280; margin-bottom: 1.5rem; }
+        .track-card .price { font-size: 1.3rem; color: #667eea; font-weight: bold; margin-bottom: 1.5rem; }
+        .track-card .track-2 .price { color: #764ba2; }
+        .track-card .track-3 .price { color: #f093fb; }
+
+        .learning-outcomes { margin-bottom: 1.5rem; }
+        .learning-outcomes h3 { font-size: 0.9rem; text-transform: uppercase; color: #6b7280; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+        .learning-outcomes ul { list-style: none; }
+        .learning-outcomes li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; font-size: 0.95rem; line-height: 1.5; }
+        .learning-outcomes li:before { content: "✓"; position: absolute; left: 0; color: #667eea; font-weight: bold; }
+        .track-card.track-2 .learning-outcomes li:before { color: #764ba2; }
+        .track-card.track-3 .learning-outcomes li:before { color: #f093fb; }
+
+        .use-cases { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; }
+        .use-cases h3 { font-size: 0.9rem; text-transform: uppercase; color: #6b7280; margin-bottom: 1rem; letter-spacing: 0.5px; }
+        .use-case-item { background: #f9fafb; padding: 1rem; border-radius: 6px; margin-bottom: 0.8rem; font-size: 0.9rem; line-height: 1.6; }
+        .use-case-title { font-weight: 600; color: #1f2937; margin-bottom: 0.3rem; }
+        .use-case-desc { color: #6b7280; }
+
+        .template-btn { display: inline-block; margin-top: 1.5rem; background: #667eea; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; border: none; cursor: pointer; }
+        .template-btn:hover { background: #5a67d8; }
+        .track-card.track-2 .template-btn { background: #764ba2; }
+        .track-card.track-2 .template-btn:hover { background: #6a3a8a; }
+        .track-card.track-3 .template-btn { background: #f093fb; }
+        .track-card.track-3 .template-btn:hover { color: #f093fb; background: white; border: 2px solid #f093fb; padding: 0.65rem 1.4rem; }
+
+        .roadmap-section { background: white; border-radius: 12px; padding: 2rem; margin: 3rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .roadmap-section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .timeline { position: relative; padding: 2rem 0 2rem 3rem; }
+        .timeline-item { margin-bottom: 2rem; position: relative; }
+        .timeline-item:before { content: ""; position: absolute; left: -2rem; top: 0.3rem; width: 12px; height: 12px; background: #667eea; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 2px #667eea; }
+        .timeline-item h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .timeline-item .duration { color: #6b7280; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .timeline-item .details { color: #6b7280; font-size: 0.95rem; line-height: 1.6; }
+
+        .cta-section { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 3rem 2rem; border-radius: 12px; text-align: center; margin: 3rem 0; }
+        .cta-section h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .cta-section p { font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.95; }
+        .cta-btn { display: inline-block; background: white; color: #667eea; padding: 0.85rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+        .cta-btn:hover { background: #f3f4f6; }
+
+        footer { text-align: center; padding: 2rem; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌸 Sakura Coaching</h1>
+        <p>AI Strategy Practitioner Programme — From Confusion to Impact</p>
+    </header>
+
+    <div class="container">
+        <section class="tracks-grid">
+            <!-- Track 1: Foundation -->
+            <div class="track-card">
+                <div class="track-number">1</div>
+                <h2>Foundation</h2>
+                <div class="subtitle">Confusion → Clarity</div>
+                <div class="duration">6 weeks • 2x/week</div>
+                <div class="price">£2,500</div>
+
+                <div class="learning-outcomes">
+                    <h3>What You'll Master</h3>
+                    <ul>
+                        <li>Map your current AI maturity & gaps</li>
+                        <li>Identify 3-5 high-ROI use cases</li>
+                        <li>Build AI strategy roadmap (12-month)</li>
+                        <li>Define governance & risk checkpoints</li>
+                        <li>Align leadership team on priorities</li>
+                    </ul>
+                </div>
+
+                <div class="use-cases">
+                    <h3>Use Cases</h3>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Document Intelligence</div>
+                        <div class="use-case-desc">Extract data from 1000s of contracts/applications per month. ROI: 40% ops cost reduction.</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Knowledge Management</div>
+                        <div class="use-case-desc">Build internal Q&A system for customer support (20% efficiency gain in 8 weeks).</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Workflow Automation</div>
+                        <div class="use-case-desc">Replace 3-step manual processes with AI. Start: expense approval. Scope: <90 days.</div>
+                    </div>
+                </div>
+
+                <a href="#" class="template-btn">Get Track 1 Templates</a>
+            </div>
+
+            <!-- Track 2: Execution -->
+            <div class="track-card track-2">
+                <div class="track-number">2</div>
+                <h2>Execution</h2>
+                <div class="subtitle">Clarity → Action</div>
+                <div class="duration">8 weeks • 2x/week + delivery support</div>
+                <div class="price">£5,000</div>
+
+                <div class="learning-outcomes">
+                    <h3>What You'll Deliver</h3>
+                    <ul>
+                        <li>Design AI workflow (from data → model → output)</li>
+                        <li>Build MVP for 1 use case (cloud-ready)</li>
+                        <li>Set up monitoring & feedback loops</li>
+                        <li>Train team on new workflow</li>
+                        <li>Measure impact (cost, speed, quality)</li>
+                    </ul>
+                </div>
+
+                <div class="use-cases">
+                    <h3>Use Cases</h3>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Resume Screening (FS/CPG)</div>
+                        <div class="use-case-desc">AI-powered candidate ranking. Reduces hiring cycle by 30%. MVP: 2-week sprint.</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Compliance Monitoring</div>
+                        <div class="use-case-desc">Flag regulatory risks in real-time. 95% accuracy, <24hr response.</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Code Generation (Tech Teams)</div>
+                        <div class="use-case-desc">AI-assisted development. 25% velocity boost. Deploy: 6 weeks with governance.</div>
+                    </div>
+                </div>
+
+                <a href="#" class="template-btn">Get Track 2 Templates</a>
+            </div>
+
+            <!-- Track 3: Leadership -->
+            <div class="track-card track-3">
+                <div class="track-number">3</div>
+                <h2>Leadership</h2>
+                <div class="subtitle">Action → Impact @ Scale</div>
+                <div class="duration">4 weeks • governance setup + team coaching</div>
+                <div class="price">£3,500</div>
+
+                <div class="learning-outcomes">
+                    <h3>What You'll Establish</h3>
+                    <ul>
+                        <li>AI Governance Framework (board-ready)</li>
+                        <li>Risk & Compliance Controls</li>
+                        <li>Cross-functional steering committee</li>
+                        <li>Team skills roadmap (training plan)</li>
+                        <li>Scaling playbook (3-5 new use cases)</li>
+                    </ul>
+                </div>
+
+                <div class="use-cases">
+                    <h3>Use Cases</h3>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Enterprise Governance Model</div>
+                        <div class="use-case-desc">SMCR-compliant AI decision framework. Board reporting. FCA-ready.</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">Skills Scaling (50+ team members)</div>
+                        <div class="use-case-desc">Certification programme. 90% adoption in 6 months. Self-serve learning platform.</div>
+                    </div>
+                    <div class="use-case-item">
+                        <div class="use-case-title">ROI Dashboard (C-Suite)</div>
+                        <div class="use-case-desc">Track AI impact: cost savings, revenue lift, time-to-market. Real-time visibility.</div>
+                    </div>
+                </div>
+
+                <a href="#" class="template-btn">Get Track 3 Templates</a>
+            </div>
+        </section>
+
+        <!-- Roadmap Overview -->
+        <div class="roadmap-section">
+            <h2>Your Progression Path</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Week 0-6: Foundation Track</h3>
+                    <div class="duration">6 weeks of discovery + strategy</div>
+                    <div class="details">You'll map current state, identify 3-5 high-impact use cases, align leadership, and build your 12-month AI roadmap. Deliverable: AI Strategy Document + Use Case Prioritization Matrix.</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Week 7-14: Execution Track</h3>
+                    <div class="duration">8 weeks of building + delivery</div>
+                    <div class="details">You'll design workflows, build MVP for top use case, implement monitoring, train team, and measure impact. Deliverable: Live AI system (MVP) + Performance Dashboard.</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Week 15-18: Leadership Track</h3>
+                    <div class="duration">4 weeks of scaling + governance</div>
+                    <div class="details">You'll establish governance framework, build compliance controls, set up steering committee, create skills scaling plan. Deliverable: Governance Model + Scaling Playbook (5+ use cases).</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Ongoing: Retainer Support</h3>
+                    <div class="duration">£1.5k/month for 12 months</div>
+                    <div class="details">Quarterly business reviews, new use case design, governance updates, team coaching, escalations.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing & CTA -->
+        <div class="cta-section">
+            <h2>Ready to Build Your AI Strategy?</h2>
+            <p>Foundation + Execution + Leadership = £10,500 (Year 1 value: £40k+)</p>
+            <a href="#contact" class="cta-btn">Schedule a Discovery Call</a>
+        </div>
+
+        <div style="margin-top: 3rem; padding: 2rem; background: #f9fafb; border-radius: 12px;">
+            <h3 style="margin-bottom: 1rem;">How to Use These Templates</h3>
+            <ol style="list-style-position: inside; line-height: 1.8; color: #6b7280;">
+                <li><strong>Download Track Templates:</strong> Click buttons above to access Google Sheets (roadmap, use case library, governance checklists)</li>
+                <li><strong>Customize for Your Org:</strong> Replace example use cases with your priority problems. Update timeline based on team capacity.</li>
+                <li><strong>Share with Leadership:</strong> Templates are board-ready. Use them in exec steering meetings to track progress.</li>
+                <li><strong>Reference During Sessions:</strong> Each coaching session maps to a template milestone. We review together.</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sakura Coaching © 2026 | Built for enterprise AI leaders who mean business</p>
+        <p style="margin-top: 0.5rem;">Questions? Email: coaching@[domain]</p>
+    </footer>
+</body>
+</html>

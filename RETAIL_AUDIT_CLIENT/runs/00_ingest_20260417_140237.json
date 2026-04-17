@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-04-17T14:02:37.413598",
+  "stage": "00_ingest",
+  "run_id": "20260417_140237",
+  "result": {
+    "success": false,
+    "documents": [],
+    "processed_count": 0,
+    "skipped_count": 2,
+    "error_count": 0,
+    "skipped_reasons": [
+      "Too small: demo/sample_invoice_001.txt (1.2KB, need >5KB)",
+      "Too small: demo/sample_invoice_002.txt (1.2KB, need >5KB)"
+    ],
+    "errors": []
+  }
+}

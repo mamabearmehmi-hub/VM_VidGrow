@@ -1,0 +1,733 @@
+<!--
+name: Healthcare Domain Pack
+type: domain-pack
+version: 1.0
+status: promoted
+audience: [CEO, Founder, CTO, Compliance Officer]
+industry: [healthcare, nhs, clinical]
+level: [intermediate, advanced]
+provenance: created/2026-04-17 (V domain expertise, MHRA/GDPR regulatory knowledge)
+owner: V
+layer: 01-domains
+price_point: £5-10k add-on
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Healthcare Domain Pack — Coaching OS</title>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+			background: #0f172a;
+			color: #e5e7eb;
+			line-height: 1.8;
+		}
+
+		/* Typography */
+		h1 { font-size: 2.5rem; margin: 2rem 0 1rem; color: #a7f3d0; font-weight: 600; }
+		h2 { font-size: 1.875rem; margin: 2rem 0 1rem; color: #6ee7b7; font-weight: 600; }
+		h3 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; color: #0d9488; font-weight: 600; }
+		h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: #14b8a6; font-weight: 600; }
+		p { margin: 1rem 0; color: #d1d5db; }
+		li { margin: 0.5rem 0 0.5rem 2rem; }
+		strong { color: #a7f3d0; }
+		code {
+			font-family: 'Courier New', monospace;
+			background: #1f2937;
+			padding: 0.2rem 0.4rem;
+			border-radius: 3px;
+			color: #a78bfa;
+			font-size: 0.9em;
+		}
+
+		/* Layout */
+		.container { display: flex; min-height: 100vh; }
+
+		/* Sidebar */
+		nav {
+			width: 280px;
+			background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+			padding: 2rem 1.5rem;
+			position: fixed;
+			left: 0;
+			top: 0;
+			height: 100vh;
+			overflow-y: auto;
+			border-right: 1px solid #374151;
+		}
+		nav h2 {
+			font-size: 1.3rem;
+			color: #0d9488;
+			margin: 0 0 2rem 0;
+		}
+		nav ul { list-style: none; }
+		nav li { margin: 0.75rem 0; }
+		nav a {
+			color: #9ca3af;
+			text-decoration: none;
+			font-size: 0.95rem;
+			display: block;
+			padding: 0.5rem 0;
+			border-left: 2px solid transparent;
+			padding-left: 1rem;
+			transition: all 0.2s;
+		}
+		nav a:hover, nav a.active {
+			color: #6ee7b7;
+			border-left-color: #0d9488;
+		}
+
+		/* Main content */
+		main {
+			margin-left: 280px;
+			padding: 3rem 4rem;
+			max-width: 900px;
+		}
+
+		/* Sections */
+		section {
+			margin: 4rem 0;
+			scroll-margin-top: 100px;
+		}
+		section > p:first-of-type { font-size: 1.1rem; color: #e5e7eb; }
+
+		/* Tables */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 2rem 0;
+			background: #1f2937;
+			border: 1px solid #374151;
+		}
+		th {
+			background: #111827;
+			color: #6ee7b7;
+			padding: 1rem;
+			text-align: left;
+			border-bottom: 2px solid #0d9488;
+			font-weight: 600;
+		}
+		td {
+			padding: 1rem;
+			border-bottom: 1px solid #374151;
+		}
+		tr:hover { background: #111827; }
+
+		/* Process boxes */
+		.process-box {
+			background: #1f2937;
+			border-left: 4px solid #0d9488;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.process-box .process-label {
+			display: inline-block;
+			background: #0d9488;
+			color: #0f172a;
+			padding: 0.25rem 0.75rem;
+			border-radius: 0.25rem;
+			font-size: 0.8rem;
+			font-weight: 600;
+			margin-bottom: 0.5rem;
+		}
+
+		/* Kill criteria */
+		.kill-box {
+			background: #0f4c48;
+			border-left: 4px solid #0d9488;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.kill-box h4 { color: #6ee7b7; }
+		.kill-box p { color: #a7f3d0; }
+
+		/* Code blocks */
+		pre {
+			background: #111827;
+			border: 1px solid #374151;
+			padding: 1.5rem;
+			border-radius: 0.5rem;
+			overflow-x: auto;
+			margin: 1.5rem 0;
+		}
+		pre code {
+			background: none;
+			padding: 0;
+			color: #a78bfa;
+			font-size: 0.85rem;
+		}
+
+		/* CTA */
+		.cta-button {
+			display: inline-block;
+			background: #0d9488;
+			color: #0f172a;
+			padding: 1rem 2rem;
+			border-radius: 0.5rem;
+			text-decoration: none;
+			font-weight: 600;
+			margin-top: 1.5rem;
+			transition: background 0.2s;
+		}
+		.cta-button:hover { background: #14b8a6; }
+
+		/* Responsive */
+		@media (max-width: 1024px) {
+			nav { width: 200px; padding: 1.5rem; }
+			main { margin-left: 200px; padding: 2rem; }
+		}
+		@media (max-width: 768px) {
+			.container { flex-direction: column; }
+			nav {
+				width: 100%;
+				height: auto;
+				position: relative;
+				border-right: none;
+				border-bottom: 1px solid #374151;
+				padding: 1rem;
+			}
+			nav h2 { margin-bottom: 0.5rem; }
+			nav ul { display: flex; flex-wrap: wrap; gap: 1rem; }
+			nav li { margin: 0; }
+			nav a { padding: 0.25rem 0.5rem; }
+			main { margin-left: 0; padding: 2rem 1.5rem; }
+			h1 { font-size: 2rem; }
+			h2 { font-size: 1.5rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- Sidebar Navigation -->
+		<nav id="sidebar">
+			<h2>Healthcare</h2>
+			<ul>
+				<li><a href="#context" class="nav-link">Industry Context</a></li>
+				<li><a href="#processes" class="nav-link">Process Taxonomy</a></li>
+				<li><a href="#map" class="nav-link">60/30/10 Map</a></li>
+				<li><a href="#kill" class="nav-link">Risk Kill Criteria</a></li>
+				<li><a href="#architecture" class="nav-link">ICM Architecture</a></li>
+				<li><a href="#roadmap" class="nav-link">Getting Started</a></li>
+			</ul>
+		</nav>
+
+		<!-- Main Content -->
+		<main>
+			<h1>Healthcare Domain Pack</h1>
+			<p style="color: #9ca3af; font-style: italic; margin-bottom: 3rem;">A regulatory-first coaching pack for NHS trusts, private practices, and health networks. Build AI workflows without clinical liability exposure.</p>
+
+			<!-- Section 1: Industry Context -->
+			<section id="context">
+				<h2>Industry Context: Why Healthcare Needs This Now</h2>
+				<p>Healthcare operates in a regulatory minefield. Patient safety, data privacy, clinical liability—every AI decision is constrained by MHRA, GDPR, and professional standards. But the operational opportunity is massive: 15–25 hours per week of clinical admin work that AI can safely handle.</p>
+
+				<h3>The Regulatory Backdrop</h3>
+				<p><strong>MHRA (Medicines and Healthcare products Regulatory Agency):</strong> Clinical AI (diagnostic, treatment-guiding) requires clinical trial pathway, 12–24 months minimum. Operational AI (scheduling, referral generation) is unregulated but must maintain audit trails. Mistake: using unproven AI for patient diagnosis without regulatory approval = clinical malpractice + FCA fine.</p>
+
+				<p><strong>GDPR:</strong> Patient data is highly sensitive. Sending PII to external AI vendors = data breach risk. Solution: on-premise AI, anonymised data, or vendor with DPA signed.</p>
+
+				<p><strong>Professional Indemnity Insurance:</strong> Covers manual mistakes by clinicians. AI errors at decision-support boundary = coverage unclear. Key: keep AI as input only, clinician retains sign-off authority.</p>
+
+				<h3>The Operational Reality</h3>
+				<p>NHS trusts and private practices spend 1000+ hours annually on manual work:</p>
+				<ul>
+					<li>Patient triage and escalation (ER nurses, 111 operators)</li>
+					<li>Referral letter generation (junior doctors)</li>
+					<li>Medical records abstraction (admin staff)</li>
+					<li>Shift scheduling and staffing optimisation (ward managers)</li>
+					<li>Medication safety verification (pharmacists)</li>
+					<li>Discharge summaries and patient communication</li>
+					<li>Compliance and audit trail maintenance</li>
+				</ul>
+				<p>Most is <strong>structured data mapped to templates.</strong> That's AI's sweet spot—but only if you use it in the right layer.</p>
+
+				<h3>The AI Opportunity</h3>
+				<p>60/30/10 fit is high in healthcare because decisions are guideline-based:</p>
+				<ul>
+					<li>60% deterministic: vital signs, test results, clinical guidelines (system of record, no AI)</li>
+					<li>30% rules-based: triage algorithms, medication interaction checks (apply rules to data)</li>
+					<li>10% narrative: patient education, discharge instructions (AI draft, human finalize)</li>
+				</ul>
+				<p>If you map your processes correctly, AI handles the 10% and some of the 30% without liability exposure.</p>
+
+				<h3>The Risk</h3>
+				<p>Clinical errors in AI = regulatory liability. A patient harms themselves based on an AI-generated discharge instruction = malpractice. The difference between safe and unsafe is understanding your 60/30/10 boundary and enforcing it in code.</p>
+			</section>
+
+			<!-- Section 2: Process Taxonomy -->
+			<section id="processes">
+				<h2>Healthcare Process Taxonomy (32 Processes)</h2>
+				<p>This taxonomy organises healthcare workflows across clinical operations, administration, revenue cycle, compliance, patient engagement, and support. Each row shows pain level (how much time/cost), AI potential (how well AI fits), and notes on constraints.</p>
+
+				<h3>Clinical Operations (8 processes)</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>Pain Level</th>
+							<th>AI Potential</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Patient Triage & Acuity Scoring</strong></td>
+							<td>High</td>
+							<td>High</td>
+							<td>NICE guidelines codifiable; GPT-4 Vision can read vitals</td>
+						</tr>
+						<tr>
+							<td><strong>Diagnostic Decision Support</strong></td>
+							<td>Medium</td>
+							<td>Very High</td>
+							<td>FDA-cleared workflows exist; NHS bottleneck in radiology</td>
+						</tr>
+						<tr>
+							<td><strong>Treatment Protocol Selection</strong></td>
+							<td>High</td>
+							<td>High</td>
+							<td>Guideline-based; RAG agent + LLM excellent fit</td>
+						</tr>
+						<tr>
+							<td><strong>Shift Scheduling & Staffing</strong></td>
+							<td>Very High</td>
+							<td>High</td>
+							<td>Constraint satisfaction problem; £500k+ waste per hospital/year</td>
+						</tr>
+						<tr>
+							<td><strong>Bed Management & Occupancy</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Complex; depends on data quality and integration</td>
+						</tr>
+						<tr>
+							<td><strong>Medication Safety Verification</strong></td>
+							<td>High</td>
+							<td>Very High</td>
+							<td>Already rules-based; LLM can augment systems</td>
+						</tr>
+						<tr>
+							<td><strong>Patient Monitoring & Alerts</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Real-time data required; medical device integration critical</td>
+						</tr>
+						<tr>
+							<td><strong>Surgery Scheduling & Theatre Utilisation</strong></td>
+							<td>Very High</td>
+							<td>High</td>
+							<td>Multi-constraint optimisation; £1M+ waste per hospital/year</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>Administration (7 processes)</h3>
+				<p>Patient registration, appointment scheduling, medical records abstraction, prior authorisation, staff onboarding, inventory management, financial billing—all high-pain, moderate-to-high AI potential.</p>
+
+				<h3>Revenue Cycle (5 processes)</h3>
+				<p>Charge capture, coding & documentation, insurance verification, claim submission, accounts receivable—NHS-specific but critical for private practices.</p>
+
+				<h3>Compliance & Risk (5 processes)</h3>
+				<p>Adverse event reporting, audit trail management, clinical governance, data privacy & access logs, infection control surveillance—all high regulatory burden.</p>
+
+				<h3>Patient Engagement (4 processes)</h3>
+				<p>Discharge summaries, symptom screening, rehab follow-up, health education—high patient impact, good starter AI use cases (low clinical risk).</p>
+			</section>
+
+			<!-- Section 3: 60/30/10 Map -->
+			<section id="map">
+				<h2>60/30/10 Map for Healthcare Processes</h2>
+				<p>This table shows 15 healthcare processes and where AI fits safely. 60% = system of record (no AI). 30% = rules applied to data. 10% = AI generation from validated inputs.</p>
+
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>AI Fit</th>
+							<th>Rationale</th>
+							<th>Who Approves</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Vital Signs & Test Results</strong></td>
+							<td>60%</td>
+							<td>Deterministic. System of record. No AI.</td>
+							<td>Clinician (required)</td>
+						</tr>
+						<tr>
+							<td><strong>Patient Triage (NICE Protocols)</strong></td>
+							<td>30%</td>
+							<td>Rules + data. Apply NICE algorithm to vitals → score urgency</td>
+							<td>Nurse (human override always allowed)</td>
+						</tr>
+						<tr>
+							<td><strong>Medication Interaction Check</strong></td>
+							<td>30%</td>
+							<td>Rules-based. Check BNF + interactions. Flag contraindications</td>
+							<td>Pharmacist (final approval)</td>
+						</tr>
+						<tr>
+							<td><strong>Discharge Summary Generation</strong></td>
+							<td>10%</td>
+							<td>AI drafts from validated clinical notes + templates. Clinician edits + signs</td>
+							<td>Clinician (mandatory review)</td>
+						</tr>
+						<tr>
+							<td><strong>Patient Education Materials</strong></td>
+							<td>10%</td>
+							<td>AI generates patient-friendly guides. Clinician verifies accuracy</td>
+							<td>Clinician (mandatory review)</td>
+						</tr>
+						<tr>
+							<td><strong>Referral Letter Generation</strong></td>
+							<td>10%</td>
+							<td>AI extracts from EHR notes → generates structured letter. Clinician reviews + signs</td>
+							<td>Clinician (mandatory review)</td>
+						</tr>
+						<tr>
+							<td><strong>Shift Scheduling Optimisation</strong></td>
+							<td>30%</td>
+							<td>Rules + constraint solver. Apply staff availability + legal hour limits → output schedule. Manager reviews fairness</td>
+							<td>Manager (human override always allowed)</td>
+						</tr>
+						<tr>
+							<td><strong>Maintenance Request Triage</strong></td>
+							<td>30%</td>
+							<td>Classify urgent (leak, heating) vs. routine. Route to appropriate contractor</td>
+							<td>Facilities manager (human override)</td>
+						</tr>
+						<tr>
+							<td><strong>Appointment Scheduling</strong></td>
+							<td>30%</td>
+							<td>Match patient availability + clinical urgency + resource availability. Suggest slots. Patient confirms</td>
+							<td>Admin staff (patient confirms)</td>
+						</tr>
+						<tr>
+							<td><strong>AML/KYC Screening</strong></td>
+							<td>30%</td>
+							<td>Check sanctions lists, PEPs, beneficial ownership. Flag matches. Escalate to compliance</td>
+							<td>Compliance officer (mandatory review)</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>How to Read This Map</h3>
+				<p><strong>60% processes:</strong> These are clinical records. No AI. Build audit trails. Regulatory exposure is highest.</p>
+				<p><strong>30% processes:</strong> Rules + data. AI can aggregate and rank. Always human-gated. Medium regulatory exposure.</p>
+				<p><strong>10% processes:</strong> AI drafts from validated inputs. Always requires human review before patient sees it. Low regulatory exposure if done right.</p>
+				<p><strong>Key rule:</strong> Never chain 10% + 10% (AI output → AI input). Always insert human gate between AI layers.</p>
+			</section>
+
+			<!-- Section 4: Kill Criteria -->
+			<section id="kill">
+				<h2>AI Risk Kill Criteria for Healthcare</h2>
+				<p>These are hard stops. If your workflow hits any of these, AI is not the answer—escalate to human or remove from automation scope.</p>
+
+				<div class="kill-box">
+					<h4>1. Clinical Diagnosis</h4>
+					<p><strong>Rule:</strong> Never use AI to generate final diagnosis without clinician approval.</p>
+					<p><strong>Regulation:</strong> MHRA (diagnostic AI requires clinical trial approval). Professional indemnity only covers clinician decision.</p>
+					<p><strong>Consequence:</strong> Patient harms themselves based on AI diagnosis = clinical malpractice + FCA investigation.</p>
+					<p><strong>What to do:</strong> AI can flag abnormalities (diagnostic support). Clinician makes final diagnosis. Period.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>2. Medication Prescription</h4>
+					<p><strong>Rule:</strong> Never use AI to generate prescription without pharmacist/clinician approval.</p>
+					<p><strong>Regulation:</strong> GPhC (pharmacy regulation), GDPR (medication is PII).</p>
+					<p><strong>Consequence:</strong> Wrong medication prescribed = patient harm + liability + GMC investigation of clinician.</p>
+					<p><strong>What to do:</strong> AI can check interactions and flag contraindications. Clinician/pharmacist prescribes.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>3. Patient Data to External Vendors</h4>
+					<p><strong>Rule:</strong> Never send patient PII (name, DOB, address, medical history) to external AI vendors without explicit consent.</p>
+					<p><strong>Regulation:</strong> GDPR (Article 32, data security), UKCA (medical device liability).</p>
+					<p><strong>Consequence:</strong> Patient data breach = FCA fine (up to £20M) + data protection investigation + loss of trust.</p>
+					<p><strong>What to do:</strong> Use on-premise AI, anonymised data, or vendor with DPA signed and UK data residency guaranteed.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>4. Treatment Decisions Without Clinical Input</h4>
+					<p><strong>Rule:</strong> Never use AI to select treatment pathways without oncologist/specialist input.</p>
+					<p><strong>Regulation:</strong> GMC (senior clinician accountability). Professional indemnity covers clinician judgment, not AI judgment.</p>
+					<p><strong>Consequence:</strong> Wrong treatment selected = patient harm + liability + GMC fitness-to-practice investigation.</p>
+					<p><strong>What to do:</strong> AI can suggest treatment options based on guidelines. Clinician chooses. Always.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>5. Cross-Patient Data Mixing</h4>
+					<p><strong>Rule:</strong> Never mix data across patients (Patient A records → AI prompt → Patient B insight).</p>
+					<p><strong>Regulation:</strong> GDPR (data minimisation), professional confidentiality.</p>
+					<p><strong>Consequence:</strong> Accidentally revealing one patient's condition to another = breach of trust + potential legal action + regulatory investigation.</p>
+					<p><strong>What to do:</strong> Isolate each patient's context. Build separate AI sessions per patient. Use data access controls.</p>
+				</div>
+
+				<h3>How to Use This Checklist</h3>
+				<p>Before implementing any AI workflow in healthcare, ask:</p>
+				<ul>
+					<li>Does this generate a diagnosis? → Kill it.</li>
+					<li>Does this prescribe medication? → Kill it.</li>
+					<li>Does this send patient PII to vendors? → Kill it.</li>
+					<li>Does this select treatment without clinician input? → Kill it.</li>
+					<li>Does this mix data across patients? → Kill it.</li>
+				</ul>
+				<p>If none of these hit, you likely have a green light. But get compliance + clinician sign-off in writing before deploying.</p>
+			</section>
+
+			<!-- Section 5: ICM Architecture -->
+			<section id="architecture">
+				<h2>ICM Architecture for Healthcare</h2>
+				<p>Here's how to build a proper staged pipeline for your highest-value use case: <strong>referral letter generation.</strong> This architecture scales to other 10% processes (discharge summaries, patient education).</p>
+
+				<h3>The Pipeline: 4 Stages</h3>
+				<p>A junior doctor wants to refer a patient to a specialist. Today it takes 30 min (extract relevant data from EHR, write structured letter, get clinician to sign). With this pipeline, it takes 5 min (AI drafts from validated inputs, clinician reviews + signs).</p>
+
+				<div class="process-box">
+					<div class="process-label">Stage 0: Ingest</div>
+					<h4>Load and Validate Clinical Data</h4>
+					<p><strong>What goes in:</strong></p>
+					<ul>
+						<li>Patient record (EHR export: demographics, comorbidities, medications, allergies)</li>
+						<li>Presenting complaint (free-text note from referrer)</li>
+						<li>Recent test results (if available: imaging, labs)</li>
+						<li>Approved referral template (from trust's specialty guidelines)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Check patient exists in EHR</li>
+						<li>Verify data completeness (all required fields present)</li>
+						<li>Anonymise test results (no values flagged as abnormal without context)</li>
+						<li>Validate template matches specialty (cardiology template ≠ orthopedics)</li>
+					</ul>
+					<p><strong>Output:</strong> Validated JSON. Green light to proceed.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 1: Enrich</div>
+					<h4>Extract Clinical Context</h4>
+					<p><strong>What gets added:</strong></p>
+					<ul>
+						<li>Relevant medical history (comorbidities, allergies, prior treatments)</li>
+						<li>Recent test results summary (normal/abnormal, trending)</li>
+						<li>Current medications (formatted for specialist)</li>
+						<li>Clinical priority (routine/urgent based on presenting complaint)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>RAG agent extracts from EHR notes (free-text)</li>
+						<li>Apply inclusion/exclusion rules (which data relevant to specialty)</li>
+						<li>Classify urgency (NICE triage logic)</li>
+						<li>Flag any allergies/contraindications</li>
+					</ul>
+					<p><strong>Output:</strong> Enriched JSON with prioritised clinical context.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 2: Draft</div>
+					<h4>AI Generates Referral Letter</h4>
+					<p><strong>What the AI does:</strong></p>
+					<ul>
+						<li>Takes enriched clinical context</li>
+						<li>Generates structured referral (presenting complaint, relevant history, recent results, question for specialist)</li>
+						<li>Uses trust's house style (tone, length, complexity)</li>
+						<li>Never invents clinical facts. Summarises only validated data.</li>
+					</ul>
+					<p><strong>Prompt example:</strong></p>
+					<pre><code>Generate a referral letter for a 65-year-old patient with
+chest pain referred from ED to cardiology.
+
+Patient context:
+- Age: 65, male
+- Presenting: Chest pain x 2 days, exertional
+- Relevant history: HTN, previous MI (2015)
+- Recent: ECG shows ST changes; troponin normal
+- Current meds: Aspirin, lisinopril, atorvastatin
+- Allergies: NKDA
+
+Specialty: Cardiology
+Template: Standard referral (5-6 sentences)
+House style: Professional, concise, priority evident
+
+Output: Plain text referral letter, ready for clinician review.</code></pre>
+					<p><strong>Output:</strong> Draft letter (human review required before sending).</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 3: Clinician Gate</div>
+					<h4>Clinician Review and Sign-Off</h4>
+					<p><strong>Who reviews:</strong> Referrer (junior doctor) or consultant.</p>
+					<p><strong>What they check:</strong></p>
+					<ul>
+						<li>Fact-check: Is every statement in the letter accurate?</li>
+						<li>Completeness: Did AI miss any critical context?</li>
+						<li>Tone: Is priority clear? Clinical details appropriate?</li>
+						<li>Approval: Does a clinician sign off before specialist sees it?</li>
+					</ul>
+					<p><strong>Audit trail:</strong> Log who reviewed, when, what edits made, who approved.</p>
+					<p><strong>Output:</strong> Signed referral letter, ready to send to specialist.</p>
+				</div>
+
+				<h3>Folder Structure</h3>
+				<pre><code>referral-agent/
+├─ CLAUDE.md
+├─ stages/
+│  ├─ 00_ingest/
+│  │  ├─ README.md
+│  │  └─ ingest.py
+│  ├─ 01_enrich/
+│  │  ├─ README.md
+│  │  └─ enrich.py
+│  ├─ 02_draft/
+│  │  ├─ README.md
+│  │  └─ draft.py
+│  └─ 03_clinician/
+│     ├─ README.md
+│     └─ clinician_gate.py
+├─ ref/
+│  ├─ ehr_schema.md
+│  ├─ referral_templates.md
+│  ├─ clinical_guidelines.md
+│  └─ house_style_guide.md
+├─ demo/
+│  ├─ demo_input.json
+│  └─ demo_output.json
+├─ runs/
+│  └─ (audit trail, auto-generated)
+└─ agent.py</code></pre>
+
+				<h3>Key Success Criteria</h3>
+				<ul>
+					<li>Turnaround time: 5 min AI + 3 min clinician review = 8 min total (vs. 30 min manual)</li>
+					<li>Accuracy: 95%+ of AI-generated letters require zero edits</li>
+					<li>Audit trail: Every referral logged with who approved it and why</li>
+					<li>Clinician satisfaction: 80%+ prefer using tool vs. manual writing</li>
+				</ul>
+			</section>
+
+			<!-- Section 6: Getting Started -->
+			<section id="roadmap">
+				<h2>Getting Started: 2-Week Implementation</h2>
+				<p>You've purchased the domain pack. Here's how to go live in 14 days.</p>
+
+				<h3>Week 1: Foundation</h3>
+				<h4>Monday: Map Your Clinical Workflows</h4>
+				<ul>
+					<li>Take the 32-process taxonomy from the pack.</li>
+					<li>Add 5-10 workflows unique to your trust (emergency protocols, specialist pathways).</li>
+					<li>Mark each as 60/30/10.</li>
+					<li>Identify top 3 candidates for AI (highest time sink, lowest regulatory risk).</li>
+				</ul>
+
+				<h4>Tuesday-Wednesday: Set Up Reference Files</h4>
+				<ul>
+					<li>Create <code>ref/</code> folder</li>
+					<li>Add clinical guidelines (NICE guidance, trust protocols)</li>
+					<li>Add house style guide (tone for patient communication)</li>
+					<li>Add EHR schema (what fields are in your patient records)</li>
+					<li>Add approved templates (referral, discharge, patient education)</li>
+				</ul>
+
+				<h4>Thursday: Compliance Approval</h4>
+				<ul>
+					<li>Walk through 60/30/10 map with clinical lead + compliance officer.</li>
+					<li>Get sign-off on referral generation as MVP (10% process).</li>
+					<li>Get approval on kill criteria checklist.</li>
+					<li>Agree on audit logging and clinical oversight.</li>
+				</ul>
+
+				<h4>Friday: Demo Run</h4>
+				<ul>
+					<li>Run agent in demo mode using demo_input.json (sample patient case provided).</li>
+					<li>Review output with clinician. Does the letter sound right?</li>
+					<li>Walk through clinician gate (Stage 3).</li>
+					<li>Test audit logging.</li>
+				</ul>
+
+				<h3>Week 2: Validation and Launch</h3>
+				<h4>Monday: Live Data Integration</h4>
+				<ul>
+					<li>Export sample patient data from EHR.</li>
+					<li>Run through ingest stage. Does validation pass?</li>
+					<li>If errors: fix your data or update validation rules.</li>
+					<li>Run enrichment stage. Check clinical data extraction.</li>
+				</ul>
+
+				<h4>Tuesday: AI Draft (Stage 2)</h4>
+				<ul>
+					<li>Run draft stage with real patient data.</li>
+					<li>Review AI-generated letter. Red-flag any hallucinations.</li>
+					<li>If issues: refine your prompt. Re-run.</li>
+					<li>Iteratively improve until letter is 95% ready.</li>
+				</ul>
+
+				<h4>Wednesday: Clinician Gate (Stage 3)</h4>
+				<ul>
+					<li>Walk letter through clinician review checklist.</li>
+					<li>Clinician: fact-check every statement against EHR.</li>
+					<li>Make final edits (tone, completeness).</li>
+					<li>Sign off. Audit log the decision.</li>
+				</ul>
+
+				<h4>Thursday-Friday: Soft Launch</h4>
+				<ul>
+					<li>Send referrals generated via new process to 3-5 specialists (announce: "testing new referral format, feedback welcome").</li>
+					<li>Measure: turnaround time vs. manual (target: 8 min), specialist feedback.</li>
+					<li>Iterate based on feedback.</li>
+					<li>By Friday EOD: ready for scaled rollout.</li>
+				</ul>
+
+				<h3>Success Criteria</h3>
+				<p>You've succeeded if:</p>
+				<ul>
+					<li><strong>Time saved:</strong> Referral generation 30 min → 8 min (73% reduction)</li>
+					<li><strong>Zero clinical incidents:</strong> Clinician approves every draft before specialist sees</li>
+					<li><strong>Audit trail:</strong> Every referral logged with who approved and why</li>
+					<li><strong>Specialist satisfaction:</strong> Letter clarity rated 8+/10 (vs. previous average)</li>
+					<li><strong>Scaling:</strong> By Week 4, all junior doctors using tool</li>
+				</ul>
+
+				<h3>Next Steps After Launch</h3>
+				<p>Once referral generation is live:</p>
+				<ul>
+					<li><strong>Week 3-4:</strong> Roll out to all specialties. Train clinical team.</li>
+					<li><strong>Month 2:</strong> Add second 10% process (discharge summaries or patient education).</li>
+					<li><strong>Month 3:</strong> Add 30% process (medication interaction checking or triage support).</li>
+					<li><strong>Month 6:</strong> Full suite live. Document ROI and clinical wins.</li>
+				</ul>
+
+				<a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="cta-button">← Back to Dashboard</a>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- Navigation Script -->
+	<script>
+		const navLinks = document.querySelectorAll('.nav-link');
+		window.addEventListener('scroll', () => {
+			let current = '';
+			const sections = document.querySelectorAll('section');
+			sections.forEach(section => {
+				const sectionTop = section.offsetTop;
+				if (pageYOffset >= sectionTop - 100) {
+					current = section.getAttribute('id');
+				}
+			});
+			navLinks.forEach(link => {
+				link.classList.remove('active');
+				if (link.getAttribute('href') === `#${current}`) {
+					link.classList.add('active');
+				}
+			});
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,1364 @@
+<!--
+name: ICM Teaching Masterclass (History and Principles)
+type: lesson
+version: 1.0
+status: canonical
+audience: [All]
+industry: [all]
+level: [beginner, intermediate, advanced, expert]
+provenance: grounded/Van Clief & McDermott 2026
+owner: V
+layer: 00-core
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICM Masterclass: The Architecture Revolution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ SECTION 1: HERO ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f3a3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240, 198, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4aa 0%, #f0c674 50%, #00d4aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #b0b0c0;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        .hero-meta div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background: rgba(0, 212, 170, 0.15);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #00d4aa;
+        }
+
+        /* ============ SECTION 2: TIMELINE ============ */
+        .timeline-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0f1a1f 0%, #1a0f2e 100%);
+            position: relative;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f0c674 0%, #00d4aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #a0a0b0;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, #00d4aa 20%, #f0c674 50%, #ff6b6b 80%, transparent 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            opacity: 0;
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 40px);
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #0a0a0f;
+            border: 3px solid;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            z-index: 3;
+        }
+
+        .timeline-item:nth-child(1) .timeline-dot { border-color: #00d4aa; box-shadow: 0 0 0 8px rgba(0, 212, 170, 0.1); }
+        .timeline-item:nth-child(2) .timeline-dot { border-color: #00d4aa; box-shadow: 0 0 0 8px rgba(0, 212, 170, 0.1); }
+        .timeline-item:nth-child(3) .timeline-dot { border-color: #00d4aa; box-shadow: 0 0 0 8px rgba(0, 212, 170, 0.1); }
+        .timeline-item:nth-child(4) .timeline-dot { border-color: #f0c674; box-shadow: 0 0 0 8px rgba(240, 198, 116, 0.1); }
+        .timeline-item:nth-child(5) .timeline-dot { border-color: #f0c674; box-shadow: 0 0 0 8px rgba(240, 198, 116, 0.1); }
+        .timeline-item:nth-child(6) .timeline-dot { border-color: #ff6b6b; box-shadow: 0 0 0 8px rgba(255, 107, 107, 0.1); }
+        .timeline-item:nth-child(7) .timeline-dot { border-color: #ff6b6b; box-shadow: 0 0 0 8px rgba(255, 107, 107, 0.1); }
+        .timeline-item:nth-child(8) .timeline-dot { border-color: #00d4aa; box-shadow: 0 0 0 8px rgba(0, 212, 170, 0.1); }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 212, 170, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            background: rgba(0, 212, 170, 0.08);
+            border-color: rgba(0, 212, 170, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: #00d4aa;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: #b0b0c0;
+            line-height: 1.6;
+        }
+
+        /* ============ SECTION 3: CORE INSIGHT ============ */
+        .insight-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a0f2e 0%, #0f1a1f 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .insight-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .insight-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .insight-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #00d4aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-card {
+            padding: 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .comparison-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .comparison-card.bad {
+            background: rgba(255, 107, 107, 0.05);
+            border-color: rgba(255, 107, 107, 0.2);
+            color: #e0e0e0;
+        }
+
+        .comparison-card.bad::before {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+        }
+
+        .comparison-card.bad:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: rgba(255, 107, 107, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .comparison-card.bad:hover::before {
+            opacity: 1;
+        }
+
+        .comparison-card.good {
+            background: rgba(0, 212, 170, 0.05);
+            border-color: rgba(0, 212, 170, 0.2);
+            color: #e0e0e0;
+        }
+
+        .comparison-card.good::before {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(0, 212, 170, 0.05) 100%);
+        }
+
+        .comparison-card.good:hover {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .comparison-card.good:hover::before {
+            opacity: 1;
+        }
+
+        .comparison-badge {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .comparison-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .comparison-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .comparison-card li:last-child {
+            border-bottom: none;
+        }
+
+        .token-cost {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border-left: 3px solid;
+        }
+
+        .comparison-card.bad .token-cost {
+            border-left-color: #ff6b6b;
+            color: #ffb0b0;
+        }
+
+        .comparison-card.good .token-cost {
+            border-left-color: #00d4aa;
+            color: #a0ffe8;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(240, 198, 116, 0.1) 0%, rgba(0, 212, 170, 0.08) 100%);
+            border: 1px solid rgba(240, 198, 116, 0.2);
+            border-left: 4px solid #f0c674;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 60px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .quote-box p:first-child {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #f0c674;
+            margin-bottom: 10px;
+        }
+
+        .quote-box p:last-child {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #00d4aa;
+            margin-bottom: 0;
+        }
+
+        /* ============ SECTION 4: DESIGN PRINCIPLES ============ */
+        .principles-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0f1a1f 0%, #1a0f2e 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .principles-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .principle-card {
+            padding: 35px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(0, 212, 170, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 212, 170, 0.4);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08) 0%, rgba(0, 212, 170, 0.03) 100%);
+        }
+
+        .principle-card:hover::before {
+            opacity: 1;
+        }
+
+        .principle-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .principle-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .principle-card p {
+            font-size: 0.95rem;
+            color: #b0b0c0;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 15px;
+        }
+
+        .principle-root {
+            font-size: 0.85rem;
+            color: #888;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 212, 170, 0.1);
+        }
+
+        /* ============ SECTION 5: LAYER HIERARCHY ============ */
+        .hierarchy-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a0f2e 0%, #0f1a1f 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .hierarchy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hierarchy-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hierarchy-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4aa 0%, #f0c674 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            perspective: 1000px;
+        }
+
+        .layer {
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .layer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            opacity: 0.3;
+        }
+
+        .layer:hover {
+            transform: translateX(10px);
+        }
+
+        .layer-0 {
+            border-left-color: #00d4aa;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08) 0%, rgba(0, 212, 170, 0.02) 100%);
+            margin-right: 0;
+        }
+
+        .layer-1 {
+            border-left-color: #f0c674;
+            background: linear-gradient(135deg, rgba(240, 198, 116, 0.08) 0%, rgba(240, 198, 116, 0.02) 100%);
+            margin-right: 60px;
+        }
+
+        .layer-2 {
+            border-left-color: #ff6b6b;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.08) 0%, rgba(255, 107, 107, 0.02) 100%);
+            margin-right: 120px;
+        }
+
+        .layer-3 {
+            border-left-color: #a78bfa;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.08) 0%, rgba(167, 139, 250, 0.02) 100%);
+            margin-right: 180px;
+        }
+
+        .layer-4 {
+            border-left-color: #06b6d4;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(6, 182, 212, 0.02) 100%);
+            margin-right: 240px;
+        }
+
+        .layer-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .layer-0 .layer-label { color: #00d4aa; }
+        .layer-1 .layer-label { color: #f0c674; }
+        .layer-2 .layer-label { color: #ff6b6b; }
+        .layer-3 .layer-label { color: #a78bfa; }
+        .layer-4 .layer-label { color: #06b6d4; }
+
+        .layer h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .layer p {
+            color: #b0b0c0;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .layer-meta {
+            font-size: 0.85rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* ============ SECTION 6: THREE CRISES ============ */
+        .crises-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0f1a1f 0%, #1a0f2e 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .crises-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .crises-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .crises-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #f0c674 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .crises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .crisis-card {
+            padding: 50px 30px;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .crisis-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+            transition: all 0.4s ease;
+        }
+
+        .crisis-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .crisis-card:hover::before {
+            opacity: 0.2;
+        }
+
+        .crisis-1 {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.08) 0%, rgba(255, 107, 107, 0.03) 100%);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .crisis-1::before {
+            background: #ff6b6b;
+        }
+
+        .crisis-2 {
+            background: linear-gradient(135deg, rgba(240, 198, 116, 0.08) 0%, rgba(240, 198, 116, 0.03) 100%);
+            border-color: rgba(240, 198, 116, 0.3);
+        }
+
+        .crisis-2::before {
+            background: #f0c674;
+        }
+
+        .crisis-3 {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08) 0%, rgba(0, 212, 170, 0.03) 100%);
+            border-color: rgba(0, 212, 170, 0.3);
+        }
+
+        .crisis-3::before {
+            background: #00d4aa;
+        }
+
+        .crisis-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .crisis-1 .crisis-number { color: #ff6b6b; }
+        .crisis-2 .crisis-number { color: #f0c674; }
+        .crisis-3 .crisis-number { color: #00d4aa; }
+
+        .crisis-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .crisis-card p {
+            font-size: 0.95rem;
+            color: #b0b0c0;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ SECTION 7: TRAJECTORY ============ */
+        .trajectory-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a0f2e 0%, #0f1a1f 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .trajectory-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .trajectory-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .trajectory-title h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4aa 0%, #f0c674 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .trajectory-content {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08) 0%, rgba(240, 198, 116, 0.05) 100%);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 16px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        .trajectory-content ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .trajectory-content li {
+            padding: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #b0b0c0;
+            line-height: 1.7;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+        }
+
+        .trajectory-content li:last-child {
+            border-bottom: none;
+        }
+
+        .trajectory-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #00d4aa;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .author-quote {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(240, 198, 116, 0.08) 100%);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-left: 4px solid #ff6b6b;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .author-quote p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .author-quote .author {
+            font-size: 0.95rem;
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00d4aa 0%, #f0c674 100%);
+            color: #0a0a0f;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            background: #0a0a0f;
+            border-top: 1px solid rgba(0, 212, 170, 0.1);
+            color: #888;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        footer .footer-links {
+            margin-top: 20px;
+        }
+
+        footer a {
+            color: #00d4aa;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #f0c674;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 0;
+                transform: translateX(-50%);
+            }
+
+            .layer-1, .layer-2, .layer-3, .layer-4 {
+                margin-right: 0 !important;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .principle-card {
+                padding: 25px;
+            }
+
+            .trajectory-content {
+                padding: 30px;
+            }
+
+            .crisis-card {
+                padding: 40px 20px;
+            }
+        }
+
+        /* ============ SCROLL TRIGGER ANIMATIONS ============ */
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-fade-in.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Architecture Revolution</h1>
+            <p>Why the smartest AI teams stopped engineering prompts and started engineering context.</p>
+            <div class="hero-meta">
+                <div>
+                    <span>By Vaishali Mehmi</span>
+                </div>
+                <div>
+                    <span class="meta-badge">Process Pro AI & Automation Solutions</span>
+                </div>
+                <div>
+                    <span>Based on Van Clief & McDermott's MWP (2026)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TIMELINE -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>From Unix Pipes to AI Workspaces</h2>
+                <p>A 50+ year evolution in software architecture</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1972</div>
+                        <div class="timeline-title">Parnas — Information Hiding</div>
+                        <div class="timeline-desc">Modules encapsulate complexity. Each module has a single responsibility, a clear interface, and internal details hidden from the outside world.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1978</div>
+                        <div class="timeline-title">McIlroy — Pipe & Filter Philosophy</div>
+                        <div class="timeline-desc">Write programs that do one thing well. Connect them with pipes. Unix philosophy: small, composable, testable units.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1979</div>
+                        <div class="timeline-title">Feldman — Make Build System</div>
+                        <div class="timeline-desc">Dependency-driven execution. Build only what changed. Each target knows its inputs, outputs, and transformation rules.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1986</div>
+                        <div class="timeline-title">Brooks — "No Silver Bullet"</div>
+                        <div class="timeline-desc">Essential complexity (the problem) vs. accidental complexity (our solution). Architecture choice matters more than raw engineering effort.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2017</div>
+                        <div class="timeline-title">Vaswani et al. — Transformers</div>
+                        <div class="timeline-desc">Transformer architecture enables parallel processing of sequences. The foundation of modern LLMs.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-title">Brown et al. — Few-Shot Prompting Era</div>
+                        <div class="timeline-desc">GPT-3 shows that scale + examples in context = intelligence. Begins the "prompt engineering" era. Monolithic, token-wasteful approach.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">June 2025</div>
+                        <div class="timeline-title">Karpathy — "Context Engineering"</div>
+                        <div class="timeline-desc">Shift from "write a good prompt" to "design the information space." Filling the context window strategically beats tuning instruction words.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-title">Van Clief & McDermott — Model Workspace Protocol</div>
+                        <div class="timeline-desc">Formalize context engineering into a rigorous architecture: 5-layer context hierarchy, audit trails, deterministic stages, and composable agents.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: CORE INSIGHT -->
+    <section class="insight-section">
+        <div class="insight-container">
+            <div class="insight-title">
+                <h2>What Is Context Engineering?</h2>
+                <p>The fundamental shift from prompt engineering to architecture engineering</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-card bad scroll-fade-in">
+                    <div class="comparison-badge">❌</div>
+                    <h3>Prompt Engineering</h3>
+                    <ul>
+                        <li><strong>"Write me a good prompt"</strong> — Hope-based engineering</li>
+                        <li><strong>Single instruction → single response</strong> — Monolithic</li>
+                        <li><strong>Recipe title only</strong> — No kitchen setup. Chef improvises.</li>
+                        <li><strong>All context at once</strong> — No layering or focus</li>
+                    </ul>
+                    <div class="token-cost">
+                        Token cost: 42,000+<br/>
+                        Per run (verbose, repetitive)
+                    </div>
+                </div>
+
+                <div class="comparison-card good scroll-fade-in">
+                    <div class="comparison-badge">✅</div>
+                    <h3>Context Engineering</h3>
+                    <ul>
+                        <li><strong>"Build the workspace"</strong> — Architecture-driven</li>
+                        <li><strong>Layered stages → constrained output</strong> — Modular & testable</li>
+                        <li><strong>Full kitchen setup</strong> — Exact ingredients, tools, steps pre-staged</li>
+                        <li><strong>Load only what this stage needs</strong> — Focused & efficient</li>
+                    </ul>
+                    <div class="token-cost">
+                        Token cost: 2,000–8,000<br/>
+                        Per stage (tight & focused)
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>"The hottest new programming language is English."</p>
+                <p>→ Evolved to → "Context engineering is the art of filling the context window with exactly the right information at exactly the right time."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DESIGN PRINCIPLES -->
+    <section class="principles-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>The 5 Design Principles</h2>
+                <p>Why this architecture works</p>
+            </div>
+
+            <div class="principles-grid">
+                <div class="principle-card scroll-fade-in">
+                    <div class="principle-icon">🔧</div>
+                    <h3>One Stage, One Job</h3>
+                    <p>Like a factory assembly line. Each station does one thing perfectly. Ingest → Enrich → Score → Report. No mixing concerns.</p>
+                    <div class="principle-root">Unix root: McIlroy's pipe-and-filter philosophy</div>
+                </div>
+
+                <div class="principle-card scroll-fade-in">
+                    <div class="principle-icon">📄</div>
+                    <h3>Plain Text Interface</h3>
+                    <p>Markdown files anyone can read. No proprietary formats, no vendor lock-in. Version control, diffs, collaboration built-in.</p>
+                    <div class="principle-root">Unix root: "Text is the universal interface"</div>
+                </div>
+
+                <div class="principle-card scroll-fade-in">
+                    <div class="principle-icon">📚</div>
+                    <h3>Layered Context Loading</h3>
+                    <p>Load only what this stage needs. Don't carry the whole library into every room. Reduces token cost 8x compared to monolithic prompts.</p>
+                    <div class="principle-root">Analogy: Airport security. Different checks at different gates.</div>
+                </div>
+
+                <div class="principle-card scroll-fade-in">
+                    <div class="principle-icon">✏️</div>
+                    <h3>Every Output Is an Edit Surface</h3>
+                    <p>Humans can inspect and modify at every stage. The AI doesn't own the output. Evidence: U-shaped editing (92% Stage 1, 30% mid, 78% Stage 3).</p>
+                    <div class="principle-root">Control remains with the human. AI is a tool, not an oracle.</div>
+                </div>
+
+                <div class="principle-card scroll-fade-in">
+                    <div class="principle-icon">⚙️</div>
+                    <h3>Configure the Factory, Not the Product</h3>
+                    <p>You don't redesign the car each time. You configure the production line. Agents stay stable. Rules change. Architecture prevails.</p>
+                    <div class="principle-root">This is the deepest principle: architecture over prompt.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: LAYER HIERARCHY -->
+    <section class="hierarchy-section">
+        <div class="hierarchy-container">
+            <div class="hierarchy-title">
+                <h2>The 5-Layer Context Hierarchy</h2>
+                <p>How information flows through the workspace</p>
+            </div>
+
+            <div class="pyramid">
+                <div class="layer layer-0 scroll-fade-in">
+                    <div class="layer-label">Layer 0</div>
+                    <h3>CLAUDE.md — Agent Identity</h3>
+                    <p>"Where am I?" Persona, constraints, stage flow, reference pointers. ~5KB. Defines what the agent is and won't do.</p>
+                    <div class="layer-meta">Root context, always loaded. Foundation of the workspace.</div>
+                </div>
+
+                <div class="layer layer-1 scroll-fade-in">
+                    <div class="layer-label">Layer 1</div>
+                    <h3>CONTEXT.md — Task Routing</h3>
+                    <p>"Where do I go?" Stage ordering, input validation, output expectations. ~3KB. Routes the task through the right pipeline.</p>
+                    <div class="layer-meta">Loaded after Layer 0. Directs execution flow.</div>
+                </div>
+
+                <div class="layer layer-2 scroll-fade-in">
+                    <div class="layer-label">Layer 2</div>
+                    <h3>Stage CONTEXT.md — Stage Logic</h3>
+                    <p>"What do I do?" Specific instructions for this stage (ingest, enrich, score, or report). ~5KB. Focused, testable unit.</p>
+                    <div class="layer-meta">Loaded on-demand. Each stage is independent.</div>
+                </div>
+
+                <div class="layer layer-3 scroll-fade-in">
+                    <div class="layer-label">Layer 3</div>
+                    <h3>Reference Material — Domain Knowledge</h3>
+                    <p>"What rules apply?" Compliance guides, scoring tables, enrichment schemas. ~10KB. Buyer-editable. Client maintains custom rules.</p>
+                    <div class="layer-meta">Loaded when needed. Single source of truth for domain logic.</div>
+                </div>
+
+                <div class="layer layer-4 scroll-fade-in">
+                    <div class="layer-label">Layer 4</div>
+                    <h3>Working Artifacts — The Payload</h3>
+                    <p>"What am I working with?" The actual data being processed: inputs, intermediate results, outputs. Variable size. Audit-logged at every stage.</p>
+                    <div class="layer-meta">Immutable. Compliance requirement. Every decision traceable.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: THREE CRISES -->
+    <section class="crises-section">
+        <div class="crises-container">
+            <div class="crises-title">
+                <h2>Why This Matters Now</h2>
+                <p>Three crises MWP solves</p>
+            </div>
+
+            <div class="crises-grid">
+                <div class="crisis-card crisis-1 scroll-fade-in">
+                    <div class="crisis-number">1</div>
+                    <h3>The Hallucination Crisis</h3>
+                    <p>LLMs hallucinate. Deterministic code doesn't. The rule: <strong>60% code, 30% logic, 10% AI.</strong> MWP stages separate what the AI does from what code verifies.</p>
+                </div>
+
+                <div class="crisis-card crisis-2 scroll-fade-in">
+                    <div class="crisis-number">2</div>
+                    <h3>The Compliance Crisis</h3>
+                    <p>EU AI Act, FCA Consumer Duty, HIPAA. Every AI decision needs an audit trail. MWP logs everything by design: who, what, when, why, reasoning chain.</p>
+                </div>
+
+                <div class="crisis-card crisis-3 scroll-fade-in">
+                    <div class="crisis-number">3</div>
+                    <h3>The Cost Crisis</h3>
+                    <p><strong>42,000 tokens monolithic vs 5,000 per stage.</strong> That's 8.4x reduction. At scale (10,000 runs/month), this is £8,000+ saved per month.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: TRAJECTORY -->
+    <section class="trajectory-section">
+        <div class="trajectory-container">
+            <div class="trajectory-title">
+                <h2>Where This Goes Next</h2>
+                <p>The future of AI architecture</p>
+            </div>
+
+            <div class="trajectory-content">
+                <ul>
+                    <li><strong>Semantic Debugging:</strong> Agents that fix their own context based on output drift</li>
+                    <li><strong>Multi-Pass Compilation:</strong> Like compiler optimization passes, agents refine context iteratively</li>
+                    <li><strong>Formal Verification:</strong> Prove that context contracts are satisfied before execution</li>
+                    <li><strong>Community of Practice:</strong> 33+ practitioners globally building with MWP, sharing learnings</li>
+                    <li><strong>Productization:</strong> MWP becomes the standard framework for enterprise AI teams</li>
+                </ul>
+            </div>
+
+            <div class="author-quote">
+                <p>"This isn't academic theory. This is production methodology. I've built 10 agents with it, deployed them in healthcare and financial services, and the architecture works. It's been battle-tested, debugged, and proven at scale."</p>
+                <div class="author">— Vaishali Mehmi, Founder, Process Pro AI & Automation Solutions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>ICM Teaching Masterclass</strong> — Model Workspace Protocol Explained</p>
+        <p>Based on research by Jake Van Clief & David McDermott (2026)</p>
+        <p>Taught & delivered by Vaishali Mehmi | <strong>process-pro.ai</strong></p>
+        <p>April 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT: SCROLL ANIMATIONS -->
+    <script>
+        // Intersection Observer for scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-fade-in elements
+        document.querySelectorAll('.scroll-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll to section on load hash
+        window.addEventListener('load', () => {
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        });
+
+        // Parallax effect on hero section
+        const hero = document.querySelector('.hero');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY < window.innerHeight) {
+                hero.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>

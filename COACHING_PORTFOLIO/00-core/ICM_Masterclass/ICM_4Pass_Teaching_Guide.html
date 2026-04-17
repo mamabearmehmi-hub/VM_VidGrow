@@ -1,0 +1,1196 @@
+<!--
+name: ICM 4-Pass Teaching Guide
+type: lesson
+version: 1.0
+status: canonical
+audience: [All]
+industry: [all]
+level: [beginner, intermediate, advanced, expert]
+provenance: grounded/Van Clief & McDermott 2026 (all claims sourced to paper section)
+owner: V
+layer: 00-core
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWP: Four Passes — Teaching the Van Clief & McDermott Paper</title>
+<style>
+  :root {
+    --ink:       #1a1208;
+    --parchment: #faf7f2;
+    --warm-mid:  #f0ebe0;
+    --sienna:    #c4522a;
+    --gold:      #9b7d2e;
+    --slate:     #4a5568;
+    --teal:      #2a7a6e;
+    --rule:      #d4c9b0;
+    --pass1:     #c4522a;
+    --pass2:     #2a6e8e;
+    --pass3:     #2a7a6e;
+    --pass4:     #7c3d8e;
+    --pass1-bg:  #fdf3ef;
+    --pass2-bg:  #eff6fb;
+    --pass3-bg:  #eff8f6;
+    --pass4-bg:  #f7f0fb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .nav-home {
+    padding: 14px 20px;
+    color: #c9b98a;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-right: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .nav-home:hover { background: #2a2418; }
+
+  .pass-tab {
+    flex: 1;
+    padding: 14px 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    border-right: 1px solid #2a2418;
+    transition: all 0.2s;
+    background: transparent;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+    font-family: 'Palatino Linotype', Georgia, serif;
+  }
+  .pass-tab:last-child { border-right: none; }
+  .pass-tab:hover { color: #c9b98a; background: #1e1a12; }
+  .pass-tab.active { color: #fff; background: #2a2418; font-weight: bold; }
+  .pass-tab.active[data-pass="1"] { border-bottom: 3px solid var(--pass1); }
+  .pass-tab.active[data-pass="2"] { border-bottom: 3px solid var(--pass2); }
+  .pass-tab.active[data-pass="3"] { border-bottom: 3px solid var(--pass3); }
+  .pass-tab.active[data-pass="4"] { border-bottom: 3px solid var(--pass4); }
+
+  /* ── PASSES ── */
+  .pass { display: none; }
+  .pass.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 72px 40px 48px;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--sienna);
+  }
+
+  .hero-meta {
+    font-size: 13px;
+    color: var(--slate);
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+  }
+
+  .hero-lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #3a3020;
+    border-left: 3px solid var(--sienna);
+    padding-left: 20px;
+    max-width: 640px;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  h2 {
+    font-size: 26px;
+    font-weight: normal;
+    margin: 56px 0 16px;
+    color: var(--ink);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 36px 0 12px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  p { margin-bottom: 18px; }
+
+  strong { font-weight: bold; }
+
+  .chapter-num {
+    font-size: 80px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.07;
+    display: block;
+    font-style: italic;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-size: 15px;
+  }
+
+  .callout-source {
+    background: var(--warm-mid);
+    border-left: 4px solid var(--gold);
+  }
+
+  .callout-source .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .callout-warn {
+    background: #fef9f0;
+    border-left: 4px solid #d4a017;
+  }
+
+  .callout-warn .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a6800;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .callout-key {
+    background: #f0f7f0;
+    border-left: 4px solid var(--teal);
+  }
+
+  .callout-key .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ── QUOTE ── */
+  blockquote {
+    margin: 32px 0;
+    padding: 24px 32px;
+    background: var(--warm-mid);
+    border: none;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '\201C';
+    font-size: 80px;
+    color: var(--rule);
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    line-height: 1;
+  }
+
+  blockquote p {
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.55;
+    color: #2a2010;
+    margin: 0 0 12px;
+  }
+
+  blockquote cite {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-style: normal;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 28px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead th {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-family: 'Palatino Linotype', Georgia, serif;
+  }
+
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  tbody tr:nth-child(even) { background: var(--warm-mid); }
+
+  tbody td {
+    padding: 10px 14px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody td:first-child { font-weight: bold; color: var(--slate); font-size: 12px; letter-spacing: 0.05em; }
+
+  .tag-works { color: var(--teal); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag-limit { color: var(--sienna); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--ink);
+    color: #d4c9a8;
+    padding: 20px 24px;
+    border-radius: 2px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 24px 0;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  code {
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--warm-mid);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--sienna);
+  }
+
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  /* ── LAYER DIAGRAM ── */
+  .layer-stack {
+    margin: 28px 0;
+    border: 1px solid var(--rule);
+  }
+
+  .layer {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .layer:last-child { border-bottom: none; }
+
+  .layer-num {
+    width: 50px;
+    min-width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--parchment);
+  }
+
+  .layer-0 .layer-num { background: #1a3a5c; }
+  .layer-1 .layer-num { background: #1a4a3c; }
+  .layer-2 .layer-num { background: #2a5a2a; }
+  .layer-3 .layer-num { background: #7a4a10; }
+  .layer-4 .layer-num { background: #5a2a10; }
+
+  .layer-body {
+    padding: 14px 18px;
+    flex: 1;
+  }
+
+  .layer-file {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+
+  .layer-q {
+    font-style: italic;
+    color: var(--slate);
+    font-size: 13px;
+  }
+
+  .layer-tokens {
+    font-size: 11px;
+    color: var(--slate);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── STAT BLOCKS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .stat {
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid var(--rule);
+    background: var(--warm-mid);
+  }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  .stat-source {
+    font-size: 10px;
+    color: #999;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ── PIPELINE ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 28px 0;
+    overflow-x: auto;
+  }
+
+  .stage-box {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid var(--ink);
+    background: var(--warm-mid);
+    font-size: 13px;
+  }
+
+  .stage-box .stage-num {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+
+  .stage-box .stage-name {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .stage-box .stage-what {
+    font-size: 11px;
+    color: var(--slate);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .arrow {
+    width: 32px;
+    min-width: 32px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--slate);
+  }
+
+  .review-gate {
+    background: #fff8e8;
+    border: 2px dashed #d4a017;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a6800;
+    text-align: center;
+    min-width: 70px;
+  }
+
+  /* ── PASS-SPECIFIC COLORS ── */
+  .pass[data-pass="1"] h2 { color: var(--pass1); border-bottom-color: #f0c4b4; }
+  .pass[data-pass="1"] .hero-title em { color: var(--pass1); }
+  .pass[data-pass="1"] .hero-lede { border-left-color: var(--pass1); }
+  .pass[data-pass="1"] .chapter-num { color: var(--pass1); opacity: 0.15; }
+
+  .pass[data-pass="2"] h2 { color: var(--pass2); border-bottom-color: #b4d4e8; }
+  .pass[data-pass="2"] .hero-title em { color: var(--pass2); }
+  .pass[data-pass="2"] .hero-lede { border-left-color: var(--pass2); }
+  .pass[data-pass="2"] .chapter-num { color: var(--pass2); opacity: 0.15; }
+
+  .pass[data-pass="3"] h2 { color: var(--pass3); border-bottom-color: #a4d4c8; }
+  .pass[data-pass="3"] .hero-title em { color: var(--pass3); }
+  .pass[data-pass="3"] .hero-lede { border-left-color: var(--pass3); }
+  .pass[data-pass="3"] .chapter-num { color: var(--pass3); opacity: 0.15; }
+
+  .pass[data-pass="4"] h2 { color: var(--pass4); border-bottom-color: #d4b4e8; }
+  .pass[data-pass="4"] .hero-title em { color: var(--pass4); }
+  .pass[data-pass="4"] .hero-lede { border-left-color: var(--pass4); }
+  .pass[data-pass="4"] .chapter-num { color: var(--pass4); opacity: 0.15; }
+
+  /* ── COMPARISON ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 28px 0;
+    border: 1px solid var(--rule);
+  }
+
+  .compare-col {
+    padding: 20px;
+  }
+
+  .compare-col:first-child {
+    border-right: 1px solid var(--rule);
+    background: #fff8f6;
+  }
+
+  .compare-col:last-child {
+    background: #f0f8f4;
+  }
+
+  .compare-head {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: bold;
+  }
+
+  .compare-col:first-child .compare-head { color: var(--sienna); }
+  .compare-col:last-child .compare-head { color: var(--teal); }
+
+  .compare-item {
+    font-size: 14px;
+    margin-bottom: 10px;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .compare-item::before {
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+  }
+
+  .compare-col:first-child .compare-item::before { content: '✗'; color: var(--sienna); }
+  .compare-col:last-child .compare-item::before { content: '✓'; color: var(--teal); }
+
+  /* ── DISCUSSION QUESTIONS ── */
+  .dq-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .dq-list li {
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    background: var(--warm-mid);
+    border-left: 3px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.5;
+    counter-increment: question;
+    position: relative;
+  }
+
+  .dq-list li::before {
+    content: 'Q' counter(question);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  ol.dq-list { counter-reset: question; }
+
+  /* ── FOLDER TREE ── */
+  .folder-tree {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 2;
+    background: var(--ink);
+    color: #d4c9a8;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .folder-tree .l0 { color: #88c8a8; }
+  .folder-tree .l1 { color: #88a8d8; }
+  .folder-tree .l2 { color: #c8d888; }
+  .folder-tree .l3 { color: #d8a858; }
+  .folder-tree .l4 { color: #d87858; }
+  .folder-tree .comment { color: #666; font-style: italic; margin-left: 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #888;
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  footer a { color: #c9b98a; text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero, .content { padding-left: 20px; padding-right: 20px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .compare-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+    .pipeline { flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+    .nav-home span { display: none; }
+    .pass-tab { font-size: 9px; padding: 10px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="nav-home">← <span>Dashboard</span></a>
+  <button class="pass-tab active" data-pass="1" onclick="showPass(1)">Pass 1<br>Overview</button>
+  <button class="pass-tab" data-pass="2" onclick="showPass(2)">Pass 2<br>Concepts</button>
+  <button class="pass-tab" data-pass="3" onclick="showPass(3)">Pass 3<br>Critique</button>
+  <button class="pass-tab" data-pass="4" onclick="showPass(4)">Pass 4<br>Research</button>
+</nav>
+
+<!-- ════════════════════════════════════════════════════
+     PASS 1: PLAIN-LANGUAGE OVERVIEW
+     ════════════════════════════════════════════════════ -->
+<div class="pass active" id="pass-1" data-pass="1">
+  <div class="hero">
+    <div class="hero-eyebrow">Pass 1 of 4 · Beginner · Plain-Language Overview</div>
+    <h1 class="hero-title">A Folder Is an <em>Agent's Office.</em> That's the Whole Idea.</h1>
+    <div class="hero-meta">
+      Based on: Van Clief & McDermott, "Interpretable Context Methodology: Folder Structure as Agent Architecture" (2026, Eduba / University of Edinburgh)
+      · MIT License · <a href="https://github.com/RinDig/Model-Workspace-Protocol-MWP-" style="color: var(--gold);">GitHub</a>
+    </div>
+    <p class="hero-lede">
+      This paper proposes a folder-based way to organise AI work so that one AI model can perform sequential tasks step by step, with a human reviewing each stage. That's it. Everything else in the paper is detail about how and why.
+    </p>
+  </div>
+
+  <div class="content">
+
+    <h2>What Problem Does This Paper Solve?</h2>
+
+    <p>
+      There are already good AI orchestration tools — CrewAI, LangChain, AutoGen. They work. But they come with overhead: you define agents as objects in code, write orchestration logic, manage memory in abstractions, and redeploy when you want to change anything.
+    </p>
+
+    <p>
+      The paper's opening observation is precise: <em>for practitioners whose workflows are sequential and need human review at each step, this overhead may not be necessary.</em> If your process is Step 1 → review → Step 2 → review → Step 3, you don't need a distributed multi-agent framework. You need a filing system with good instructions.
+    </p>
+
+    <div class="callout callout-source">
+      <span class="label">Direct quote · Paper, Section 1</span>
+      "If the prompts and context for each stage of a workflow already exist as files in a well-organised folder hierarchy, you do not need a coordination framework to manage multiple specialised agents. You need one orchestrating agent that reads the right files at the right moment."
+    </div>
+
+    <h2>One Example: Script-to-Animation Pipeline</h2>
+
+    <p>The paper's first implemented example takes a content idea and turns it into a working animated video using three stages. Here's what it actually does:</p>
+
+    <div class="pipeline">
+      <div class="stage-box">
+        <div class="stage-num">Stage 01</div>
+        <div class="stage-name">Research</div>
+        <div class="stage-what">Topic brief → structured research output</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="review-gate">Human<br>reviews</div>
+      <div class="arrow">→</div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 02</div>
+        <div class="stage-name">Script</div>
+        <div class="stage-what">Research → finished script</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="review-gate">Human<br>reviews</div>
+      <div class="arrow">→</div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 03</div>
+        <div class="stage-name">Production</div>
+        <div class="stage-what">Script → animation specs & code</div>
+      </div>
+    </div>
+
+    <p>
+      The same AI model handles all three stages. What changes is not the model — it's what files are in the folder when the model reads its instructions. Stage 1's folder contains research instructions and the user's topic. Stage 2's folder contains scriptwriting instructions and the Stage 1 output. Stage 3 contains production instructions and the Stage 2 output.
+    </p>
+
+    <p>
+      The folder structure tells the AI what to do at each step. There is no separate orchestration code.
+    </p>
+
+    <h2>The Filing Cabinet Analogy</h2>
+
+    <p>
+      Imagine a consultant's office. On the desk: a brief from the client (what to work on now), a reference shelf (company style guide, industry rules), and a file tray (whatever came from the previous stage). The consultant reads all of this, does one focused piece of work, puts the result in the out-tray, and steps away. A human picks up that result, reviews it, makes any corrections, and passes it to the next stage.
+    </p>
+
+    <p>
+      MWP makes the AI the consultant. The folder structure is the office. Markdown files are the briefs and reference materials. Each stage's output folder is the out-tray. The human review between stages is the quality check.
+    </p>
+
+    <h2>What Can You Change, and How?</h2>
+
+    <p>Here's the paper's Table 1, reproduced exactly. It directly compares what you do in a framework-based system versus MWP for common operations:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Framework approach</th>
+            <th>MWP approach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Change stage order</td><td>Edit orchestration code, redeploy</td><td>Rename or reorder folders</td></tr>
+          <tr><td>Modify a prompt</td><td>Edit agent configuration in code</td><td>Edit a markdown file</td></tr>
+          <tr><td>Add or remove a stage</td><td>Write new agent class, update orchestrator</td><td>Add or delete a folder</td></tr>
+          <tr><td>Inspect intermediate state</td><td>Add logging, build dashboard</td><td>Open the folder, read the files</td></tr>
+          <tr><td>Hand off to another person</td><td>Document environment, dependencies, setup</td><td>Copy the folder</td></tr>
+          <tr><td>Who can make changes</td><td>Developer</td><td>Anyone with a text editor</td></tr>
+          <tr><td>Error recovery mid-pipeline</td><td>Built-in retry, fallback, exception handling</td><td>Manual re-run of failed stage</td></tr>
+          <tr><td>Conditional branching</td><td>Programmatic routing based on agent output</td><td>Human decides between stages</td></tr>
+          <tr><td>Concurrent execution</td><td>Native parallel agent coordination</td><td>Sequential by design</td></tr>
+          <tr><td>External service integration</td><td>Programmatic API calls, auth management</td><td>Local scripts or MCP connections</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-key">
+      <span class="label">The honest summary</span>
+      The first six rows are where MWP wins. The last four are where framework-based tools win. The paper doesn't hide this — it states it explicitly. MWP trades flexibility for simplicity, and that trade is worth it for a specific class of sequential, reviewable, repeatable workflows.
+    </div>
+
+    <h2>What You Can Explain After This Pass</h2>
+
+    <p><strong>In one sentence:</strong> MWP is a method where numbered folders replace orchestration code — the AI reads the right files at the right stage, humans review between stages, and the folder structure is both the control surface and the audit trail.</p>
+
+    <p><strong>The one concrete thing to remember:</strong> To change what the AI does at a stage, you edit a markdown file. No developer needed.</p>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     PASS 2: CONCEPT BREAKDOWN
+     ════════════════════════════════════════════════════ -->
+<div class="pass" id="pass-2" data-pass="2">
+  <div class="hero">
+    <div class="hero-eyebrow">Pass 2 of 4 · Intermediate · Concept Breakdown</div>
+    <h1 class="hero-title">The Paper's Key Terms, <em>One at a Time.</em></h1>
+    <div class="hero-meta">
+      Each concept is taught at three depths: what it is · why it matters · when it fails
+    </div>
+    <p class="hero-lede">
+      MWP uses five concepts that work together. Understand each one separately before seeing how they connect. Every definition here comes directly from the paper.
+    </p>
+  </div>
+
+  <div class="content">
+
+    <h2>Concept 1: Context Engineering</h2>
+    <span class="chapter-num">01</span>
+
+    <p><strong>What it is:</strong> Context engineering is the discipline of deciding what information goes into an AI's context window — not just how to word a single instruction, but what reference material, prior outputs, task scope, and constraints the model sees when it does any given piece of work.</p>
+
+    <p><strong>Where the term comes from:</strong> Andrej Karpathy used it on June 25, 2025, arguing on X (formerly Twitter) that "prompt engineering" understates what building AI systems actually involves. Lance Martin at LangChain formalised it into four strategies: write (author instructions), select (choose relevant context), compress (reduce token waste), and isolate (keep unrelated context separate). Simon Willison argued the entire information environment — including previous model responses and system state — is part of what needs engineering.</p>
+
+    <p><strong>Why MWP cares about it:</strong> MWP is a specific implementation of context engineering. The folder hierarchy is the mechanism. Each stage receives exactly the context it needs and nothing more. The paper cites Liu et al.'s finding that LLMs perform significantly worse when relevant information is buried in the middle of long contexts — MWP avoids this by design, not by compression.</p>
+
+    <div class="callout callout-source">
+      <span class="label">Direct quote · Karpathy, June 2025</span>
+      "+1 for 'context engineering' over 'prompt engineering'..."
+    </div>
+
+    <p><strong>When it fails:</strong> Context engineering assumes you know what context each stage needs. If a stage's requirements are unclear or change dynamically mid-run, pre-structured context becomes a constraint rather than a help.</p>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--rule);">
+
+    <h2>Concept 2: The Five-Layer Context Hierarchy</h2>
+    <span class="chapter-num">02</span>
+
+    <p><strong>What it is:</strong> MWP organises the files an agent reads into five layers. Layers 0–2 are structural (they tell the agent where it is and what to do). Layers 3–4 are content (reference rules and working material). This distinction is the paper's most important contribution to context management.</p>
+
+    <div class="layer-stack">
+      <div class="layer layer-0">
+        <div class="layer-num">0</div>
+        <div class="layer-body">
+          <div class="layer-file">CLAUDE.md</div>
+          <div class="layer-q">"Where am I?" — workspace identity, what the folder contains, where to find things</div>
+          <div class="layer-tokens">~800 tokens · global identity file</div>
+        </div>
+      </div>
+      <div class="layer layer-1">
+        <div class="layer-num">1</div>
+        <div class="layer-body">
+          <div class="layer-file">CONTEXT.md</div>
+          <div class="layer-q">"Where do I go?" — workspace-level task routing, which stage handles what</div>
+          <div class="layer-tokens">~300 tokens · pipeline routing</div>
+        </div>
+      </div>
+      <div class="layer layer-2">
+        <div class="layer-num">2</div>
+        <div class="layer-body">
+          <div class="layer-file">Stage CONTEXT.md</div>
+          <div class="layer-q">"What do I do?" — stage-specific contract: inputs, process, outputs</div>
+          <div class="layer-tokens">200–500 tokens · the control point of the system</div>
+        </div>
+      </div>
+      <div class="layer layer-3">
+        <div class="layer-num">3</div>
+        <div class="layer-body">
+          <div class="layer-file">Reference material (references/, _config/, shared/)</div>
+          <div class="layer-q">"What rules apply?" — stable knowledge: style guides, voice, conventions, domain rules</div>
+          <div class="layer-tokens">500–2,000 tokens · the factory configuration, stable across runs</div>
+        </div>
+      </div>
+      <div class="layer layer-4">
+        <div class="layer-num">4</div>
+        <div class="layer-body">
+          <div class="layer-file">Working artifacts (output/ from previous stage)</div>
+          <div class="layer-q">"What am I working with?" — per-run material: the actual content being processed</div>
+          <div class="layer-tokens">Varies · changes every run · the product, not the factory</div>
+        </div>
+      </div>
+    </div>
+
+    <p><strong>The key distinction — Layer 3 vs Layer 4:</strong> The paper gives a clean analogy from Table 2. Layer 3 is the recipe (configure once, applies to every run). Layer 4 is the ingredients (different every time). The model should <em>internalise</em> Layer 3 as constraints ("write like this, follow these rules") and <em>process</em> Layer 4 as input ("transform this material").</p>
+
+    <div class="callout callout-source">
+      <span class="label">Direct quote · Paper, Table 2 analogy</span>
+      Layer 3 → "The recipe" · Layer 4 → "The ingredients"
+    </div>
+
+    <p><strong>Token budget (from Figure 3, script-to-animation workspace):</strong></p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num" style="color: var(--pass2);">~4.9k</div>
+        <div class="stat-label">Research stage tokens</div>
+        <div class="stat-source">Fig. 3 · Van Clief & McDermott 2026</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color: var(--pass2);">~5.5k</div>
+        <div class="stat-label">Script stage tokens</div>
+        <div class="stat-source">Fig. 3 · Van Clief & McDermott 2026</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color: var(--sienna);">~42k</div>
+        <div class="stat-label">Monolithic approach tokens</div>
+        <div class="stat-source">Fig. 3 · same workspace, all stages loaded together</div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="label">Important caveat — from the paper itself</span>
+      These token counts come from one specific workspace (script-to-animation). The paper does not claim they generalise to all workflows. Your mileage will vary by domain, reference material volume, and content complexity.
+    </div>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--rule);">
+
+    <h2>Concept 3: Stage Contracts</h2>
+    <span class="chapter-num">03</span>
+
+    <p><strong>What it is:</strong> Each stage in an MWP workspace defines a contract with three parts: what it reads (Inputs), what it does (Process), and what it writes (Outputs). This contract is spelled out in the stage's <code>CONTEXT.md</code> file.</p>
+
+    <p><strong>The actual example from the paper:</strong></p>
+
+    <pre><code>## Inputs
+- Layer 4 (working): ../01_research/output/
+- Layer 3 (reference): ../../_config/voice.md
+- Layer 3 (reference): references/structure.md
+
+## Process
+Write a script based on the research output.
+Follow the structure in structure.md.
+Match the tone described in voice.md.
+
+## Outputs
+- script_draft.md -> output/</code></pre>
+
+    <p><strong>Why it matters:</strong> The Inputs table makes context selection explicit and auditable — the agent is told exactly what to read and nothing else. The paper notes: "Without this scoping mechanism, an agent would either load everything in the workspace or rely on its own judgment about what matters." Stage sequencing is folder numbering. State management is files on disk. Coordination between stages is one folder's output being another folder's input.</p>
+
+    <p><strong>The self-documentation property:</strong> The <code>CONTEXT.md</code> files are simultaneously the instructions and the documentation. A new team member can read them top to bottom and understand the entire pipeline without running it.</p>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--rule);">
+
+    <h2>Concept 4: Human Review Gates</h2>
+    <span class="chapter-num">04</span>
+
+    <p><strong>What it is:</strong> At each stage boundary, a human can inspect the output file and edit it before the next stage runs. The next stage reads whatever the human left there. This is not a feature bolted on — it's a structural property of the architecture.</p>
+
+    <p><strong>The U-shaped editing pattern (Figure 5):</strong> The paper reports observed editing frequency from 33 practitioners using multi-stage MWP workspaces:</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num" style="color: var(--sienna);">92%</div>
+        <div class="stat-label">Edit Stage 1 output (direction-setting — creative judgment)</div>
+        <div class="stat-source">Self-reported by 33 practitioners · not instrumented</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color: var(--teal);">30%</div>
+        <div class="stat-label">Edit Stage 2 output (constrained execution — light touch)</div>
+        <div class="stat-source">Self-reported · same community</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color: var(--sienna);">78%</div>
+        <div class="stat-label">Edit Stage 3 output (alignment — closer to debugging)</div>
+        <div class="stat-source">Self-reported · same community</div>
+      </div>
+    </div>
+
+    <p><strong>What the paper says about why:</strong> Stage 1 editing is creative judgment — the human narrows from broad possibilities to a specific direction. Stage 3 editing is alignment work — the human checks that the output faithfully represents decisions made in earlier stages. Middle stages get less editing because they sit between well-defined anchors.</p>
+
+    <div class="callout callout-warn">
+      <span class="label">The paper's own caveat on these numbers (Section 4.6)</span>
+      "Values are approximate and based on practitioner self-report through conversation, not instrumented measurement." The community is invite-only and self-selected, introducing both selection bias and potential enthusiasm bias. A controlled study has not been conducted.
+    </div>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--rule);">
+
+    <h2>Concept 5: The Configure vs. Produce Distinction</h2>
+    <span class="chapter-num">05</span>
+
+    <p><strong>What it is:</strong> A workspace is configured once — user preferences, brand guidelines, structural decisions, voice. After that, each pipeline run produces a new deliverable using the same configuration. The paper names this "Configure the factory, not the product" — the fifth design principle.</p>
+
+    <p><strong>Why it matters in practice:</strong> The paper gives a concrete example. A consultant builds a client reporting workspace. Handing it over means copying a folder. The client can edit the markdown prompts, add constraints, adjust stage order — without understanding any code. With a framework-based solution, the same handoff requires documentation, environment setup, dependency management, and ongoing technical support.</p>
+
+    <p><strong>The portability claim:</strong> "A workspace is a folder. It can be copied to another machine, committed to Git, emailed as a zip file, or synced through any cloud storage service." There is no server, no environment to replicate, no deployment step.</p>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     PASS 3: COMPARE & CRITIQUE
+     ════════════════════════════════════════════════════ -->
+<div class="pass" id="pass-3" data-pass="3">
+  <div class="hero">
+    <div class="hero-eyebrow">Pass 3 of 4 · Advanced · Compare and Critique</div>
+    <h1 class="hero-title">Where It Works.<br><em>Where It Breaks.</em></h1>
+    <div class="hero-meta">
+      Evidence-based analysis drawing directly from Section 5 of the paper, Table 1, and the threats to validity section.
+    </div>
+    <p class="hero-lede">
+      The paper is refreshingly direct about the limits of MWP. This pass teaches you to evaluate the trade-off honestly — and to know when to reach for a different tool.
+    </p>
+  </div>
+
+  <div class="content">
+
+    <h2>The Paper's Own Framing of the Trade-Off</h2>
+
+    <blockquote>
+      <p>MWP trades the flexibility of a programmatic orchestrator for the portability, inspectability, and editability of plain files. That tradeoff is the point.</p>
+      <cite>Van Clief & McDermott, 2026 — Section 3.2, citing Gabriel (1991) on "worse is better"</cite>
+    </blockquote>
+
+    <p>The paper explicitly references Richard Gabriel's "Rise of Worse is Better" argument: systems prioritising simplicity of implementation over feature completeness tend to survive and spread, because they are easier to port, easier to understand, and easier to improve incrementally. MWP is a deliberate application of that philosophy.</p>
+
+    <h2>Where MWP Works (Section 5.1 — exact list from paper)</h2>
+
+    <div class="callout callout-key">
+      <span class="label">The three-part test</span>
+      If your workflow is <strong>sequential</strong> (step 2 follows step 1), <strong>reviewable</strong> (a human should check each step's output), and <strong>repeatable</strong> (the same pipeline runs weekly or daily with different input) — MWP is appropriate.
+    </div>
+
+    <p><strong>Documented implementations in the paper:</strong></p>
+    <ul style="margin: 16px 0 24px 24px; line-height: 2.2; font-size: 15px;">
+      <li>Content production pipelines (script-to-animation, short-form video)</li>
+      <li>Training material development (slide deck generation from source material)</li>
+      <li>Academic research workflows (University of Edinburgh Neuropoltics Lab, ICR Research)</li>
+      <li>Policy analysis (Academy of International Affairs, Bonn)</li>
+    </ul>
+
+    <p>Note: the last three are under NDA. The paper acknowledges this and notes "the existence of these implementations is noted here because the reviewer's natural question, does MWP work when someone other than its designer builds and operates the workspace, has at least a preliminary answer: yes."</p>
+
+    <h2>Where MWP Does Not Work (Section 5.2 — exact list from paper)</h2>
+
+    <p>The paper is explicit. These are not guesses — they are design limits the authors state clearly:</p>
+
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-head">✗ These workflows need a framework instead</div>
+        <div class="compare-item">Real-time multi-agent collaboration where agents communicate dynamically and respond to each other's outputs in tight loops — this requires message-passing infrastructure (AutoGen, etc.)</div>
+        <div class="compare-item">High-concurrency systems where many users hit the same pipeline simultaneously — MWP is local-first by design, not built for queueing or state isolation at scale</div>
+        <div class="compare-item">Workflows requiring complex branching logic based on AI decisions mid-pipeline — automated branching would require scripting that "moves MWP toward being a framework itself"</div>
+      </div>
+      <div class="compare-col">
+        <div class="compare-head">✓ These workflows suit MWP</div>
+        <div class="compare-item">Sequential pipelines with defined stage boundaries and human review at each handoff</div>
+        <div class="compare-item">Single-user or small-team workflows that run repeatedly on different inputs (weekly reports, content production, research summaries)</div>
+        <div class="compare-item">Workflows where the branching is handled by human judgment between stages, not by automated routing logic</div>
+      </div>
+    </div>
+
+    <h2>MWP vs. Agent Frameworks — The Honest Comparison</h2>
+
+    <p>The paper does not claim MWP replaces existing tools. The claim is more specific: for a large and common class of workflows, existing tools provide more complexity than the problem requires.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>LangChain / AutoGen / CrewAI</th>
+            <th>MWP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Concurrent multi-agent</td><td class="tag-works">Native</td><td class="tag-limit">Not supported (sequential by design)</td></tr>
+          <tr><td>Dynamic branching</td><td class="tag-works">Programmatic routing</td><td class="tag-limit">Human decides between stages</td></tr>
+          <tr><td>Error recovery</td><td class="tag-works">Built-in retry & fallback</td><td class="tag-limit">Manual re-run of failed stage</td></tr>
+          <tr><td>Modifying a stage</td><td class="tag-limit">Edit code, redeploy</td><td class="tag-works">Edit a markdown file</td></tr>
+          <tr><td>Inspecting intermediate output</td><td class="tag-limit">Add logging / build dashboard</td><td class="tag-works">Open the folder, read the file</td></tr>
+          <tr><td>Non-developer handoff</td><td class="tag-limit">Document env, deps, setup</td><td class="tag-works">Copy the folder</td></tr>
+          <tr><td>Observability</td><td class="tag-limit">Requires instrumentation</td><td class="tag-works">Every artifact is a readable file — observable by default</td></tr>
+          <tr><td>External service calls</td><td class="tag-works">Programmatic API / auth</td><td class="tag-limit">Local scripts or MCP connections</td></tr>
+          <tr><td>Regulatory audit trail</td><td class="tag-limit">Must be built explicitly</td><td class="tag-works">Intermediate files are the audit trail</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The Observability Point — Cited by the Paper as Its Most Useful Unintended Property</h2>
+
+    <blockquote>
+      <p>The most useful property of MWP may be one that was not designed as a feature. Because every intermediate output is a plain file, the system is observable by default. There is no logging layer to build, no dashboard to configure, no special tooling to inspect pipeline state.</p>
+      <cite>Van Clief & McDermott, 2026 — Section 5.3</cite>
+    </blockquote>
+
+    <p>The paper connects this to Cynthia Rudin's argument: "Stop building opaque systems and then trying to explain them after the fact. Build systems that are inherently interpretable." MWP is glass-box by architecture, not by explanation layer. It cites the EU AI Act's human oversight requirements (staged review, audit trails, defined intervention points) as regulatory context where this structural property matters.</p>
+
+    <h2>Discussion Questions for This Level</h2>
+
+    <ol class="dq-list">
+      <li>The paper says "automated branching would require scripting that moves MWP toward being a framework itself." At what point does a heavily scripted MWP workspace effectively become a framework? Is there a meaningful line?</li>
+      <li>Table 1 shows MWP requires "manual re-run of failed stage" vs framework "built-in retry." In practice, how often do your workflows need automatic retry vs human-reviewed re-run? Does the answer change the value proposition?</li>
+      <li>The observability benefit — readable intermediate files — assumes humans will actually inspect them. What organisational conditions need to be true for review gates to function as intended rather than being rubber-stamped?</li>
+      <li>MWP was tested only on Claude Opus 4.6 and Sonnet 4.6. The paper acknowledges "output quality may vary with other models, particularly those with different context-handling characteristics." How material is this caveat for someone considering adopting MWP on a different model family?</li>
+    </ol>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     PASS 4: RESEARCH-LEVEL
+     ════════════════════════════════════════════════════ -->
+<div class="pass" id="pass-4" data-pass="4">
+  <div class="hero">
+    <div class="hero-eyebrow">Pass 4 of 4 · Expert · Research-Level Discussion</div>
+    <h1 class="hero-title">Validity, Limits, and <em>Open Questions.</em></h1>
+    <div class="hero-meta">
+      Drawing from Sections 4.6, 5.4, and 6 — the paper's threats to validity, open questions, and future directions.
+    </div>
+    <p class="hero-lede">
+      The paper's research contribution is the architectural pattern and its interaction properties — not a performance claim. This pass examines what the evidence actually supports, what assumptions underlie the claims, and where the research program needs to go.
+    </p>
+  </div>
+
+  <div class="content">
+
+    <h2>What the Paper Claims to Have Demonstrated</h2>
+
+    <p>Section 4 opens with: "MWP is not a theoretical proposal. The protocol has been implemented and tested across several production workflows." The paper's contribution claim is the architectural pattern — that structuring context delivery as a filesystem hierarchy produces specific, observable interaction properties: editability, inspectability, portability, and scoped context windows.</p>
+
+    <p>What it does <em>not</em> claim to have demonstrated:</p>
+    <ul style="margin: 12px 0 24px 24px; line-height: 2.2; font-size: 15px;">
+      <li>That MWP improves output quality versus a monolithic prompt (no controlled comparison conducted)</li>
+      <li>That the five-layer hierarchy generalises across model families beyond Claude</li>
+      <li>That the U-shaped editing pattern holds outside the practitioner community studied</li>
+      <li>That staged context loading is more effective than alternative compression approaches</li>
+    </ul>
+
+    <h2>Threats to Validity — Reproduced from Section 4.6</h2>
+
+    <div class="callout callout-warn">
+      <span class="label">Selection bias</span>
+      The practitioner community is invite-only and self-selected, introducing both selection bias and potential enthusiasm bias. Members who found MWP unhelpful are less likely to remain active contributors to the community from which observations were drawn.
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="label">Measurement method</span>
+      "Data collection has been informal: observations come from ongoing conversations rather than structured interviews, diary studies, or instrumented usage logging." The 30-of-33 U-shape finding and editing percentages are self-reported through conversation, not verified through controlled measurement.
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="label">Single model family</span>
+      All workspaces described were developed and run using Claude Code with Claude Opus 4.6 as the primary agent, delegating to Claude Sonnet 4.6. "Cross-model evaluation is a natural next step but falls outside the scope of this paper." Output quality may differ with models that handle long contexts differently.
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="label">No controlled comparison</span>
+      "No controlled comparison has been conducted between MWP's staged context loading and a monolithic prompting approach on the same tasks, so the claim that scoped context improves output quality rests on the theoretical support from the 'lost in the middle' literature and practitioner judgment rather than measured effect sizes."
+    </div>
+
+    <h2>Open Questions from Section 5.4</h2>
+
+    <p>The paper is transparent about what it doesn't know. These questions are quoted or closely paraphrased from Section 5.4:</p>
+
+    <h3>1. Does the five-layer hierarchy generalise across model families?</h3>
+    <p>The protocol is designed to be model-agnostic. But current testing on one model family leaves open whether the same structure works as well with GPT, Gemini, Llama, or other open-weight models with different attention patterns and context-handling behaviours. "Running the same workspace on Claude, GPT, Gemini, and open-weight models such as Llama is a clear next step."</p>
+
+    <h3>2. As context windows grow, does selective loading matter less?</h3>
+    <p>If a model can reliably attend to 200,000 tokens without degradation, the engineering argument for MWP's scoping weakens. The paper argues the human-interaction arguments (observability, editability, review gates) remain even if the token efficiency argument fades. But this is a design question that depends on empirical findings about model behaviour at scale — findings that are still emerging.</p>
+
+    <h3>3. How sensitive is output quality to context ordering within a stage?</h3>
+    <p>The protocol specifies which files a stage should load but does not prescribe the order in which they appear in the context window. "Whether ordering matters at the scale of MWP's typical context sizes (2,000 to 8,000 tokens per stage) is an empirical question worth investigating."</p>
+
+    <h3>4. Does structural separation of Layer 3 and Layer 4 improve output consistency?</h3>
+    <p>Early practitioner experience suggests "stages where reference and working material are clearly separated produce more consistent adherence to style and format guidelines." But this is an observation from informal conversation. A formal study has not been conducted. "Whether this structural separation measurably improves output quality compared to a flat context of equivalent content is an open empirical question."</p>
+
+    <h2>Future Directions — Section 6</h2>
+
+    <h3>MWP as Multi-Pass Incremental Compilation</h3>
+    <p>The paper draws an analogy to compiler architecture: a multi-pass compiler transforms source code through discrete passes (lexer, parser, semantic analysis, optimisation, code generation). Each pass reads the output of the previous pass and writes an intermediate representation. MWP does the same with content. Stage 1 transforms a topic brief into structured research. Stage 2 transforms research into a script. Stage 3 transforms a script into animation specs.</p>
+
+    <p>The analogy extends to incremental compilation: if the research output is correct but the script needs rework, re-run Stage 2 without touching Stage 1. The folder structure tracks dependencies implicitly — a stage's Inputs table declares which files it reads, and a change to any of those files signals that the stage's output may be stale.</p>
+
+    <h3>Semantic Debugging (Section 6.2)</h3>
+    <p>MWP currently provides observability but not traceability. A practitioner can open any stage's output folder and read what the agent produced. But if a phrase in the Stage 3 output sounds wrong, there is no direct way to trace that phrase back to the specific reference file or prior stage output that caused it. The paper proposes three directions:</p>
+
+    <ul style="margin: 12px 0 24px 24px; line-height: 2.2; font-size: 15px;">
+      <li><strong>Output provenance through identifiers:</strong> Embedding lightweight markers in stage output files that link sections back to the source instruction or reference that generated them — analogous to debug symbols or source maps in compiled code.</li>
+      <li><strong>Cross-stage trace verification:</strong> A Verify section in stage contracts that specifies which earlier stage outputs should be checked for consistency and what criteria to check against — a proto-debugger built into the architecture.</li>
+      <li><strong>Breakpoints in markdown:</strong> A CONTEXT.md annotation that tells the agent "after processing this instruction, show me what you produced before continuing" — turning a single-pass stage into a sequence of verifiable sub-steps.</li>
+    </ul>
+
+    <div class="callout callout-source">
+      <span class="label">The edit-source principle (Section 6.3)</span>
+      The paper makes a distinction between editing output (patching the binary) and editing source (fixing the compiler). Recurring output edits are diagnostic signals — they point to fixable source-level problems in stage contracts or reference files. A future MWP could surface these patterns and suggest source-level changes, turning one-off fixes into durable system improvements.
+    </div>
+
+    <h2>The Research Program This Paper Opens</h2>
+
+    <p>The paper describes its own contribution as "a concrete platform for investigating questions about the structure of information delivery to language models" — not a solved problem. The research program it opens includes:</p>
+
+    <ul style="margin: 12px 0 24px 24px; line-height: 2.2; font-size: 15px;">
+      <li>Controlled experiments measuring output quality difference between staged and monolithic context delivery on equivalent tasks</li>
+      <li>Cross-model evaluation of the same workspaces on different model families</li>
+      <li>Formal user study with structured interviews and instrumented usage logging to verify the U-shaped editing pattern</li>
+      <li>Formal properties of stage contracts — whether they can be verified the way software interfaces can</li>
+      <li>Tooling for semantic debugging: output provenance, cross-stage tracing, breakpoints in CONTEXT.md files</li>
+    </ul>
+
+    <h2>Expert Discussion Questions</h2>
+
+    <ol class="dq-list">
+      <li>The paper grounds MWP in Unix pipeline design (1970s) and multi-pass compiler theory (1980s). Are there more recent architectural patterns — microservices, event sourcing, dataflow programming — that offer a more precise or more useful analogy for AI workflows? What does the choice of analogy reveal about the design assumptions?</li>
+      <li>Section 5.4 asks whether growing context windows weaken the engineering argument for scoped loading. If models become reliably non-degrading at 1M tokens, does MWP's value proposition shift entirely to the human-interaction arguments (observability, editability)? And are those arguments sufficient to sustain adoption?</li>
+      <li>The paper's data collection is "informal: observations come from ongoing conversations." What would a rigorous study design look like? What are the key variables to control, and what is the appropriate comparison condition?</li>
+      <li>The Source Integrity principle (Section 6.3) distinguishes between editing output (patching symptoms) and editing source (fixing root causes). What percentage of real-world creative or analytical work involves edits that have a clear "source cause" in the stage contract or reference files, versus edits that reflect irreducible human judgment that no amount of source improvement would anticipate?</li>
+      <li>The paper was tested on Claude Opus 4.6 and Sonnet 4.6, which were built with long-context retrieval and instruction-following as design priorities. Is the five-layer hierarchy tuned to these specific models' attention patterns, or is it genuinely architecture-agnostic? How would you design an experiment to find out?</li>
+    </ol>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Process Pro AI & Automation Solutions &nbsp;·&nbsp; Teaching guide authored by <strong>Vaishali Mehmi</strong></p>
+  <p style="margin-top: 8px;">Based on: Van Clief & McDermott, "Interpretable Context Methodology: Folder Structure as Agent Architecture" (2026)</p>
+  <p style="margin-top: 8px;"><a href="https://github.com/RinDig/Model-Workspace-Protocol-MWP-">github.com/RinDig/Model-Workspace-Protocol-MWP</a> &nbsp;·&nbsp; MIT License</p>
+  <p style="margin-top: 8px;"><a href="../../COACHING_PORTFOLIO_DASHBOARD.html">← Back to Coaching Portfolio Dashboard</a></p>
+</footer>
+
+<script>
+  function showPass(n) {
+    document.querySelectorAll('.pass').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pass-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('pass-' + n).classList.add('active');
+    document.querySelector('[data-pass="' + n + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

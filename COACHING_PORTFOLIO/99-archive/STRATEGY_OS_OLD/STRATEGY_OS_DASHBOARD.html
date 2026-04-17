@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategy OS — AI Architect Command Centre</title>
+<style>
+  :root {
+    --navy: #1E2761; --teal: #028090; --coral: #F96167;
+    --gold: #F9E795; --midnight: #0D1B2A; --ice: #CADCFC;
+    --white: #FFFFFF; --off-white: #F8FAFF; --text: #1A1A2E;
+    --success: #02C39A; --warn: #F9A825; --danger: #E53935;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--midnight); color: var(--white); min-height:100vh; }
+
+  /* HEADER */
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--midnight) 100%); padding: 2rem 3rem; border-bottom: 2px solid var(--teal); display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:flex; align-items:center; gap:1rem; }
+  .logo-icon { width:48px; height:48px; background: var(--teal); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+  .logo-text h1 { font-size:1.5rem; font-weight:800; letter-spacing:-0.5px; }
+  .logo-text p { font-size:0.85rem; color: var(--ice); opacity:0.8; }
+  .header-meta { text-align:right; font-size:0.8rem; color: var(--ice); opacity:0.7; }
+  .status-pill { display:inline-block; background: var(--success); color: var(--midnight); padding:0.3rem 0.8rem; border-radius:20px; font-size:0.75rem; font-weight:700; margin-top:0.3rem; }
+
+  /* FRAMEWORK BANNER */
+  .framework-banner { background: linear-gradient(90deg, var(--navy), var(--teal), var(--navy)); padding:0.6rem 3rem; display:flex; gap:3rem; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); overflow-x:auto; }
+  .fw-item { display:flex; align-items:center; gap:0.5rem; white-space:nowrap; font-size:0.8rem; }
+  .fw-badge { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.8rem; }
+  .fw-60 { background:#E8F4FD; color:var(--navy); }
+  .fw-30 { background:var(--gold); color:var(--midnight); }
+  .fw-10 { background:var(--coral); color:var(--white); }
+  .fw-label { color:var(--ice); }
+  .fw-divider { color:rgba(255,255,255,0.2); font-size:1.2rem; }
+
+  /* MAIN LAYOUT */
+  .main { padding:2rem 3rem; max-width:1400px; margin:0 auto; }
+
+  /* SECTION HEADER */
+  .section-header { display:flex; align-items:center; gap:1rem; margin:2rem 0 1rem; }
+  .section-header h2 { font-size:1.1rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--ice); }
+  .section-line { flex:1; height:1px; background: linear-gradient(90deg, rgba(202,220,252,0.3), transparent); }
+  .section-count { font-size:0.75rem; color:var(--teal); font-weight:600; }
+
+  /* ASSET GRID */
+  .asset-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.5rem; margin-bottom:2rem; }
+
+  /* ASSET CARD */
+  .card { background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.5rem; transition:all 0.25s; cursor:pointer; position:relative; overflow:hidden; }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: var(--teal); }
+  .card.pptx::before { background: linear-gradient(90deg, var(--coral), #F9A825); }
+  .card.xlsx::before { background: linear-gradient(90deg, var(--success), var(--teal)); }
+  .card.md::before { background: linear-gradient(90deg, var(--ice), var(--navy)); }
+  .card.case::before { background: linear-gradient(90deg, var(--gold), var(--coral)); }
+  .card:hover { background: rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+
+  .card-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem; }
+  .card-icon { font-size:2rem; }
+  .card-badge { font-size:0.65rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:10px; text-transform:uppercase; letter-spacing:0.5px; }
+  .badge-pptx { background:rgba(249,97,103,0.2); color:var(--coral); border:1px solid rgba(249,97,103,0.3); }
+  .badge-xlsx { background:rgba(2,195,154,0.2); color:var(--success); border:1px solid rgba(2,195,154,0.3); }
+  .badge-md { background:rgba(202,220,252,0.2); color:var(--ice); border:1px solid rgba(202,220,252,0.3); }
+  .badge-html { background:rgba(2,128,144,0.2); color:var(--teal); border:1px solid rgba(2,128,144,0.3); }
+
+  .card h3 { font-size:1rem; font-weight:700; margin-bottom:0.5rem; line-height:1.3; }
+  .card p { font-size:0.83rem; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+  .card-meta { margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; }
+  .card-slides { font-size:0.75rem; color:rgba(255,255,255,0.4); }
+  .card-tag { font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.5); }
+
+  /* FRAMEWORK EXPLAINER */
+  .framework-section { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:2rem; margin:2rem 0; }
+  .framework-section h2 { font-size:1.2rem; font-weight:800; margin-bottom:1.5rem; }
+  .layers { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .layer { border-radius:10px; padding:1.5rem; }
+  .layer-60 { background: rgba(30,39,97,0.4); border:1px solid rgba(30,39,97,0.8); }
+  .layer-30 { background: rgba(249,231,149,0.08); border:1px solid rgba(249,231,149,0.2); }
+  .layer-10 { background: rgba(249,97,103,0.08); border:1px solid rgba(249,97,103,0.2); }
+  .layer-pct { font-size:3rem; font-weight:900; line-height:1; margin-bottom:0.5rem; }
+  .l60 { color: var(--ice); }
+  .l30 { color: var(--gold); }
+  .l10 { color: var(--coral); }
+  .layer h3 { font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+  .layer p { font-size:0.82rem; color:rgba(255,255,255,0.65); line-height:1.6; }
+  .layer-examples { margin-top:1rem; }
+  .layer-examples li { font-size:0.78rem; color:rgba(255,255,255,0.5); padding:0.2rem 0; padding-left:1rem; position:relative; }
+  .layer-examples li::before { content:"→"; position:absolute; left:0; color:inherit; opacity:0.6; }
+
+  /* AGENT PIPELINE */
+  .pipeline-section { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:2rem; margin:2rem 0; }
+  .pipeline-section h2 { font-size:1.2rem; font-weight:800; margin-bottom:0.5rem; }
+  .pipeline-section > p { font-size:0.85rem; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; }
+  .pipeline { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+  .agent-node { background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.8rem 1rem; text-align:center; min-width:110px; flex:1; }
+  .agent-node:hover { background: rgba(2,128,144,0.15); border-color:var(--teal); }
+  .agent-num { font-size:0.65rem; color:var(--teal); font-weight:700; margin-bottom:0.3rem; }
+  .agent-name { font-size:0.78rem; font-weight:700; margin-bottom:0.2rem; }
+  .agent-desc { font-size:0.65rem; color:rgba(255,255,255,0.45); }
+  .pipeline-arrow { color:var(--teal); font-size:1.2rem; flex-shrink:0; }
+  .agent-folder-map { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.5rem; }
+  .folder-box { border-radius:8px; padding:1rem; border:1px dashed rgba(255,255,255,0.15); }
+  .folder-box h4 { font-size:0.8rem; font-weight:700; font-family:monospace; margin-bottom:0.5rem; color:var(--ice); }
+  .folder-box p { font-size:0.72rem; color:rgba(255,255,255,0.5); line-height:1.5; }
+  .folder-det { border-color:rgba(2,195,154,0.3); background:rgba(2,195,154,0.05); }
+  .folder-ctx { border-color:rgba(249,231,149,0.3); background:rgba(249,231,149,0.05); }
+  .folder-inf { border-color:rgba(249,97,103,0.3); background:rgba(249,97,103,0.05); }
+  .folder-aud { border-color:rgba(202,220,252,0.3); background:rgba(202,220,252,0.05); }
+
+  /* INDUSTRIES TABS */
+  .tabs { display:flex; gap:0.5rem; margin:1.5rem 0 1rem; }
+  .tab { padding:0.5rem 1.2rem; border-radius:6px; border:1px solid rgba(255,255,255,0.12); background:transparent; color:rgba(255,255,255,0.5); font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
+  .tab.active, .tab:hover { background:var(--teal); border-color:var(--teal); color:var(--white); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .use-case-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1rem; }
+  .use-case { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:1rem; }
+  .use-case h4 { font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; }
+  .use-case .roi { font-size:0.75rem; color:var(--success); font-weight:600; margin-bottom:0.3rem; }
+  .use-case p { font-size:0.75rem; color:rgba(255,255,255,0.5); line-height:1.5; }
+  .layer-bar { display:flex; height:4px; border-radius:2px; margin-top:0.8rem; overflow:hidden; }
+  .lb-60 { background:var(--ice); }
+  .lb-30 { background:var(--gold); }
+  .lb-10 { background:var(--coral); }
+
+  /* MANIFESTO */
+  .manifesto-box { background: linear-gradient(135deg, rgba(30,39,97,0.5), rgba(2,128,144,0.2)); border:1px solid rgba(202,220,252,0.2); border-radius:16px; padding:2rem; margin:2rem 0; }
+  .manifesto-box blockquote { font-size:1.1rem; font-style:italic; line-height:1.8; color:var(--ice); border-left:3px solid var(--teal); padding-left:1.5rem; margin-bottom:1rem; }
+  .manifesto-box .attribution { font-size:0.8rem; color:rgba(255,255,255,0.5); }
+
+  /* FOOTER */
+  footer { text-align:center; padding:2rem; color:rgba(255,255,255,0.3); font-size:0.8rem; border-top:1px solid rgba(255,255,255,0.06); margin-top:3rem; }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    header, .main { padding:1rem; }
+    .framework-banner { padding:0.5rem 1rem; }
+    .layers { grid-template-columns:1fr; }
+    .pipeline { flex-direction:column; }
+    .pipeline-arrow { transform:rotate(90deg); }
+    .agent-folder-map { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏗️</div>
+    <div class="logo-text">
+      <h1>Strategy OS — Command Centre</h1>
+      <p>AI Value Architect Toolkit · Process Pro AI & Automation Solutions</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div>Built April 2026</div>
+    <div class="status-pill">✓ DEPLOY READY</div>
+  </div>
+</header>
+
+<div class="framework-banner">
+  <div class="fw-item">
+    <div class="fw-badge fw-60">60</div>
+    <span class="fw-label"><strong>Infrastructure</strong> — Deterministic code, lookups, rules</span>
+  </div>
+  <div class="fw-divider">|</div>
+  <div class="fw-item">
+    <div class="fw-badge fw-30">30</div>
+    <span class="fw-label"><strong>Orchestration</strong> — Decision trees, state machines, IF/THEN</span>
+  </div>
+  <div class="fw-divider">|</div>
+  <div class="fw-item">
+    <div class="fw-badge fw-10">10</div>
+    <span class="fw-label"><strong>AI Inference</strong> — LLM reasoning, only where irreplaceable</span>
+  </div>
+  <div class="fw-divider">|</div>
+  <div class="fw-item" style="color:rgba(255,255,255,0.5); font-size:0.78rem;">
+    🔒 Human-in-the-Loop on every AI output · Audit trail on every decision
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- WORKSHOP ASSETS -->
+  <div class="section-header">
+    <h2>Workshop Assets</h2>
+    <div class="section-line"></div>
+    <div class="section-count">3 FILES · DELIVER IN ROOM</div>
+  </div>
+
+  <div class="asset-grid">
+    <div class="card pptx">
+      <div class="card-header">
+        <div class="card-icon">🎯</div>
+        <span class="card-badge badge-pptx">PPTX · 18 Slides</span>
+      </div>
+      <h3>AI Strategy Workshop Framework</h3>
+      <p>The full facilitation deck. 3-stage: Audit → Matrix → Roadmap. Built for Fortune 500 healthcare, financial services, and real estate executives. Opens the room, closes the deal.</p>
+      <div class="card-meta">
+        <span class="card-slides">Stage 1: Audit · Stage 2: Matrix · Stage 3: Roadmap</span>
+        <span class="card-tag">03_Workshop_Assets/</span>
+      </div>
+    </div>
+
+    <div class="card xlsx">
+      <div class="card-header">
+        <div class="card-icon">📊</div>
+        <span class="card-badge badge-xlsx">XLSX · 4 Tabs</span>
+      </div>
+      <h3>60/30/10 Task Taxonomy Audit Sheet</h3>
+      <p>Pre-filled workshop handout. 8 tasks per industry (Healthcare, Real Estate, SaaS) with full 60/30/10 breakdown. Client fills in their tasks live during the Audit phase.</p>
+      <div class="card-meta">
+        <span class="card-slides">24 pre-filled tasks · 3 industries · Priority scoring</span>
+        <span class="card-tag">02_Frameworks/</span>
+      </div>
+    </div>
+
+    <div class="card pptx">
+      <div class="card-header">
+        <div class="card-icon">🗺️</div>
+        <span class="card-badge badge-pptx">PPTX · 12 Slides</span>
+      </div>
+      <h3>90-Day Transformation Roadmap</h3>
+      <p>The vision deck. Takes client from Shadow AI to Company Brain in 3 phases: Augmentation → Automation → Autonomy. Shows compound ROI over 12 months.</p>
+      <div class="card-meta">
+        <span class="card-slides">Phase 1: 0-30 · Phase 2: 31-60 · Phase 3: 61-90 days</span>
+        <span class="card-tag">03_Workshop_Assets/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI & FRAMEWORKS -->
+  <div class="section-header">
+    <h2>ROI & Frameworks</h2>
+    <div class="section-line"></div>
+    <div class="section-count">3 FILES · CLOSE THE DEAL</div>
+  </div>
+
+  <div class="asset-grid">
+    <div class="card xlsx">
+      <div class="card-header">
+        <div class="card-icon">💰</div>
+        <span class="card-badge badge-xlsx">XLSX · 4 Tabs</span>
+      </div>
+      <h3>AI ROI Calculator</h3>
+      <p>Investment-bank grade. Fill 6 blue cells, get break-even month, Year 1-3 net benefit, and ROI multiple automatically. Pre-loaded examples for all 3 industries.</p>
+      <div class="card-meta">
+        <span class="card-slides">Healthcare · Real Estate · SaaS · Instructions</span>
+        <span class="card-tag">02_Frameworks/</span>
+      </div>
+    </div>
+
+    <div class="card md">
+      <div class="card-header">
+        <div class="card-icon">📜</div>
+        <span class="card-badge badge-md">Manifesto · 800 words</span>
+      </div>
+      <h3>The 60/30/10 Manifesto</h3>
+      <p>"Why Deterministic Architecture Beats Prompt Engineering." V's philosophical statement. Share with clients, post on LinkedIn, send to Zylo as proof of thought leadership.</p>
+      <div class="card-meta">
+        <span class="card-slides">The argument that wins the room</span>
+        <span class="card-tag">02_Frameworks/</span>
+      </div>
+    </div>
+
+    <div class="card md">
+      <div class="card-header">
+        <div class="card-icon">🗂️</div>
+        <span class="card-badge badge-md">Templates · 4 files</span>
+      </div>
+      <h3>ICM CLAUDE.md Template Library</h3>
+      <p>Ready-to-deploy agent identity files for FS, Healthcare, Real Estate, and SaaS. The spec you hand to Zylo's engineers — not a prompt, a system definition.</p>
+      <div class="card-meta">
+        <span class="card-slides">4 industries · SMCR/HIPAA/GDPR aware</span>
+        <span class="card-tag">02_Frameworks/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PITCH MATERIALS -->
+  <div class="section-header">
+    <h2>Pitch Materials</h2>
+    <div class="section-line"></div>
+    <div class="section-count">4 FILES · WIN THE CONTRACT</div>
+  </div>
+
+  <div class="asset-grid">
+    <div class="card pptx">
+      <div class="card-header">
+        <div class="card-icon">🚀</div>
+        <span class="card-badge badge-pptx">PPTX · 12 Slides</span>
+      </div>
+      <h3>Zylo AI Strategy Preview</h3>
+      <p>Sent cold instead of a CV. 12 slides proving the OS is built, the agents are live, and the methodology is proprietary. Opens with "68% of AI projects fail" and closes with one ask.</p>
+      <div class="card-meta">
+        <span class="card-slides">Cherry Bold design · 9 live agent blueprints</span>
+        <span class="card-tag">05_Pitch_Materials/</span>
+      </div>
+    </div>
+
+    <div class="card case">
+      <div class="card-header">
+        <div class="card-icon">🏥</div>
+        <span class="card-badge badge-md">Case Study</span>
+      </div>
+      <h3>Healthcare: Compliance Engine</h3>
+      <p>4-folder architecture applied to FCA compliance monitoring. 55% time reduction, zero missed violations. Real agent (Build 07) as the proof point.</p>
+      <div class="card-meta">
+        <span class="card-slides">Build 02 + Build 07 · FCA COBS 4.2</span>
+        <span class="card-tag">05_Pitch_Materials/</span>
+      </div>
+    </div>
+
+    <div class="card case">
+      <div class="card-header">
+        <div class="card-icon">🏢</div>
+        <span class="card-badge badge-md">Case Study</span>
+      </div>
+      <h3>Real Estate: Lease Abstraction</h3>
+      <p>RAG pipeline reducing 10-hour lease reviews to 90 minutes. 38% fewer missed clauses. RICS-compliant human approval checkpoint. Real agent (Build 04) as proof.</p>
+      <div class="card-meta">
+        <span class="card-slides">Build 04 (RAG) + Build 02 · RICS standards</span>
+        <span class="card-tag">05_Pitch_Materials/</span>
+      </div>
+    </div>
+
+    <div class="card case">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <span class="card-badge badge-md">Case Study</span>
+      </div>
+      <h3>SaaS: Churn Intelligence</h3>
+      <p>Multi-Agent Council (Bull/Bear/Risk) identifying at-risk customers. 23 customers saved in month 1, £48k ARR preserved. Build 06 Council as proof point.</p>
+      <div class="card-meta">
+        <span class="card-slides">Build 06 (Council) + Build 01 + Build 08</span>
+        <span class="card-tag">05_Pitch_Materials/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO SIMULATORS -->
+  <div class="section-header">
+    <h2>Scenario Simulators</h2>
+    <div class="section-line"></div>
+    <div class="section-count">3 FILES · PRACTICE UNTIL OBJECTIONS DON'T LAND</div>
+  </div>
+
+  <div class="asset-grid">
+    <div class="card md">
+      <div class="card-header">
+        <div class="card-icon">👩‍⚕️</div>
+        <span class="card-badge badge-md">Roleplay Prompt</span>
+      </div>
+      <h3>Dr. Margaret Chen — Healthcare CFO</h3>
+      <p>NHS Trust CFO, 12 years. Fears: HIPAA breach liability, clinical accuracy failure, staff resistance. Paste into Claude, practice pitching until she agrees to a pilot.</p>
+      <div class="card-meta">
+        <span class="card-slides">6 killer talking points · "The Close" script</span>
+        <span class="card-tag">04_Scenario_Simulators/</span>
+      </div>
+    </div>
+
+    <div class="card md">
+      <div class="card-header">
+        <div class="card-icon">🏘️</div>
+        <span class="card-badge badge-md">Roleplay Prompt</span>
+      </div>
+      <h3>Robert Blackwood — Real Estate MD</h3>
+      <p>Savills-level CRE Partner, 52. Fears: client relationship disruption, data confidentiality, "we tried PropTech and it failed." Practice handling institutional scepticism.</p>
+      <div class="card-meta">
+        <span class="card-slides">6 talking points · Data privacy comebacks</span>
+        <span class="card-tag">04_Scenario_Simulators/</span>
+      </div>
+    </div>
+
+    <div class="card md">
+      <div class="card-header">
+        <div class="card-icon">💻</div>
+        <span class="card-badge badge-md">Roleplay Prompt</span>
+      </div>
+      <h3>James Park — SaaS CEO</h3>
+      <p>£5M ARR B2B SaaS CEO, 38. Fears: engineering distraction, EU data risk, "we already use Intercom." The most technically literate sceptic — hardest to impress.</p>
+      <div class="card-meta">
+        <span class="card-slides">6 talking points · Technical objection handlers</span>
+        <span class="card-tag">04_Scenario_Simulators/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 60/30/10 VISUAL EXPLAINER -->
+  <div class="framework-section">
+    <h2>The 60/30/10 Framework — Visual Reference</h2>
+    <div class="layers">
+      <div class="layer layer-60">
+        <div class="layer-pct l60">60%</div>
+        <h3>Infrastructure / Deterministic</h3>
+        <p>Pure code. No AI. Fast, cheap, auditable. Every decision in this layer is explicit, version-controlled, and testable.</p>
+        <ul class="layer-examples" style="list-style:none; margin-top:0.8rem;">
+          <li>PDF parsing, data extraction</li>
+          <li>API calls & database lookups</li>
+          <li>Regex pattern matching</li>
+          <li>File routing & normalisation</li>
+          <li>Audit log writes</li>
+        </ul>
+      </div>
+      <div class="layer layer-30">
+        <div class="layer-pct l30">30%</div>
+        <h3>Orchestration / Logic</h3>
+        <p>Decision trees and IF/THEN rules. Still deterministic. Documented in plain English. Compliance officer can read and approve every rule.</p>
+        <ul class="layer-examples" style="list-style:none; margin-top:0.8rem;">
+          <li>Severity routing rules</li>
+          <li>Threshold gates & alerts</li>
+          <li>State machine transitions</li>
+          <li>Human escalation triggers</li>
+          <li>SLA enforcement logic</li>
+        </ul>
+      </div>
+      <div class="layer layer-10">
+        <div class="layer-pct l10">10%</div>
+        <h3>AI Inference / LLM</h3>
+        <p>Where the model "thinks." Used sparingly — only for genuine reasoning. Every output goes to the Audit layer before reaching a human or client.</p>
+        <ul class="layer-examples" style="list-style:none; margin-top:0.8rem;">
+          <li>Free-text summarisation</li>
+          <li>Ambiguity resolution</li>
+          <li>Complex clause analysis</li>
+          <li>Sentiment & risk reasoning</li>
+          <li>Personalised content generation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE AGENT PIPELINE -->
+  <div class="pipeline-section">
+    <h2>Your 9 Live Agent Blueprints</h2>
+    <p>Real production code. These are not demos — they are V's running agents mapped to the 4-folder ICM architecture.</p>
+    <div class="pipeline">
+      <div class="agent-node"><div class="agent-num">BUILD 01</div><div class="agent-name">Ingestion</div><div class="agent-desc">RSS + PDF + Web, async parallel</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 02</div><div class="agent-name">Sanitisation</div><div class="agent-desc">8 OWASP checks + PII redaction</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 03</div><div class="agent-name">Identity</div><div class="agent-desc">Document classification & tagging</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 04</div><div class="agent-name">RAG</div><div class="agent-desc">ChromaDB + cited answers</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 05</div><div class="agent-name">Self-Evolving</div><div class="agent-desc">Learns from feedback loops</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 06</div><div class="agent-name">Council</div><div class="agent-desc">Bull/Bear/Risk — no groupthink</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 07</div><div class="agent-name">Compliance</div><div class="agent-desc">FCA rules + audit trail</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 08</div><div class="agent-name">Synthesis</div><div class="agent-desc">Morning brief generation</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="agent-node"><div class="agent-num">BUILD 09</div><div class="agent-name">Output</div><div class="agent-desc">Structured, client-ready</div></div>
+    </div>
+
+    <div class="agent-folder-map">
+      <div class="folder-box folder-det">
+        <h4>/00_Ingestion</h4>
+        <p>Builds 01-02. Deterministic. Data enters here clean or gets blocked. No AI until this is done.</p>
+      </div>
+      <div class="folder-box folder-ctx">
+        <h4>/01_Context</h4>
+        <p>Build 03. Rules, SOPs, regulations. What the AI MUST know before it reasons.</p>
+      </div>
+      <div class="folder-box folder-inf">
+        <h4>/02_Inference</h4>
+        <p>Builds 04-06. Where Claude thinks. 10% of the system. Constrained by Context vault.</p>
+      </div>
+      <div class="folder-box folder-aud">
+        <h4>/03_Audit</h4>
+        <p>Builds 07-09. Human checkpoint. Nothing reaches a client without sign-off + log.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDUSTRY USE CASES -->
+  <div class="section-header">
+    <h2>Industry Use Cases</h2>
+    <div class="section-line"></div>
+    <div class="section-count">24 USE CASES · 3 INDUSTRIES</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('health')">🏥 Healthcare</button>
+    <button class="tab" onclick="showTab('re')">🏢 Real Estate</button>
+    <button class="tab" onclick="showTab('saas')">💻 SaaS</button>
+  </div>
+
+  <div id="tab-health" class="tab-panel active">
+    <div class="use-case-grid">
+      <div class="use-case"><h4>Medical Record Billing Codes</h4><div class="roi">↑ 65% efficiency · £85k/year value</div><p>LLM extracts implied ICD-10 codes from doctor free-text. Code layer handles API + parsing.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Compliance Document Review</h4><div class="roi">↑ 55% efficiency · £120k/year value</div><p>FCA rule engine flags violations. LLM reads context, suggests compliant rewrites with reasoning.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Clinical Note Summarisation</h4><div class="roi">↑ 70% efficiency · £60k/year value</div><p>EHR API extracts structured vitals. LLM synthesises free-text nurse/doctor notes into handover brief.</p><div class="layer-bar"><div class="lb-60" style="width:65%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Adverse Event Detection</h4><div class="roi">↑ 60% efficiency · £95k/year value</div><p>Keyword rules catch obvious incidents. LLM distinguishes routine complaint from reportable AE.</p><div class="layer-bar"><div class="lb-60" style="width:55%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>Insurance Eligibility Verification</h4><div class="roi">↑ 90% efficiency · £40k/year value</div><p>90% handled by API + rules. LLM only for edge-case ambiguous coverage language.</p><div class="layer-bar"><div class="lb-60" style="width:75%"></div><div class="lb-30" style="width:20%"></div><div class="lb-10" style="width:5%"></div></div></div>
+      <div class="use-case"><h4>Patient Appointment Scheduling</h4><div class="roi">↑ 80% efficiency · £25k/year value</div><p>Calendar API + rules handle 95% of reminders. LLM personalises tone for high-risk patients.</p><div class="layer-bar"><div class="lb-60" style="width:70%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:5%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="tab-re" class="tab-panel">
+    <div class="use-case-grid">
+      <div class="use-case"><h4>Lease Abstraction</h4><div class="roi">↑ 70% efficiency · £140k/year value</div><p>NER extracts parties/dates. LLM reads full clause context, flags non-standard against RICS standards.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>AML Counterparty Screening</h4><div class="roi">↑ 45% efficiency · £180k/year value</div><p>Sanctions DB + PEP lookup deterministic. LLM analyses source-of-funds narratives for inconsistencies.</p><div class="layer-bar"><div class="lb-60" style="width:65%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Property Listing Classification</h4><div class="roi">↑ 85% efficiency · £30k/year value</div><p>API normalises structured fields. LLM extracts implied characteristics from free-text description.</p><div class="layer-bar"><div class="lb-60" style="width:70%"></div><div class="lb-30" style="width:20%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Valuation Report Generation</h4><div class="roi">↑ 55% efficiency · £90k/year value</div><p>Land Registry + Rightmove comps calculated. LLM writes RICS-compliant narrative commentary.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>Tenant Credit Screening</h4><div class="roi">↑ 80% efficiency · £22k/year value</div><p>Experian API + income rules handle 80%. LLM reads open-text landlord references for red flags.</p><div class="layer-bar"><div class="lb-60" style="width:65%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>IC Report Preparation</h4><div class="roi">↑ 65% efficiency · £110k/year value</div><p>Excel model generates all financials. LLM writes executive summary and risk commentary for board.</p><div class="layer-bar"><div class="lb-60" style="width:55%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:15%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="tab-saas" class="tab-panel">
+    <div class="use-case-grid">
+      <div class="use-case"><h4>Churn Intelligence</h4><div class="roi">↑ 55% efficiency · £120k/year value</div><p>Health scores calculated from SQL. Multi-Agent Council synthesises behaviour + support + risk signals.</p><div class="layer-bar"><div class="lb-60" style="width:55%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:20%"></div></div></div>
+      <div class="use-case"><h4>Support Ticket Triage</h4><div class="roi">↑ 70% efficiency · £65k/year value</div><p>Keyword routing handles 70%. LLM reads full ticket, classifies complexity, drafts first response.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:10%"></div></div></div>
+      <div class="use-case"><h4>Sales Proposal Generation</h4><div class="roi">↑ 75% efficiency · £55k/year value</div><p>CRM + pricing calculator populates financials. LLM writes personalised exec summary from call notes.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>Contract Review & Redlining</h4><div class="roi">↑ 65% efficiency · £85k/year value</div><p>Clause tagging + standard positions from DB. LLM identifies non-standard clauses, suggests redlines.</p><div class="layer-bar"><div class="lb-60" style="width:55%"></div><div class="lb-30" style="width:30%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>Competitive Intelligence</h4><div class="roi">↑ 60% efficiency · £70k/year value</div><p>Scrapers + RSS feeds ingest signals. LLM synthesises patterns into strategic implications weekly.</p><div class="layer-bar"><div class="lb-60" style="width:60%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:15%"></div></div></div>
+      <div class="use-case"><h4>Customer Onboarding</h4><div class="roi">↑ 65% efficiency · £80k/year value</div><p>CRM triggers + feature flags handle workflow. LLM personalises content based on engagement signals.</p><div class="layer-bar"><div class="lb-60" style="width:65%"></div><div class="lb-30" style="width:25%"></div><div class="lb-10" style="width:10%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO QUOTE -->
+  <div class="manifesto-box">
+    <blockquote>"AI is the least interesting part of what we build. The most interesting part is the architecture that ensures the AI can't lie to you."</blockquote>
+    <div class="attribution">— The 60/30/10 Manifesto · Process Pro AI & Automation Solutions · 02_Frameworks/60_30_10_Strategy_Manifesto.md</div>
+  </div>
+
+</div>
+
+<footer>
+  Strategy OS · Process Pro AI & Automation Solutions · Built April 2026 · 9 Live Agents · 3 Industries · Ready to Deploy
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!--
+name: Real Estate Domain Pack
+type: domain-pack
+version: 1.0
+status: promoted
+audience: [CEO, Founder, Deal Lead, Fund Manager]
+industry: [real-estate, proptech, commercial]
+level: [intermediate, advanced]
+provenance: created/2026-04-17 (V domain expertise, RICS/AML regulatory knowledge)
+owner: V
+layer: 01-domains
+price_point: £5-10k add-on
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Real Estate Domain Pack — Coaching OS</title>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+			background: #0f172a;
+			color: #e5e7eb;
+			line-height: 1.8;
+		}
+
+		/* Typography */
+		h1 { font-size: 2.5rem; margin: 2rem 0 1rem; color: #fed7aa; font-weight: 600; }
+		h2 { font-size: 1.875rem; margin: 2rem 0 1rem; color: #fcd34d; font-weight: 600; }
+		h3 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; color: #b45309; font-weight: 600; }
+		h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: #d97706; font-weight: 600; }
+		p { margin: 1rem 0; color: #d1d5db; }
+		li { margin: 0.5rem 0 0.5rem 2rem; }
+		strong { color: #fed7aa; }
+		code {
+			font-family: 'Courier New', monospace;
+			background: #1f2937;
+			padding: 0.2rem 0.4rem;
+			border-radius: 3px;
+			color: #a78bfa;
+			font-size: 0.9em;
+		}
+
+		/* Layout */
+		.container { display: flex; min-height: 100vh; }
+
+		/* Sidebar */
+		nav {
+			width: 280px;
+			background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+			padding: 2rem 1.5rem;
+			position: fixed;
+			left: 0;
+			top: 0;
+			height: 100vh;
+			overflow-y: auto;
+			border-right: 1px solid #374151;
+		}
+		nav h2 {
+			font-size: 1.3rem;
+			color: #b45309;
+			margin: 0 0 2rem 0;
+		}
+		nav ul { list-style: none; }
+		nav li { margin: 0.75rem 0; }
+		nav a {
+			color: #9ca3af;
+			text-decoration: none;
+			font-size: 0.95rem;
+			display: block;
+			padding: 0.5rem 0;
+			border-left: 2px solid transparent;
+			padding-left: 1rem;
+			transition: all 0.2s;
+		}
+		nav a:hover, nav a.active {
+			color: #fcd34d;
+			border-left-color: #b45309;
+		}
+
+		/* Main content */
+		main {
+			margin-left: 280px;
+			padding: 3rem 4rem;
+			max-width: 900px;
+		}
+
+		/* Sections */
+		section {
+			margin: 4rem 0;
+			scroll-margin-top: 100px;
+		}
+		section > p:first-of-type { font-size: 1.1rem; color: #e5e7eb; }
+
+		/* Tables */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 2rem 0;
+			background: #1f2937;
+			border: 1px solid #374151;
+		}
+		th {
+			background: #111827;
+			color: #fcd34d;
+			padding: 1rem;
+			text-align: left;
+			border-bottom: 2px solid #b45309;
+			font-weight: 600;
+		}
+		td {
+			padding: 1rem;
+			border-bottom: 1px solid #374151;
+		}
+		tr:hover { background: #111827; }
+
+		/* Process boxes */
+		.process-box {
+			background: #1f2937;
+			border-left: 4px solid #b45309;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.process-box .process-label {
+			display: inline-block;
+			background: #b45309;
+			color: #0f172a;
+			padding: 0.25rem 0.75rem;
+			border-radius: 0.25rem;
+			font-size: 0.8rem;
+			font-weight: 600;
+			margin-bottom: 0.5rem;
+		}
+
+		/* Kill criteria */
+		.kill-box {
+			background: #292524;
+			border-left: 4px solid #b45309;
+			padding: 1.5rem;
+			margin: 1.5rem 0;
+			border-radius: 0.5rem;
+		}
+		.kill-box h4 { color: #fcd34d; }
+		.kill-box p { color: #fed7aa; }
+
+		/* Code blocks */
+		pre {
+			background: #111827;
+			border: 1px solid #374151;
+			padding: 1.5rem;
+			border-radius: 0.5rem;
+			overflow-x: auto;
+			margin: 1.5rem 0;
+		}
+		pre code {
+			background: none;
+			padding: 0;
+			color: #a78bfa;
+			font-size: 0.85rem;
+		}
+
+		/* CTA */
+		.cta-button {
+			display: inline-block;
+			background: #b45309;
+			color: #0f172a;
+			padding: 1rem 2rem;
+			border-radius: 0.5rem;
+			text-decoration: none;
+			font-weight: 600;
+			margin-top: 1.5rem;
+			transition: background 0.2s;
+		}
+		.cta-button:hover { background: #d97706; }
+
+		/* Responsive */
+		@media (max-width: 1024px) {
+			nav { width: 200px; padding: 1.5rem; }
+			main { margin-left: 200px; padding: 2rem; }
+		}
+		@media (max-width: 768px) {
+			.container { flex-direction: column; }
+			nav {
+				width: 100%;
+				height: auto;
+				position: relative;
+				border-right: none;
+				border-bottom: 1px solid #374151;
+				padding: 1rem;
+			}
+			nav h2 { margin-bottom: 0.5rem; }
+			nav ul { display: flex; flex-wrap: wrap; gap: 1rem; }
+			nav li { margin: 0; }
+			nav a { padding: 0.25rem 0.5rem; }
+			main { margin-left: 0; padding: 2rem 1.5rem; }
+			h1 { font-size: 2rem; }
+			h2 { font-size: 1.5rem; }
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- Sidebar Navigation -->
+		<nav id="sidebar">
+			<h2>Real Estate</h2>
+			<ul>
+				<li><a href="#context" class="nav-link">Industry Context</a></li>
+				<li><a href="#processes" class="nav-link">Process Taxonomy</a></li>
+				<li><a href="#map" class="nav-link">60/30/10 Map</a></li>
+				<li><a href="#kill" class="nav-link">Risk Kill Criteria</a></li>
+				<li><a href="#architecture" class="nav-link">ICM Architecture</a></li>
+				<li><a href="#roadmap" class="nav-link">Getting Started</a></li>
+			</ul>
+		</nav>
+
+		<!-- Main Content -->
+		<main>
+			<h1>Real Estate Domain Pack</h1>
+			<p style="color: #9ca3af; font-style: italic; margin-bottom: 3rem;">A deal-flow-first coaching pack for brokers, asset managers, and property firms. Build AI workflows that compress deal cycles, reduce manual conveyancing, and unlock opportunity sourcing at scale.</p>
+
+			<!-- Section 1: Industry Context -->
+			<section id="context">
+				<h2>Industry Context: Why Real Estate Needs This Now</h2>
+				<p>Real estate is paralysed by manual processes. Best deals are off-market; sourcing them requires scanning 5+ data sources manually. Lease abstractions take weeks. Valuations are slow. Conveyancing is bottleneck. Yet data is pristine—transactions, leases, ownership records are all structured. AI should be native here.</p>
+
+				<h3>The Operational Reality</h3>
+				<p>A mid-market commercial real estate firm manages 500+ leases and completes 50–100 transactions per year. Typical workflow time allocation:</p>
+				<ul>
+					<li>Lease abstraction & term extraction: 400 hours/year (20 hours × 20 leases)</li>
+					<li>Tenant screening & verification: 250 hours/year (5 days × 50 new lettings)</li>
+					<li>Market comp analysis & valuation support: 300 hours/year (6 hours × 50 valuations)</li>
+					<li>Contract review & clause flagging: 200 hours/year (4 hours × 50 deals)</li>
+					<li>Lead generation & opportunity sourcing: 500 hours/year (10 hours/week manual scanning)</li>
+				</ul>
+				<p>Total: 1650 hours/year = 0.8 FTE of paralegal/analyst time. At £25/hour (paralegal cost), that's £41k/year in manual labour.</p>
+
+				<h3>The Regulatory Backdrop</h3>
+				<p><strong>RICS Standards:</strong> Valuations require professional judgment + surveyor sign-off. AI can support but not replace. Audit trail required.</p>
+				<p><strong>AML/KYC:</strong> Every transaction requires beneficial ownership verification + sanctions screening. Mandatory human review. Criminal liability for non-compliance.</p>
+				<p><strong>Conveyancing Standards (Law Society):</strong> Solicitor must review all contracts before exchange. AI can summarise, but not replace review.</p>
+				<p><strong>GDPR:</strong> Buyer/seller data is PII. No external APIs without DPA. Data residency concerns.</p>
+
+				<h3>The Data Advantage</h3>
+				<p>Real estate data is uniquely structured:</p>
+				<ul>
+					<li><strong>Land Registry:</strong> Property ownership, transactions, charges (weekly feeds available)</li>
+					<li><strong>Leases:</strong> Standardised templates; key terms are extractable (rent, term, escalation, break)</li>
+					<li><strong>Valuations:</strong> Comps are abundant; price/sqft easily calculated</li>
+					<li><strong>Company data:</strong> Tenant financials from Companies House (structured)</li>
+					<li><strong>Compliance data:</strong> PEP/sanctions lists are standardised APIs</li>
+				</ul>
+				<p>Unlike healthcare (fragmented EHRs) or finance (legacy systems), real estate data is clean, standardised, and plentiful.</p>
+
+				<h3>The Opportunity</h3>
+				<p>Deploy 3–5 AI workflows (lease abstraction, tenant screening, valuation support, contract review, lead generation) in 12–16 weeks for £80k–£150k, with 6–month payback and ongoing ROI 250%+/year.</p>
+			</section>
+
+			<!-- Section 2: Process Taxonomy -->
+			<section id="processes">
+				<h2>Real Estate Process Taxonomy (31 Processes)</h2>
+				<p>This taxonomy organises real estate workflows across acquisition, sales & marketing, lettings, commercial analysis, facilities, finance, compliance, and relationships. Each row shows pain level and AI potential.</p>
+
+				<h3>Property Acquisition & Due Diligence (6 processes)</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>Pain Level</th>
+							<th>AI Potential</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Lead Generation & Opportunity Sourcing</strong></td>
+							<td>Very High</td>
+							<td>High</td>
+							<td>AI aggregates from multiple data sources; alerts agents</td>
+						</tr>
+						<tr>
+							<td><strong>Property Inspection & Condition Assessment</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Computer vision can analyse photos for defects</td>
+						</tr>
+						<tr>
+							<td><strong>Title & Ownership Verification</strong></td>
+							<td>High</td>
+							<td>High</td>
+							<td>RAG agent extracts from Land Registry docs</td>
+						</tr>
+						<tr>
+							<td><strong>Financial Due Diligence</strong></td>
+							<td>Very High</td>
+							<td>Very High</td>
+							<td>PEP screening, sanctions checks automatable</td>
+						</tr>
+						<tr>
+							<td><strong>Environmental & Legal Review</strong></td>
+							<td>High</td>
+							<td>Medium</td>
+							<td>Document classification; expert interpretation needed</td>
+						</tr>
+						<tr>
+							<td><strong>Market Comp Analysis & Valuation</strong></td>
+							<td>Very High</td>
+							<td>Very High</td>
+							<td>Automated valuation models (AVMs) proven</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>Sales & Marketing (4 processes)</h3>
+				<p>Property listing & copywriting, buyer lead scoring, marketing campaign optimisation, open house coordination—all high-impact on deal velocity.</p>
+
+				<h3>Lettings & Tenant Management (5 processes)</h3>
+				<p>Tenant application screening, lease drafting, rent arrears tracking, maintenance request management, tenant communication—all critical to portfolio returns.</p>
+
+				<h3>Commercial Due Diligence (5 processes)</h3>
+				<p>Lease abstraction & analysis, tenant covenant assessment, market rent benchmarking, planning/zoning compliance, development feasibility.</p>
+
+				<h3>Property & Facilities Management (4 processes)</h3>
+				<p>Preventive maintenance, tenant request triage, energy optimisation, compliance inspections.</p>
+
+				<h3>Finance & Accounting (4 processes)</h3>
+				<p>Rent collection & billing, expense tracking, financial reporting, budget planning.</p>
+			</section>
+
+			<!-- Section 3: 60/30/10 Map -->
+			<section id="map">
+				<h2>60/30/10 Map for Real Estate Processes</h2>
+				<p>This table shows how real estate workflows break down between transactional data, rules-based logic, and AI-assisted analysis.</p>
+
+				<table>
+					<thead>
+						<tr>
+							<th>Process</th>
+							<th>AI Fit</th>
+							<th>Rationale</th>
+							<th>Final Authority</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Property Data & Title Records</strong></td>
+							<td>60%</td>
+							<td>Transactional. System of record. Land Registry has final truth</td>
+							<td>Land Registry</td>
+						</tr>
+						<tr>
+							<td><strong>AML/KYC Screening</strong></td>
+							<td>30%</td>
+							<td>Rules + data. Check sanctions lists, flag PEPs. Compliance officer reviews</td>
+							<td>Compliance officer</td>
+						</tr>
+						<tr>
+							<td><strong>Lease Abstraction</strong></td>
+							<td>30%</td>
+							<td>RAG extracts terms from lease PDF. Solicitor reviews + confirms</td>
+							<td>Solicitor</td>
+						</tr>
+						<tr>
+							<td><strong>Tenant Scoring</strong></td>
+							<td>30%</td>
+							<td>Credit check + income verification + references. Manager approves/denies</td>
+							<td>Letting manager</td>
+						</tr>
+						<tr>
+							<td><strong>Market Valuation (AVM)</strong></td>
+							<td>30%</td>
+							<td>ML model generates indicative value. Surveyor signs off formal valuation</td>
+							<td>Surveyor</td>
+						</tr>
+						<tr>
+							<td><strong>Contract Review & Clause Flagging</strong></td>
+							<td>30%</td>
+							<td>LLM extracts key terms + flags non-standard. Solicitor reviews in detail</td>
+							<td>Solicitor</td>
+						</tr>
+						<tr>
+							<td><strong>Lead Opportunity Scoring</strong></td>
+							<td>30%</td>
+							<td>Classify opportunity type (estate, development, distressed). Agent decides outreach</td>
+							<td>Agent</td>
+						</tr>
+						<tr>
+							<td><strong>Property Listing Copy</strong></td>
+							<td>10%</td>
+							<td>LLM generates description + highlights. Agent reviews + posts</td>
+							<td>Agent</td>
+						</tr>
+						<tr>
+							<td><strong>Maintenance Request Triage</strong></td>
+							<td>30%</td>
+							<td>Classify urgent vs. routine. Route to appropriate contractor</td>
+							<td>Facilities manager</td>
+						</tr>
+						<tr>
+							<td><strong>Development Feasibility Analysis</strong></td>
+							<td>30%</td>
+							<td>Structured model estimates capex, costs, IRR. Developer interprets results</td>
+							<td>Developer</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h3>How to Read This Map</h3>
+				<p><strong>60% processes:</strong> Transactional data only. Land Registry, legal deeds, payment records. No AI.</p>
+				<p><strong>30% processes:</strong> Rules + data extraction. AI assists with analysis. Always human-gated (solicitor, surveyor, manager signs off).</p>
+				<p><strong>10% processes:</strong> LLM draft from data. Always requires human review before client sees.</p>
+				<p><strong>Key rule:</strong> Relationship-driven industries (real estate) rely on surveyor/solicitor sign-off. AI is tool, not replacement.</p>
+			</section>
+
+			<!-- Section 4: Kill Criteria -->
+			<section id="kill">
+				<h2>AI Risk Kill Criteria for Real Estate</h2>
+				<p>These are hard stops. If your workflow hits any of these, AI adds risk without benefit—remove from scope or accept consciously.</p>
+
+				<div class="kill-box">
+					<h4>1. When Relationship is Entire Value Proposition</h4>
+					<p><strong>Rule:</strong> Never automate client-matching if your edge is "I know your clients personally."</p>
+					<p><strong>Consequence:</strong> AI disintermediates relationship → clients switch brokers → business destroyed.</p>
+					<p><strong>What to do:</strong> Use AI for back-office (contract review, comps analysis). Keep client-facing relationships human.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>2. When Title Data is Fragmented Across Jurisdictions</h4>
+					<p><strong>Rule:</strong> Never build global real estate AI before unifying title data across all jurisdictions.</p>
+					<p><strong>Consequence:</strong> AI outputs are inconsistent/wrong because data model doesn't account for local variations.</p>
+					<p><strong>What to do:</strong> Start with single jurisdiction (UK Land Registry standard). Expand once proven.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>3. When Portfolio is Too Small for ROI</h4>
+					<p><strong>Rule:</strong> Don't deploy lease abstraction AI if you process <50 leases/year. Manual is cheaper.</p>
+					<p><strong>Consequence:</strong> Fixed cost of AI (£40k–£60k) exceeds savings (£3k–£5k for 50 leases).</p>
+					<p><strong>What to do:</strong> Scale business to 200+ leases/year. Then ROI is clear (£40k cost → £40k+ savings annually).</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>4. When Regulatory Approval is Discretionary</h4>
+					<p><strong>Rule:</strong> Don't build AI to predict planning approval if local planning officer has full authority (no written rules).</p>
+					<p><strong>Consequence:</strong> Model trained on 2023 approvals fails in 2024 when new planning officer changes criteria.</p>
+					<p><strong>What to do:</strong> Invest in relationship with planning officer. Don't try to automate relationship.</p>
+				</div>
+
+				<div class="kill-box">
+					<h4>5. When Using PII in External APIs</h4>
+					<p><strong>Rule:</strong> Never send buyer/seller names, addresses, or financial data to external AI vendors without DPA + legal review.</p>
+					<p><strong>Regulation:</strong> GDPR (data processor liability).</p>
+					<p><strong>Consequence:</strong> Vendor breach → your liability + customer claims → fines.</p>
+					<p><strong>What to do:</strong> Anonymise data before sending to vendor, or use on-premise AI.</p>
+				</div>
+
+				<h3>How to Use This Checklist</h3>
+				<p>Before deploying AI in real estate:</p>
+				<ul>
+					<li>Is relationship the core value? → Don't automate client interaction.</li>
+					<li>Is title data fragmented across jurisdictions? → Unify data first.</li>
+					<li>Is portfolio too small? → Scale business first.</li>
+					<li>Is regulatory approval discretionary? → Build relationships, not models.</li>
+					<li>Am I sending PII to vendors? → Get DPA + legal review, or anonymise.</li>
+				</ul>
+				<p>If none hit, you have a green light. Get surveyor/solicitor input on workflows.</p>
+			</section>
+
+			<!-- Section 5: ICM Architecture -->
+			<section id="architecture">
+				<h2>ICM Architecture for Real Estate</h2>
+				<p>Here's how to build a proper staged pipeline for your highest-value use case: <strong>lease abstraction & automated term extraction.</strong> This architecture scales to other due diligence workflows.</p>
+
+				<h3>The Pipeline: 4 Stages</h3>
+				<p>A property fund manages 500 leases. Today, lease abstraction takes 20 hours per lease (paralegal reading, manual notes). With this pipeline, it takes 1 hour (AI extracts terms, solicitor reviews accuracy).</p>
+
+				<div class="process-box">
+					<div class="process-label">Stage 0: Ingest</div>
+					<h4>Load and Validate Lease Document</h4>
+					<p><strong>What goes in:</strong></p>
+					<ul>
+						<li>Lease PDF (from deal folder or document management system)</li>
+						<li>Property metadata (property ID, address, sector: retail/office/industrial)</li>
+						<li>Expected lease structure (start/end date range, rent range)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Convert PDF to text (OCR if scanned)</li>
+						<li>Check file integrity (readable, >10 pages, contains lease language)</li>
+						<li>Identify property in system (avoid duplicate records)</li>
+						<li>Flag if lease is unusual format (non-standard template)</li>
+					</ul>
+					<p><strong>Output:</strong> Cleaned text. Ready for extraction.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 1: Enrich</div>
+					<h4>Extract Structural Data</h4>
+					<p><strong>What gets extracted:</strong></p>
+					<ul>
+						<li>Parties (landlord name, tenant name)</li>
+						<li>Premises (property description, square footage)</li>
+						<li>Term (commencement date, expiry date, term length)</li>
+						<li>Rent (base rent, review mechanism, escalation)</li>
+						<li>Break clauses (dates, conditions)</li>
+						<li>Options (renewal, extension, termination)</li>
+						<li>Restrictions (use clause, assignment restrictions)</li>
+					</ul>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>RAG agent searches lease text for key term patterns</li>
+						<li>Extract dates, amounts, conditions</li>
+						<li>Flag anomalies (unusual escalation, missing break clauses)</li>
+						<li>Return as structured JSON</li>
+					</ul>
+					<p><strong>Output:</strong> JSON with all extracted terms. Ready for solicitor review.</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 2: Structure</div>
+					<h4>Validate Extraction Quality</h4>
+					<p><strong>What happens:</strong></p>
+					<ul>
+						<li>Cross-check dates (end date > start date?)</li>
+						<li>Cross-check amounts (rent numeric? escalation reasonable?)</li>
+						<li>Check for missing critical fields (if start date missing, flag)</li>
+						<li>Compare against lease template (is this lease missing standard clauses?)</li>
+					</ul>
+					<p><strong>Output:</strong> Validated JSON + list of flags (missing data, anomalies).</p>
+				</div>
+
+				<div class="process-box">
+					<div class="process-label">Stage 3: Solicitor Review & Sign-Off</div>
+					<h4>Human Verification and Approval</h4>
+					<p><strong>Who reviews:</strong> Solicitor or senior paralegal.</p>
+					<p><strong>What they do:</strong></p>
+					<ul>
+						<li>Read through extracted terms (should take 5–10 min vs. 30 min manual extraction)</li>
+						<li>Verify accuracy against source lease</li>
+						<li>Note any missing terms or non-standard clauses</li>
+						<li>Approve for entry into lease register</li>
+					</ul>
+					<p><strong>Audit trail:</strong> Log who reviewed, when, any corrections made, who approved.</p>
+					<p><strong>Output:</strong> Verified lease data entered into system. Ready for portfolio analysis.</p>
+				</div>
+
+				<h3>Folder Structure</h3>
+				<pre><code>lease-agent/
+├─ CLAUDE.md
+├─ stages/
+│  ├─ 00_ingest/
+│  │  ├─ README.md
+│  │  └─ ingest.py
+│  ├─ 01_extract/
+│  │  ├─ README.md
+│  │  └─ extract.py
+│  ├─ 02_validate/
+│  │  ├─ README.md
+│  │  └─ validate.py
+│  └─ 03_solicitor/
+│     ├─ README.md
+│     └─ solicitor_gate.py
+├─ ref/
+│  ├─ lease_template.md
+│  ├─ extraction_schema.md
+│  ├─ rics_standards.md
+│  └─ common_anomalies.md
+├─ demo/
+│  ├─ demo_input.pdf (sample lease)
+│  └─ demo_output.json
+├─ runs/
+│  └─ (audit trail, auto-generated)
+└─ agent.py</code></pre>
+
+				<h3>Success Metrics</h3>
+				<ul>
+					<li>Extraction accuracy: 95%+ of key terms extracted correctly</li>
+					<li>Solicitor efficiency: 5–10 min review (vs. 30 min manual extraction)</li>
+					<li>Anomaly detection: 80%+ of unusual leases flagged for human attention</li>
+					<li>Time freed: 20 hours per lease × 500 leases = 10,000 hours = 5 FTE paralegal time freed</li>
+					<li>ROI: 5 FTE @ £25/hr = £250k/year. Cost £80k, payback 4 months.</li>
+				</ul>
+			</section>
+
+			<!-- Section 6: Getting Started -->
+			<section id="roadmap">
+				<h2>Getting Started: 2-Week Implementation</h2>
+				<p>You've purchased the domain pack. Here's how to go live in 14 days.</p>
+
+				<h3>Week 1: Foundation</h3>
+				<h4>Monday: Map Your Real Estate Workflows</h4>
+				<ul>
+					<li>Take the 31-process taxonomy from the pack.</li>
+					<li>Add 5–10 workflows unique to your firm (fund accounting, co-investment rules).</li>
+					<li>Mark each as 60/30/10.</li>
+					<li>Identify top 3 candidates for AI (highest time cost, lowest risk).</li>
+				</ul>
+
+				<h4>Tuesday-Wednesday: Gather Sample Data</h4>
+				<ul>
+					<li>Collect 5 sample leases (different types: retail, office, industrial).</li>
+					<li>Export tenant master file (if managing lettings).</li>
+					<li>Export 2–3 sample purchase contracts.</li>
+					<li>Document data schema: what fields exist, what are the pain points?</li>
+				</ul>
+
+				<h4>Thursday: Solicitor & Compliance Review</h4>
+				<ul>
+					<li>Walk through 60/30/10 map with solicitor (if conveyancing is in scope).</li>
+					<li>Get sign-off on lease abstraction as MVP.</li>
+					<li>Discuss audit trail requirements (RICS, AML compliance).</li>
+					<li>Agree on approval workflow (solicitor sign-off required).</li>
+				</ul>
+
+				<h4>Friday: Demo Run</h4>
+				<ul>
+					<li>Run ingest stage on 1 sample lease.</li>
+					<li>Run extraction stage (AI extracts key terms).</li>
+					<li>Review output with solicitor. How accurate? How much time saved?</li>
+					<li>Test solicitor review gate (Stage 3).</li>
+				</ul>
+
+				<h3>Week 2: Validation and Launch</h3>
+				<h4>Monday: Extract on Sample Leases</h4>
+				<ul>
+					<li>Run extraction on all 5 sample leases.</li>
+					<li>Compare AI output to manual extraction (measure accuracy).</li>
+					<li>If accuracy <90%: refine extraction rules, retrain.</li>
+					<li>If accuracy >90%: ready to move forward.</li>
+				</ul>
+
+				<h4>Tuesday: Solicitor Validation</h4>
+				<ul>
+					<li>Solicitor reviews all 5 AI-extracted leases.</li>
+					<li>Marks corrections needed (missing terms, inaccuracies).</li>
+					<li>Measures time: how long to review vs. manual extraction?</li>
+					<li>Iterates on extraction logic if patterns emerge.</li>
+				</ul>
+
+				<h4>Wednesday: Integration & Workflow</h4>
+				<ul>
+					<li>Integrate with document management system (auto-pickup new leases).</li>
+					<li>Set up solicitor queue (new extractions awaiting review).</li>
+					<li>Train solicitor on approval workflow (tick box, submit to register).</li>
+					<li>Test end-to-end (lease → extraction → review → register).</li>
+				</ul>
+
+				<h4>Thursday-Friday: Soft Launch</h4>
+				<ul>
+					<li>Process 10–20 real leases (from deal pipeline or existing portfolio).</li>
+					<li>Solicitor reviews and approves.</li>
+					<li>Measure: extraction accuracy, solicitor time, any issues.</li>
+					<li>Iterate based on real-world results.</li>
+					<li>By Friday: ready for full rollout.</li>
+				</ul>
+
+				<h3>Success Criteria</h3>
+				<p>You've succeeded if:</p>
+				<ul>
+					<li><strong>Extraction accuracy:</strong> 95%+ of key terms correct (verified by solicitor)</li>
+					<li><strong>Time savings:</strong> 20 hours per lease → 1 hour (95% reduction)</li>
+					<li><strong>Solicitor satisfaction:</strong> Prefers AI-assisted review to manual extraction</li>
+					<li><strong>Zero errors:</strong> No leases approved with missing/incorrect critical terms</li>
+					<li><strong>Scaling:</strong> By week 4, all new leases processed via pipeline</li>
+				</ul>
+
+				<h3>Next Steps After Launch</h3>
+				<p>Once lease extraction is live:</p>
+				<ul>
+					<li><strong>Week 3-4:</strong> Process backlog of 100+ leases. Build historical database.</li>
+					<li><strong>Month 2:</strong> Add second workflow (tenant screening or AVM valuations).</li>
+					<li><strong>Month 3:</strong> Add third workflow (contract review or lead generation).</li>
+					<li><strong>Month 6:</strong> Full due diligence suite live. Document time savings + deal quality improvements.</li>
+				</ul>
+
+				<a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="cta-button">← Back to Dashboard</a>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- Navigation Script -->
+	<script>
+		const navLinks = document.querySelectorAll('.nav-link');
+		window.addEventListener('scroll', () => {
+			let current = '';
+			const sections = document.querySelectorAll('section');
+			sections.forEach(section => {
+				const sectionTop = section.offsetTop;
+				if (pageYOffset >= sectionTop - 100) {
+					current = section.getAttribute('id');
+				}
+			});
+			navLinks.forEach(link => {
+				link.classList.remove('active');
+				if (link.getAttribute('href') === `#${current}`) {
+					link.classList.add('active');
+				}
+			});
+		});
+	</script>
+</body>
+</html>

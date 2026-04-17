@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Adapters | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);padding:2rem;border-bottom:1px solid #1e293b}
+  .header-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .back-link{color:#64748b;text-decoration:none;font-size:.85rem;transition:color .2s}
+  .back-link:hover{color:#94a3b8}
+  .header h1{font-size:2rem;font-weight:700;color:#f1f5f9}
+  .header p{color:#94a3b8;margin-top:.5rem;font-size:1rem}
+  .badge{display:inline-block;border-radius:99px;padding:.2rem .75rem;font-size:.75rem;font-weight:600;margin-top:.75rem}
+  .container{max-width:1000px;margin:0 auto;padding:2rem}
+  .section-title{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:#64748b;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid #1e293b}
+  .concept-box{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+  .concept-box h3{font-size:.95rem;font-weight:600;color:#f1f5f9;margin-bottom:.75rem}
+  .concept-box p{font-size:.82rem;color:#94a3b8;line-height:1.6;margin-bottom:.5rem}
+  .flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1rem 0;padding:.75rem 1rem;background:#0f172a;border-radius:8px}
+  .flow-step{font-size:.75rem;font-weight:600;padding:.3rem .65rem;border-radius:6px}
+  .flow-arrow{color:#475569;font-size:.9rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden;transition:all .2s}
+  .card:hover{border-color:#4a5568;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .card-header{padding:1.25rem 1.5rem;border-bottom:1px solid #0f172a}
+  .card-type{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+  .card h3{font-size:1rem;font-weight:700;color:#f1f5f9;margin-bottom:.35rem}
+  .card p{font-size:.8rem;color:#94a3b8;line-height:1.6}
+  .card-body{padding:1.25rem 1.5rem}
+  .section-list{list-style:none;margin-bottom:1rem}
+  .section-list li{font-size:.78rem;color:#94a3b8;padding:.3rem 0;border-bottom:1px solid #0f172a22;display:flex;align-items:flex-start;gap:.5rem}
+  .section-list li::before{content:"◦";color:#64748b;flex-shrink:0}
+  .demo-badge{display:inline-block;background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44;border-radius:4px;font-size:.68rem;font-weight:700;padding:.15rem .5rem;margin-left:.5rem}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;text-decoration:none;border-radius:6px;padding:.45rem .9rem;transition:all .2s;border:1px solid transparent}
+  .btn-primary{background:#7c3aed;color:#fff;border-color:#7c3aed}
+  .btn-primary:hover{background:#6d28d9}
+  .btn-secondary{background:transparent;color:#94a3b8;border-color:#334155}
+  .btn-secondary:hover{border-color:#64748b;color:#e2e8f0}
+  .how-to{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:1.25rem}
+  .step{display:flex;gap:.75rem;margin-bottom:.75rem;align-items:flex-start}
+  .step:last-child{margin-bottom:0}
+  .step-num{width:22px;height:22px;border-radius:50%;background:#7c3aed22;color:#a78bfa;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.05rem}
+  .step-text{font-size:.8rem;color:#94a3b8;line-height:1.5}
+  .step-text strong{color:#e2e8f0}
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="header-nav">
+      <a href="../COACHING_PORTFOLIO_DASHBOARD.html" class="back-link">← Dashboard</a>
+      <span style="color:#334155">/</span>
+      <span style="color:#64748b;font-size:.85rem">07-adapters</span>
+    </div>
+    <h1>Client Adapters</h1>
+    <p>Client-specific customisation layers — modify delivery without touching canonical course content</p>
+    <span class="badge" style="background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed44">1 Template · 1 Demo Adapter · 1 Product (Retail Audit)</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="concept-box">
+    <h3>What is an Adapter?</h3>
+    <p>Canonical courses live in 04-coaching-assets/. Adapters sit on top — they remap vocabulary, add client-specific examples, apply regulatory overlays, and customise assessment. The canonical content never changes.</p>
+    <div class="flow">
+      <span class="flow-step" style="background:#1e293b;color:#94a3b8">Canonical Course</span>
+      <span class="flow-arrow">+</span>
+      <span class="flow-step" style="background:#7c3aed22;color:#a78bfa">Adapter Layer</span>
+      <span class="flow-arrow">=</span>
+      <span class="flow-step" style="background:#10b98122;color:#34d399">Client Delivery</span>
+    </div>
+    <p style="font-size:.75rem;color:#64748b">Adapter fields: vocabulary overrides, regulatory overlay, custom examples, kill criteria, assessment mods, delivery format, success metrics.</p>
+  </div>
+
+  <p class="section-title">Available Adapters</p>
+  <div class="cards">
+
+    <div class="card" style="border-top:3px solid #7c3aed">
+      <div class="card-header">
+        <div class="card-type" style="color:#a78bfa">TEMPLATE</div>
+        <h3>Adapter Template</h3>
+        <p>Blank adapter. 9 sections to complete. Use this when onboarding any new client engagement.</p>
+      </div>
+      <div class="card-body">
+        <ul class="section-list">
+          <li>Client Context (org size, sector, maturity)</li>
+          <li>Courses Included (which of 4 courses apply)</li>
+          <li>Vocabulary Overrides (map canonical terms to client language)</li>
+          <li>Regulatory Overlay (sector-specific rules)</li>
+          <li>Process Examples (replace generic with client's own processes)</li>
+          <li>Kill Criteria (what this client's agent must never do)</li>
+          <li>Assessment Modifications (custom scoring thresholds)</li>
+          <li>Delivery Format (in-person / remote / hybrid)</li>
+          <li>Success Metrics (measurable outcomes, 6-week targets)</li>
+        </ul>
+        <div style="display:flex;gap:.5rem">
+          <span style="font-size:.75rem;color:#64748b;align-self:center">📄 ADAPTER_TEMPLATE.md</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #f59e0b">
+      <div class="card-header">
+        <div class="card-type" style="color:#fbbf24">DEMO ADAPTER <span class="demo-badge">DEMO</span></div>
+        <h3>Investment Management Firm</h3>
+        <p>Fully worked demo adapter for a large asset manager. NAV reporting automation case. Use in pitch presentations as a worked example.</p>
+      </div>
+      <div class="card-body">
+        <ul class="section-list">
+          <li>Industry: Investment Management (FS)</li>
+          <li>Regulatory: FCA/SMCR overlay applied</li>
+          <li>Use Case: NAV reporting 10h manual → 4h AI-assisted</li>
+          <li>Kill Criteria: No live data, 2-person verify on outputs</li>
+          <li>Delivery: 6-week, hybrid</li>
+          <li>Engagement Value: £18.5k</li>
+        </ul>
+        <div style="display:flex;gap:.5rem">
+          <span style="font-size:.75rem;color:#64748b;align-self:center">📄 adapter_schroders_example.md</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #10b981">
+      <div class="card-header">
+        <div class="card-type" style="color:#34d399">PRODUCT — RETAIL INVOICE AUTOMATION</div>
+        <h3>Retail Audit Client</h3>
+        <p>Production-ready invoice processing system. 4-stage pipeline. Google Drive + Sheets. Customizable per retail client. Demo tested ✓</p>
+      </div>
+      <div class="card-body">
+        <ul class="section-list">
+          <li>Industry: Retail (sandwich shop, restaurant, cafe, grocery)</li>
+          <li>Pipeline: Ingest → Enrich → Score → Report</li>
+          <li>Integrations: Google Drive, Google Sheets</li>
+          <li>Pricing: £8k handover + £800/mo retainer</li>
+          <li>Customization: 2-3 hours per new client (edit JSON/YAML only)</li>
+          <li>Demo: Tested on 2 sample invoices, 6 items extracted, 0 errors</li>
+          <li>Docs: README, Setup Guide, Onboarding, Product Catalog, Support SLA</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">
+          <span style="font-size:.75rem;color:#64748b">📁 RETAIL_AUDIT_CLIENT/</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #f59e0b">
+      <div class="card-header">
+        <div class="card-type" style="color:#fbbf24">CLIENT PROPOSAL</div>
+        <h3>Sandwich Shop — Invoice Audit Proposal</h3>
+        <p>Full consulting proposal for sandwich shop client. 6-week timeline, £24.4k handover, ROI 300%+ Year 1.</p>
+      </div>
+      <div class="card-body">
+        <ul class="section-list">
+          <li>4-stage pipeline architecture (detailed breakdown)</li>
+          <li>Effort estimate: 61 days over 6 weeks</li>
+          <li>Year 1 total: £33,200 (handover + retainer)</li>
+          <li>Success criteria: 99%+ accuracy, zero duplicates</li>
+          <li>Delivery package: full spec documented</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">
+          <span style="font-size:.75rem;color:#64748b">📄 sandwich_shop_invoice_audit.md</span>
+          <span style="font-size:.75rem;color:#64748b">📄 sandwich_shop_build_architecture.md</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="section-title">How to Create a New Adapter</p>
+  <div class="how-to">
+    <div class="step">
+      <span class="step-num">1</span>
+      <span class="step-text"><strong>Copy ADAPTER_TEMPLATE.md</strong> → rename to <code>adapter_[clientname].md</code></span>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <span class="step-text"><strong>Fill Section 1 (Client Context)</strong> — sector, size, AI maturity score, primary sponsor</span>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <span class="step-text"><strong>Select courses</strong> (Section 2) — choose 1–4 of 4 courses. Document why each included or excluded.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <span class="step-text"><strong>Map vocabulary</strong> (Section 3) — replace "process" with their internal term, "agent" with approved terminology, etc.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">5</span>
+      <span class="step-text"><strong>Define kill criteria</strong> (Section 6) — non-negotiable constraints specific to this client. Get sign-off before delivery starts.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">6</span>
+      <span class="step-text"><strong>Set success metrics</strong> (Section 9) — measurable, time-bound. Shared with client at kickoff.</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

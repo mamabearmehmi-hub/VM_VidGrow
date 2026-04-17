@@ -1,0 +1,1392 @@
+<!--
+name: AI Strategy for Leaders (CEO/Board)
+type: lesson
+version: 1.0
+status: promoted
+audience: [CEO]
+industry: [all]
+level: [beginner, intermediate]
+provenance: created/2026-04-17
+owner: V
+layer: 04-coaching-assets
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 1: AI Strategy for Leaders | Process Pro AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0d1117;
+            --bg-surface: #161b22;
+            --bg-hover: #21262d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-emerald: #10b981;
+            --accent-light: #6ee7b7;
+            --border-color: #30363d;
+            --success: #3fb950;
+            --warning: #d29922;
+            --error: #f85149;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .progress-indicator {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 150px;
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-emerald), var(--accent-light));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .course-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent-emerald);
+            color: var(--accent-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .course-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .course-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-value {
+            font-size: 1.25rem;
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        .core-message {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 4px solid var(--accent-emerald);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2.5rem;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        /* Module Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .module-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-emerald), var(--accent-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover {
+            border-color: var(--accent-emerald);
+            background: var(--bg-hover);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-light));
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .module-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .module-level {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .module-analogy {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid var(--accent-emerald);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--accent-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .module-points {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .module-points li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .module-points li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-emerald);
+            font-weight: 700;
+        }
+
+        .module-time {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .module-time::before {
+            content: '⏱';
+            font-size: 1rem;
+        }
+
+        /* Module 5: Timeline */
+        .timeline-container {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .timeline-marker {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--accent-emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            font-size: 0.85rem;
+        }
+
+        .timeline-content {
+            padding-top: 0.25rem;
+        }
+
+        .timeline-period {
+            font-weight: 600;
+            color: var(--accent-emerald);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Key Takeaway */
+        .key-takeaway {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+            border: 1px solid var(--accent-emerald);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .key-takeaway-title {
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-takeaway-text {
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Module 4: Grid Layout */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .question-item {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid var(--accent-emerald);
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .question-number {
+            color: var(--accent-emerald);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        /* Detailed View */
+        .modules-detailed {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .detailed-section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .detailed-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .detailed-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-light));
+            border-radius: 50%;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        .detailed-title-group {
+            flex: 1;
+        }
+
+        .detailed-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .detailed-analogy-text {
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .teaching-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .teaching-content h3 {
+            color: var(--accent-emerald);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .teaching-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .teaching-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .teaching-content li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-highlight {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--error);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--accent-emerald);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 1.5rem 0;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-brand {
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .course-subtitle {
+                font-size: 1rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detailed-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .module-card {
+                padding: 1.5rem;
+            }
+
+            .course-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                gap: 1rem;
+            }
+
+            .detailed-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="../../COACHING_PORTFOLIO_DASHBOARD.html" class="logo">
+                ← Back to Dashboard
+            </a>
+            <div class="nav-right">
+                <div class="progress-indicator">
+                    Course Progress: <strong id="progress-text">0%</strong>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Course Hero -->
+        <div class="course-hero">
+            <div class="course-badge">Course 1 — Executive Track</div>
+            <h1>AI Strategy for Leaders</h1>
+            <p class="course-subtitle">
+                Master the architecture, avoid the pitfalls, and lead your organisation through AI transformation with confidence.
+            </p>
+
+            <div class="course-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Audience</div>
+                    <div class="meta-value">C-Suite & Board</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Level</div>
+                    <div class="meta-value">Beginner → Intermediate</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Duration</div>
+                    <div class="meta-value">~4 hours</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Format</div>
+                    <div class="meta-value">Workshop or Self-Paced</div>
+                </div>
+            </div>
+
+            <div class="core-message">
+                "You don't need to understand the code. You need to understand the architecture decisions that protect your business."
+            </div>
+        </div>
+
+        <!-- Module Grid Preview -->
+        <section>
+            <h2 style="font-size: 1.75rem; margin-bottom: 2rem; color: var(--text-primary);">Course Modules</h2>
+            <div class="modules-grid">
+                <!-- Module 1 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">1</div>
+                    <div class="module-header">
+                        <h3 class="module-title">What AI Actually Is (And Isn't)</h3>
+                        <span class="module-level">Beginner</span>
+                    </div>
+                    <div class="module-analogy">
+                        "AI is a very fast intern with perfect memory but no judgment."
+                    </div>
+                    <ul class="module-points">
+                        <li>AI vs ML vs LLMs (demystified)</li>
+                        <li>What LLMs excel at</li>
+                        <li>What they catastrophically fail at</li>
+                        <li>The hallucination problem</li>
+                    </ul>
+                    <div class="module-time">15 mins</div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">2</div>
+                    <div class="module-header">
+                        <h3 class="module-title">The 60/30/10 Rule</h3>
+                        <span class="module-level">Beginner</span>
+                    </div>
+                    <div class="module-analogy">
+                        "60% foundation, 30% logic, 10% AI. Don't let the interior designer pour the foundation."
+                    </div>
+                    <ul class="module-points">
+                        <li>Why 70% of AI projects fail</li>
+                        <li>Deterministic architecture first</li>
+                        <li>Logic layer design</li>
+                        <li>The £30k mistake pattern</li>
+                    </ul>
+                    <div class="module-time">20 mins</div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">3</div>
+                    <div class="module-header">
+                        <h3 class="module-title">Risk, Compliance & Audit Trails</h3>
+                        <span class="module-level">Intermediate</span>
+                    </div>
+                    <div class="module-analogy">
+                        "Airport security. Different checks at different gates, not everything at the entrance."
+                    </div>
+                    <ul class="module-points">
+                        <li>EU AI Act requirements</li>
+                        <li>FCA Consumer Duty</li>
+                        <li>HIPAA & healthcare implications</li>
+                        <li>Human-in-the-loop architecture</li>
+                    </ul>
+                    <div class="module-time">25 mins</div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">4</div>
+                    <div class="module-header">
+                        <h3 class="module-title">Reading an AI Roadmap</h3>
+                        <span class="module-level">Intermediate</span>
+                    </div>
+                    <div class="module-analogy">
+                        "The red flags that separate vaporware from real delivery."
+                    </div>
+                    <ul class="module-points">
+                        <li>5 critical CEO questions</li>
+                        <li>Vendor evaluation framework</li>
+                        <li>Shadow AI risks</li>
+                        <li>Build vs buy decision tree</li>
+                    </ul>
+                    <div class="module-time">20 mins</div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">5</div>
+                    <div class="module-header">
+                        <h3 class="module-title">Your 12-Month AI Transformation</h3>
+                        <span class="module-level">Intermediate</span>
+                    </div>
+                    <div class="module-analogy">
+                        "Audit → Pilot → Scale → Optimise. Measure every step."
+                    </div>
+                    <ul class="module-points">
+                        <li>Quarterly roadmap breakdown</li>
+                        <li>Quick wins identification</li>
+                        <li>ROI tracking & KPIs</li>
+                        <li>Team upskilling plan</li>
+                    </ul>
+                    <div class="module-time">20 mins</div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card scroll-reveal">
+                    <div class="module-number">6</div>
+                    <div class="module-header">
+                        <h3 class="module-title">Speaking AI to Your Board</h3>
+                        <span class="module-level">Intermediate</span>
+                    </div>
+                    <div class="module-analogy">
+                        "Don't explain the engine. Explain the journey it enables."
+                    </div>
+                    <ul class="module-points">
+                        <li>Risk reduction framing</li>
+                        <li>The 3 sentences that matter</li>
+                        <li>Budget conversations</li>
+                        <li>Board presentation template</li>
+                    </ul>
+                    <div class="module-time">15 mins</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Module Content -->
+        <section class="modules-detailed">
+            <!-- Module 1 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">1</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">What AI Actually Is (And Isn't)</h2>
+                        <p class="detailed-analogy-text">"AI is a very fast intern with perfect memory but no judgment."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>The Three Terms (and Why They Matter)</h3>
+                    <ul>
+                        <li><strong>AI (Artificial Intelligence):</strong> Any system that mimics human reasoning. Very broad umbrella.</li>
+                        <li><strong>ML (Machine Learning):</strong> Systems that improve through data. Chess engines, recommendation systems, fraud detection.</li>
+                        <li><strong>LLM (Large Language Model):</strong> A specific type of AI trained on massive text data. ChatGPT, Claude, Gemini. Pattern recognition on steroids.</li>
+                    </ul>
+
+                    <h3>What LLMs Are Genuinely Good At</h3>
+                    <ul>
+                        <li>Pattern recognition (finding similarities in text, data, workflows)</li>
+                        <li>Text generation (emails, summaries, drafts — fast)</li>
+                        <li>Classification (tagging, routing, categorisation)</li>
+                        <li>Explanation (breaking down complex ideas)</li>
+                        <li>Context recall (remembering what you told it in the conversation)</li>
+                    </ul>
+
+                    <h3>What They're Catastrophically Bad At</h3>
+                    <ul>
+                        <li><strong>Real maths:</strong> 3 + 5 = 9? LLMs hallucinate arithmetic. Use a calculator instead.</li>
+                        <li><strong>Real-time data:</strong> They have a knowledge cutoff. They don't know today's stock price or last week's news unless you feed it to them.</li>
+                        <li><strong>Guaranteed accuracy:</strong> They're probabilistic, not deterministic. They make confident wrong answers.</li>
+                        <li><strong>Privacy-sensitive decisions:</strong> Loan approvals, job interviews, medical diagnoses — these need explainability and human override.</li>
+                        <li><strong>Following strict rules:</strong> Try to make an LLM always refuse certain requests. It will slip up.</li>
+                    </ul>
+
+                    <div class="stat-highlight">
+                        <strong>The Stat That Matters:</strong> GPT-4 hallucinates 3–5% of the time. In healthcare, that's a patient. In finance, that's a regulatory breach. In customer service, that's a refund.
+                    </div>
+
+                    <h3>The Hallucination Problem</h3>
+                    <ul>
+                        <li>LLMs don't "know" when they're making things up. They're just predicting the next word.</li>
+                        <li>They will confidently cite fake studies, invent statistics, and create plausible-sounding nonsense.</li>
+                        <li>This is why you <strong>cannot</strong> use an LLM as your sole source of truth.</li>
+                    </ul>
+
+                    <h3>Why Architecture Saves You From This</h3>
+                    <ul>
+                        <li><strong>Deterministic layers first:</strong> Use your database, rules engine, and logic for the 90% you're certain about.</li>
+                        <li><strong>LLM as a narrow tool:</strong> Feed the LLM exactly what it needs to answer one specific question. No creativity. No hallucination room.</li>
+                        <li><strong>Fact-check after:</strong> Always validate AI outputs against your source of truth before showing them to a user or a regulator.</li>
+                    </ul>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You can explain to your board the difference between AI hype and real AI capability. You know what LLMs are good for (and when not to use them). You understand why architecture, not AI, is your moat.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">2</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">The 60/30/10 Rule</h2>
+                        <p class="detailed-analogy-text">"Building a house. 60% is foundation and structure (code). 30% is plumbing and electrics (logic). 10% is interior design (AI). You don't let the interior designer pour the foundation."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>Why Most AI Projects Fail</h3>
+                    <ul>
+                        <li>Founders and CTOs make the AI the architecture, not a component.</li>
+                        <li>They ask: "What can an LLM do?" instead of "What problem are we solving?"</li>
+                        <li>They wrap a prompt in a UI and ship it.</li>
+                        <li>Users ask for a guarantee. The system hallucinates. Project dies.</li>
+                    </ul>
+
+                    <div class="stat-highlight">
+                        <strong>The Pattern:</strong> £30,000 invested, 3 months of development, system deployed, first user complains about wrong answer, project shelved. This is 70% of AI implementations.
+                    </div>
+
+                    <h3>The Correct Model: 60/30/10</h3>
+
+                    <p style="margin-top: 1.5rem;"><strong style="color: var(--accent-emerald); font-size: 1.1rem;">60% — Deterministic Layer (Code & Data)</strong></p>
+                    <ul>
+                        <li>File parsing (reading contracts, PDFs, spreadsheets)</li>
+                        <li>Database lookups (finding customer records, product info, pricing)</li>
+                        <li>Business logic (calculations, eligibility checks, routing rules)</li>
+                        <li>Integration (APIs, webhooks, data pipelines)</li>
+                        <li><strong>Outcome:</strong> 100% auditable, 100% reproducible, fast, cheap.</li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem;"><strong style="color: var(--accent-emerald); font-size: 1.1rem;">30% — Logic Layer (Decision Trees & Rules)</strong></p>
+                    <ul>
+                        <li>If/then statements (approval routing, exception handling)</li>
+                        <li>Thresholds (risk scores, confidence gates)</li>
+                        <li>Human checkpoints (who needs to sign off, and when)</li>
+                        <li>Audit logging (every decision, every path taken)</li>
+                        <li><strong>Outcome:</strong> Explainable to a regulator. You can defend every decision.</li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem;"><strong style="color: var(--accent-emerald); font-size: 1.1rem;">10% — AI Layer (LLM Inference)</strong></p>
+                    <ul>
+                        <li>Narrow, specific question to an LLM (classification, summarisation, entity extraction)</li>
+                        <li>Deterministic input (the exact data the LLM needs, nothing more)</li>
+                        <li>Confidence threshold (if the LLM's confidence is below X%, escalate to a human)</li>
+                        <li>Fallback logic (if the LLM fails, what happens? Go to step 60.)</li>
+                        <li><strong>Outcome:</strong> AI handles the 10% of decisions that need nuance. Humans handle the rest or the edge cases.</li>
+                    </ul>
+
+                    <h3>A Concrete Example: Loan Approval</h3>
+                    <ul>
+                        <li><strong>60% (Deterministic):</strong> Pull applicant data from database, run credit score lookup, validate income documentation (all code/API calls).</li>
+                        <li><strong>30% (Logic):</strong> Apply lending rules. If credit score > 700 AND income > 3x loan amount, auto-approve. If credit score < 600, escalate to underwriter.</li>
+                        <li><strong>10% (AI):</strong> For edge cases (applicant has recent salary bump, career transition), ask LLM: "Is this employment history a risk?" Confidence > 85%? Route to human. Confidence < 70%? Route anyway.</li>
+                        <li><strong>Audit trail:</strong> Every loan decision logged with reasoning. Regulator can audit the entire flow.</li>
+                    </ul>
+
+                    <h3>Why This Works</h3>
+                    <ul>
+                        <li>You're not trusting the LLM for the hard decisions. It's advising, not deciding.</li>
+                        <li>Most of your system is code and logic (the stuff you control, audit, and can reproduce).</li>
+                        <li>When something breaks, you know exactly where to look.</li>
+                        <li>Regulators love this. Every decision is traceable.</li>
+                    </ul>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You can evaluate any AI proposal by asking: "Show me the 60/30/10 breakdown." If 70% is AI and 30% is code, walk away. You know how to structure AI projects so they don't fail.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">3</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">Risk, Compliance & Audit Trails</h2>
+                        <p class="detailed-analogy-text">"Airport security. You don't check everything at the entrance. Different checks at different gates."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>The Regulatory Landscape (2026)</h3>
+                    <ul>
+                        <li><strong>EU AI Act:</strong> In force now. Classifies AI systems by risk (high-risk systems need certification, third-party audits, mandatory logging). Healthcare, financial services, hiring = high-risk.</li>
+                        <li><strong>FCA Consumer Duty (UK):</strong> Financial services regulator. Requires you to log every decision an AI makes that affects a customer. Transparency. No black boxes.</li>
+                        <li><strong>HIPAA (US Healthcare):</strong> If you use AI on patient data, it must be HIPAA-compliant. That means the vendor, the system, the storage—all auditable.</li>
+                        <li><strong>GDPR:</strong> Your AI can't violate data rights. Right to explanation (if AI says no, the person can ask why). Right to erasure (if someone wants their data deleted, it's gone).</li>
+                    </ul>
+
+                    <h3>What Regulators Actually Care About</h3>
+                    <ul>
+                        <li><strong>Transparency:</strong> Can you explain how a decision was made?</li>
+                        <li><strong>Auditability:</strong> Can you show the entire decision trail?</li>
+                        <li><strong>Human oversight:</strong> Is there a human who can override the AI?</li>
+                        <li><strong>Fairness:</strong> Does the system discriminate? (intentionally or not?)</li>
+                        <li><strong>Data security:</strong> Where is the data stored? Who has access?</li>
+                    </ul>
+
+                    <h3>The Audit Trail (Your Safety Net)</h3>
+                    <p style="margin-top: 1rem;">Every single decision your AI makes must be logged with four elements:</p>
+                    <ul>
+                        <li><strong>WHO:</strong> Which agent made the decision? (Agent ID, version)</li>
+                        <li><strong>WHAT:</strong> What was the action? (approved loan, rejected application, flagged fraud)</li>
+                        <li><strong>WHEN:</strong> Timestamp (when did it happen?)</li>
+                        <li><strong>WHY:</strong> Reasoning chain (what data, what rules, what threshold triggered this decision?)</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;">Imagine a regulator asks: "Why did you deny this applicant a loan?" You pull the audit log:</p>
+                    <p style="margin: 1rem 0; padding: 1rem; background: rgba(16, 185, 129, 0.05); border-left: 3px solid var(--accent-emerald); font-family: monospace; font-size: 0.9rem;">
+                        Agent: LoanApprovalV2<br>
+                        Decision: DENIED<br>
+                        Timestamp: 2026-04-17 14:32 UTC<br>
+                        Reasoning: Credit score 580 &lt; threshold 600. Escalated to underwriter. Underwriter reviewed. Confirmed deny due to recent default (2024-11).
+                    </p>
+
+                    <p>That's defensible. That's compliant. That's what regulators want to see.</p>
+
+                    <h3>The Human-in-the-Loop Requirement</h3>
+                    <ul>
+                        <li>For high-stakes decisions (loan denials, medical recommendations, hiring), AI recommends. Human decides.</li>
+                        <li>The human must be trained and accountable.</li>
+                        <li>The human can override the AI (and the system logs that override too).</li>
+                        <li>This is not a "nice to have." It's required by regulators in high-risk domains.</li>
+                    </ul>
+
+                    <h3>Risk Tiers (How to Think About It)</h3>
+                    <ul>
+                        <li><strong>Low-risk:</strong> Recommending a product you might like. AI decides. No human needed. Audit trail nice, not required.</li>
+                        <li><strong>Medium-risk:</strong> Flagging a suspicious invoice. AI recommends. Human reviews. Both logged.</li>
+                        <li><strong>High-risk:</strong> Approving a £100k loan. AI scores risk. Human decides. Decision and reasoning both logged. Permanent record.</li>
+                    </ul>
+
+                    <h3>The Audit Trail Advantage</h3>
+                    <ul>
+                        <li>You're compliant from day one (you have the logs).</li>
+                        <li>When you get audited, you don't panic. You pull the logs.</li>
+                        <li>If something goes wrong, you can trace exactly what happened and fix it.</li>
+                        <li>Your insurance likes you (auditability = lower risk = lower premiums).</li>
+                    </ul>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You can audit any AI system to see if it's regulatory-compliant. You know what an audit trail looks like and why it matters. You can ask your tech team the right questions about logging and oversight.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 4 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">4</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">Reading an AI Roadmap</h2>
+                        <p class="detailed-analogy-text">"The red flags that separate vaporware from real delivery."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>The 5 Questions Every CEO Should Ask</h3>
+
+                    <div class="questions-grid">
+                        <div class="question-item">
+                            <span class="question-number">1.</span>
+                            <strong>What percentage is AI vs code?</strong><br>
+                            Good answer: "60% deterministic code, 30% logic, 10% AI."<br>
+                            Bad answer: "90% AI, 10% glue code" → Walk away.
+                        </div>
+                        <div class="question-item">
+                            <span class="question-number">2.</span>
+                            <strong>Where are the human checkpoints?</strong><br>
+                            Good answer: "For every high-risk decision, a human reviews and can override."<br>
+                            Bad answer: "The AI handles everything. It's fully autonomous." → Red flag.
+                        </div>
+                        <div class="question-item">
+                            <span class="question-number">3.</span>
+                            <strong>What's the audit trail?</strong><br>
+                            Good answer: "Every decision is logged with who, what, when, and why. Immutable records."<br>
+                            Bad answer: "We log errors if they happen." → Not enough.
+                        </div>
+                        <div class="question-item">
+                            <span class="question-number">4.</span>
+                            <strong>What happens when the AI is wrong?</strong><br>
+                            Good answer: "Fallback to manual process. Error flagged. Team alerted. System retrains."<br>
+                            Bad answer: "It doesn't fail." → They're lying or don't understand AI.
+                        </div>
+                        <div class="question-item">
+                            <span class="question-number">5.</span>
+                            <strong>What's the cost per transaction?</strong><br>
+                            Good answer: "£0.02 per API call. We've modelled the ROI at 90-day payback."<br>
+                            Bad answer: "We'll figure out pricing later." → Vaporware.
+                        </div>
+                    </div>
+
+                    <h3>Red Flags (Walk Away If You See These)</h3>
+                    <ul>
+                        <li><strong>"AI-powered":</strong> Without specifics. What AI? Where does it run? This is marketing nonsense.</li>
+                        <li><strong>"Fully autonomous":</strong> With no human override. Regulators hate this. So should you.</li>
+                        <li><strong>"Magic black box":</strong> "We can't explain how the AI makes decisions." Compliance nightmare.</li>
+                        <li><strong>"No audit trail yet":</strong> "We'll add logging in phase 2." You're their test case. You'll find the bugs.</li>
+                        <li><strong>"We'll have pricing when we launch.":</strong> They don't know if it's profitable. You're funding R&D.</li>
+                        <li><strong>"ChatGPT-based":</strong> Using a public LLM for proprietary data. Your data goes to OpenAI's servers. Data breach waiting to happen.</li>
+                    </ul>
+
+                    <h3>Green Flags (These Are Good)</h3>
+                    <ul>
+                        <li><strong>Specific architecture diagram.</strong> They show you the 60/30/10 breakdown.</li>
+                        <li><strong>Demo that doesn't work.</strong> They show you what happens when the AI fails. That's honest.</li>
+                        <li><strong>Privacy-first.</strong> "Your data stays on your servers. We never see it."</li>
+                        <li><strong>Detailed SLA.</strong> "99.9% uptime. <4 hour response to critical issues."</li>
+                        <li><strong>Pricing model that scales with usage.</strong> If they make more, you pay more. Aligned incentives.</li>
+                    </ul>
+
+                    <h3>Shadow AI (The Risk You're Not Managing)</h3>
+                    <ul>
+                        <li>Your team is already using ChatGPT, Claude, Gemini without IT approval.</li>
+                        <li>They're pasting customer data, proprietary info, code into a public LLM.</li>
+                        <li>You have no audit trail. No control. No idea what risks you're running.</li>
+                        <li><strong>Action:</strong> Inventory all AI tools your team uses. Create an approved list (e.g., "Claude with enterprise agreement, internal server only").</li>
+                    </ul>
+
+                    <h3>Build vs Buy Decision Framework</h3>
+                    <ul>
+                        <li><strong>Build:</strong> If your competitive advantage depends on the AI. If no vendor has what you need. If you have 15+ engineers.</li>
+                        <li><strong>Buy:</strong> If someone's solved this problem already. If you don't have the engineering bench. If time-to-market matters more than differentiation.</li>
+                        <li><strong>Hybrid:</strong> Most likely. You buy a framework (e.g., Process Pro AI agents). You customize it with your data and rules (the 60%).</li>
+                    </ul>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You can read a vendor pitch and spot the weak spots in 5 minutes. You know what questions to ask. You can evaluate proposals without relying on your CTO to translate buzzwords.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 5 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">5</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">Your 12-Month AI Transformation</h2>
+                        <p class="detailed-analogy-text">"Audit → Pilot → Scale → Optimise. Measure every step."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>The Roadmap</h3>
+                    <div class="timeline-container">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">1</div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">Months 1–3: AUDIT & QUICK WINS</div>
+                                <div class="timeline-description">
+                                    Map all processes. Identify AI candidates (repetitive, high-volume, low-risk). Do 1–2 quick wins to build momentum and show ROI.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">2</div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">Months 4–6: PILOT & LEARN</div>
+                                <div class="timeline-description">
+                                    Build 1–2 production agents. Real data. Real users. Real feedback. Measure: time saved, error reduction, cost per transaction. Iterate. Refine.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">3</div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">Months 7–9: SCALE & TRAIN</div>
+                                <div class="timeline-description">
+                                    Deploy to more processes. Train teams on using/monitoring the agents. Document edge cases. Build the runbook for "what happens when the AI gets it wrong?"
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker">4</div>
+                            <div class="timeline-content">
+                                <div class="timeline-period">Months 10–12: OPTIMISE & EXPAND</div>
+                                <div class="timeline-description">
+                                    Reduce costs (fewer API calls, smarter routing). Improve accuracy (retrain on feedback). Plan next wave. Calculate year 2 ROI.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Quick Wins (Months 1–3)</h3>
+                    <p style="margin-top: 1rem;"><strong>Characteristics of a good quick win:</strong></p>
+                    <ul>
+                        <li>Repetitive process (same task, every day)</li>
+                        <li>Low regulatory risk (not healthcare, not finance... yet)</li>
+                        <li>Clear ROI (you can measure time saved or error reduction)</li>
+                        <li>High volume (affects 10+ people or 1000+ records per month)</li>
+                        <li>Isolated (doesn't touch critical systems)</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Email triage and routing</li>
+                        <li>Invoice classification</li>
+                        <li>Customer support ticket tagging</li>
+                        <li>Data entry validation</li>
+                        <li>Compliance checklist automation</li>
+                    </ul>
+
+                    <h3>KPI Framework (What to Measure)</h3>
+                    <ul>
+                        <li><strong>Cost:</strong> Cost per transaction before vs after. Target: 50% reduction.</li>
+                        <li><strong>Time:</strong> Hours saved per week. Target: 20 hours/week per agent deployed.</li>
+                        <li><strong>Quality:</strong> Error rate. Target: 90%+ accuracy by month 6.</li>
+                        <li><strong>Adoption:</strong> % of team using the tool. Target: 80%+ by month 9.</li>
+                        <li><strong>Compliance:</strong> Audit trail completeness. Target: 100% of decisions logged.</li>
+                        <li><strong>ROI:</strong> Payback period. Target: 6 months.</li>
+                    </ul>
+
+                    <h3>Team Upskilling (The Human Side)</h3>
+                    <ul>
+                        <li><strong>Month 1–2:</strong> Executive briefing (board alignment). What is AI? What are we doing?</li>
+                        <li><strong>Month 3–4:</strong> Operations training. How to use the agents. How to spot when they fail.</li>
+                        <li><strong>Month 5–6:</strong> Escalation & override training. When to let the AI decide. When to override.</li>
+                        <li><strong>Month 7+:</strong> Advanced training. How to read the audit trail. How to give feedback to improve the system.</li>
+                    </ul>
+
+                    <h3>The Failure Plan (Because It Will Go Wrong)</h3>
+                    <ul>
+                        <li><strong>If an agent hallucinates:</strong> Immediately pull it from production. Route to manual process. Log the failure. Analyse why.</li>
+                        <li><strong>If accuracy drops below threshold:</strong> Pause deployments. Retrain. Test again.</li>
+                        <li><strong>If adoption is low:</strong> Run user interviews. What's the blocker? Unclear UI? Distrust of the AI? Fix it.</li>
+                        <li><strong>If ROI is negative at month 6:</strong> Kill it. Move on to the next pilot. Not everything works.</li>
+                    </ul>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You have a realistic 12-month roadmap you can present to your board. You know which metrics matter. You have a plan for when things go wrong (and they will). You can measure success.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 6 Detailed -->
+            <div class="detailed-section scroll-reveal">
+                <div class="detailed-header">
+                    <div class="detailed-number">6</div>
+                    <div class="detailed-title-group">
+                        <h2 class="detailed-title">Speaking AI to Your Board</h2>
+                        <p class="detailed-analogy-text">"Don't explain the engine. Explain the journey it enables."</p>
+                    </div>
+                </div>
+
+                <div class="teaching-content">
+                    <h3>The Frame That Works: Risk Reduction, Not Efficiency</h3>
+                    <ul>
+                        <li><strong>Bad framing:</strong> "AI will automate 40% of our processes." (So what? Efficiency is table stakes.)</li>
+                        <li><strong>Good framing:</strong> "AI reduces our compliance risk by 80% and operational errors by 60%. Here's the audit trail that makes us audit-ready. Here's the human oversight that protects the business."</li>
+                    </ul>
+
+                    <h3>The 3 Sentences That Matter</h3>
+                    <p style="margin-top: 1rem;">You need exactly 3 sentences. No more. No slides of architecture diagrams.</p>
+
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem; margin-top: 1rem;">
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-light);">1. The Problem:</strong> "We spend 200 hours/week on [process]. It's manual, error-prone, and we can't scale it."</p>
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-light);">2. The Solution:</strong> "An AI agent handles the 60% of work that's deterministic (lookups, rules, routing). Humans handle the 30% of judgment calls and the 10% of edge cases."</p>
+                        <p><strong style="color: var(--accent-light);">3. The Outcome:</strong> "We reduce hours by 70%, error rate from 5% to <1%, and every decision is auditable. Payback in 6 months. £X saved in year 1."</p>
+                    </div>
+
+                    <h3>Demo vs Production (Two Different Conversations)</h3>
+                    <ul>
+                        <li><strong>Demo:</strong> "This is what the system looks like when it works perfectly. You'll see the UI, the speed, the simplicity."</li>
+                        <li><strong>Production:</strong> "This is what happens when the AI is wrong. Here's the human override. Here's the audit trail. Here's how we know what went wrong and why."</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;">Always show both. Boards love a demo. Boards love a safety net even more.</p>
+
+                    <h3>The Budget Conversation</h3>
+                    <ul>
+                        <li><strong>Upfront cost:</strong> "£50k for the agent, training, and 3 months of support."</li>
+                        <li><strong>Ongoing cost:</strong> "£2k/month for API calls and maintenance."</li>
+                        <li><strong>Savings:</strong> "£200k/year in labour reduction (200 hours/week at loaded cost of £50/hour)."</li>
+                        <li><strong>Payback:</strong> "3 months."</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>The Board Question You'll Get:</strong> "What if we just hire someone cheaper offshore?"</p>
+
+                    <p style="margin-top: 1rem;"><strong>Your Answer:</strong> "That gets you 1 person. This gets you scale. Today you're spending 200 hours/week on [task]. Next year you might need 300. A person doesn't scale. An agent does. Also, this person never takes holiday, never makes mistakes from fatigue, and never leaves for another job."</p>
+
+                    <h3>Addressing Board Anxiety</h3>
+                    <ul>
+                        <li><strong>"Won't this cost us jobs?"</strong> → "It redeployment, not replacement. Your operations team moves from data entry to quality control and exception handling."</li>
+                        <li><strong>"What if the AI fails?"</strong> → "We have human override on every high-stakes decision. We log everything. If something breaks, we know exactly what happened and we can fix it."</li>
+                        <li><strong>"Is this compliant?"</strong> → "Yes. We meet [EU AI Act / FCA / HIPAA]. Here's the audit trail showing our compliance."</li>
+                        <li><strong>"How do we know it works?"</strong> → "We pilot with real data and real users. We measure [KPI]. If it doesn't hit the target, we kill it and try something else."</li>
+                    </ul>
+
+                    <h3>The Slide Deck Structure (If You Must Present)</h3>
+                    <ul>
+                        <li>Slide 1: The problem (hours wasted, errors, cost)</li>
+                        <li>Slide 2: The solution (1 sentence, no jargon)</li>
+                        <li>Slide 3: Demo (the system working)</li>
+                        <li>Slide 4: Safety net (human override, audit trail)</li>
+                        <li>Slide 5: ROI (cost, savings, payback)</li>
+                        <li>Slide 6: Next steps (pilot dates, decision date)</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;">That's it. 6 slides. 20 minutes. Then demo, then Q&A.</p>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="key-takeaway-title">What You Walk Away With</div>
+                    <div class="key-takeaway-text">
+                        You can pitch AI to your board in a way that resonates (risk reduction, ROI, audit-ready). You know how to address board anxiety without sounding defensive. You can tell the story that gets approval and budget.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Summary -->
+        <section style="margin-top: 4rem; padding: 3rem 0; border-top: 2px solid var(--border-color);">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Complete Course Summary</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
+                After 6 modules, you can:
+            </p>
+
+            <div class="modules-grid">
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Understand AI</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Know what AI is good at, what it's terrible at, and where it fits in your business.</p>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Design Systems</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Structure AI as a 10% component, not 90% of your architecture. Use the 60/30/10 rule.</p>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Stay Compliant</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Know what regulators need (audit trails, human oversight, transparency). Be audit-ready.</p>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Evaluate Vendors</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Ask the 5 questions. Spot the red flags. Know what good looks like.</p>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Plan Transformation</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Map a 12-month roadmap. Identify quick wins. Measure ROI. Know when to kill failing projects.</p>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 1.5rem;">
+                    <p><strong style="color: var(--accent-emerald);">Communicate Strategy</strong></p>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Pitch AI to your board. Frame it as risk reduction. Get approval and budget.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border: 1px solid var(--accent-emerald); border-radius: 8px; padding: 2rem; text-align: center;">
+                <p style="color: var(--accent-light); font-size: 1.1rem; margin-bottom: 1rem;">
+                    <strong>Next Steps</strong>
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Ready to apply this? Book a workshop with your team. We'll map your processes, identify AI candidates, and build a 12-month roadmap that's tailored to your business.<br><br>
+                    <strong style="color: var(--text-primary);">Process Pro AI & Automation Solutions</strong>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../../COACHING_PORTFOLIO_DASHBOARD.html">← Back to Dashboard</a>
+                <a href="#" style="opacity: 0.6; cursor: default;">Course 2: Coming Soon</a>
+                <a href="#" style="opacity: 0.6; cursor: default;">Course 3: Coming Soon</a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-text">
+                <p>
+                    <span class="footer-brand">Process Pro AI & Automation Solutions</span><br>
+                    Methodology: 60/30/10 Framework | ICM Architecture | Executive Coaching
+                </p>
+                <p style="margin-top: 1rem; font-size: 0.85rem;">
+                    © 2026 Vaishali Mehmi. All rights reserved.<br>
+                    Built with care for C-Suite leaders and their boards.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll reveal animations
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Initial check
+        revealOnScroll();
+
+        // Check on scroll
+        window.addEventListener('scroll', revealOnScroll);
+
+        // Progress indicator
+        const updateProgress = () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+
+            document.getElementById('progress-fill').style.width = scrollPercent + '%';
+            document.getElementById('progress-text').textContent = Math.round(scrollPercent) + '%';
+        };
+
+        window.addEventListener('scroll', updateProgress);
+    </script>
+</body>
+</html>

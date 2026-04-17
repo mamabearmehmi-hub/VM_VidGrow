@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Library | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);padding:2rem;border-bottom:1px solid #1e293b}
+  .header-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .back-link{color:#64748b;text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:.5rem;transition:color .2s}
+  .back-link:hover{color:#94a3b8}
+  .header h1{font-size:2rem;font-weight:700;color:#f1f5f9}
+  .header p{color:#94a3b8;margin-top:.5rem;font-size:1rem}
+  .badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+  .badge{display:inline-block;border-radius:99px;padding:.2rem .75rem;font-size:.75rem;font-weight:600}
+  .container{max-width:1100px;margin:0 auto;padding:2rem}
+  .section-title{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:#64748b;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid #1e293b}
+  .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:1.5rem;margin-bottom:2.5rem}
+  .course-card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden;transition:all .2s}
+  .course-card:hover{border-color:#4a5568;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .course-header{padding:1.5rem;border-bottom:1px solid #0f172a}
+  .course-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+  .course-number{font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:.25rem .6rem;border-radius:6px}
+  .audience-tag{font-size:.7rem;color:#94a3b8;background:#0f172a;border-radius:4px;padding:.15rem .5rem}
+  .course-card h3{font-size:1.1rem;font-weight:700;color:#f1f5f9;margin-bottom:.5rem}
+  .course-card p{font-size:.82rem;color:#94a3b8;line-height:1.6}
+  .course-body{padding:1.25rem 1.5rem}
+  .module-list{list-style:none;margin-bottom:1rem}
+  .module-list li{font-size:.78rem;color:#94a3b8;padding:.3rem 0;border-bottom:1px solid #0f172a33;display:flex;align-items:flex-start;gap:.5rem}
+  .module-list li::before{content:"▸";color:#64748b;flex-shrink:0;margin-top:.05rem}
+  .course-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  .btn-primary{display:inline-flex;align-items:center;gap:.4rem;color:#f1f5f9;font-size:.8rem;font-weight:600;text-decoration:none;border-radius:6px;padding:.45rem .9rem;transition:all .2s}
+  .btn-secondary{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:500;text-decoration:none;border:1px solid #334155;border-radius:6px;padding:.4rem .85rem;color:#94a3b8;background:transparent;transition:all .2s}
+  .btn-secondary:hover{border-color:#64748b;color:#e2e8f0}
+  .assets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
+  .asset-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:1rem;transition:all .2s}
+  .asset-card:hover{border-color:#64748b}
+  .asset-icon{font-size:1.5rem;margin-bottom:.5rem}
+  .asset-card h4{font-size:.82rem;font-weight:600;color:#f1f5f9;margin-bottom:.3rem}
+  .asset-card p{font-size:.72rem;color:#64748b}
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="header-nav">
+      <a href="../COACHING_PORTFOLIO_DASHBOARD.html" class="back-link">← Dashboard</a>
+      <span style="color:#334155">/</span>
+      <span style="color:#64748b;font-size:.85rem">04-coaching-assets</span>
+    </div>
+    <h1>Course Library</h1>
+    <p>4 audience-specific courses, workshop assets, case studies, and delivery examples</p>
+    <div class="badges">
+      <span class="badge" style="background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44">4 Courses</span>
+      <span class="badge" style="background:#3b82f622;color:#60a5fa;border:1px solid #3b82f644">3 Workshop Decks</span>
+      <span class="badge" style="background:#10b98122;color:#34d399;border:1px solid #10b98144">3 Case Studies</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <p class="section-title">Courses (4)</p>
+  <div class="course-grid">
+
+    <div class="course-card" style="border-top:3px solid #f59e0b">
+      <div class="course-header">
+        <div class="course-meta">
+          <span class="course-number" style="background:#f59e0b22;color:#fbbf24">COURSE 1</span>
+          <span class="audience-tag">CEOs & Board</span>
+          <span class="audience-tag">Strategic</span>
+        </div>
+        <h3>AI Strategy for Executive Leaders</h3>
+        <p>Board-level AI literacy and strategic decision-making. No technical prerequisites. Focus on governance, ROI, and change leadership.</p>
+      </div>
+      <div class="course-body">
+        <ul class="module-list">
+          <li>AI Landscape & Executive Decision Framework</li>
+          <li>60/30/10 Strategy — Where Humans Stay in Charge</li>
+          <li>Risk, Governance & Regulatory Exposure</li>
+          <li>Building the Business Case (ROI Calculator)</li>
+          <li>Change Leadership & Organisational Readiness</li>
+          <li>12-Month AI Roadmap for Your Organisation</li>
+        </ul>
+        <div class="course-links">
+          <a href="Course_1_CEO_Board/course_1_ceo_board.html" class="btn-primary" style="background:#f59e0b">Open Course →</a>
+          <a href="../05-evaluations/rubric_ceo_board.html" class="btn-secondary">View Rubric</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" style="border-top:3px solid #10b981">
+      <div class="course-header">
+        <div class="course-meta">
+          <span class="course-number" style="background:#10b98122;color:#34d399">COURSE 2</span>
+          <span class="audience-tag">Founders</span>
+          <span class="audience-tag">Operations</span>
+        </div>
+        <h3>AI-First Operations for Founders</h3>
+        <p>6-week bootcamp for founders and operations leads. Build real automation pilots. Ship first AI system by week 6.</p>
+      </div>
+      <div class="course-body">
+        <ul class="module-list">
+          <li>Mapping Your Value Chain for AI Opportunity</li>
+          <li>Prompt Engineering for Business Processes</li>
+          <li>Building Your First AI Pipeline (No-Code)</li>
+          <li>Data Quality & Knowledge Base Setup</li>
+          <li>Shipping: Handover, Testing & Monitoring</li>
+          <li>Scale: From Pilot to Production System</li>
+        </ul>
+        <div class="course-links">
+          <a href="Course_2_Founders/course_2_founders.html" class="btn-primary" style="background:#10b981">Open Course →</a>
+          <a href="Course_2_Founders/FOUNDERS_6WEEK_SYLLABUS.html" class="btn-secondary">View Syllabus</a>
+          <a href="../05-evaluations/rubric_founders_6week.html" class="btn-secondary">View Rubric</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" style="border-top:3px solid #6366f1">
+      <div class="course-header">
+        <div class="course-meta">
+          <span class="course-number" style="background:#6366f122;color:#818cf8">COURSE 3</span>
+          <span class="audience-tag">Dev Teams</span>
+          <span class="audience-tag">Technical</span>
+        </div>
+        <h3>AI-Augmented Development Teams</h3>
+        <p>For developers and tech leads. Prompt engineering, agent pipelines, production AI systems, team governance. Hands-on throughout.</p>
+      </div>
+      <div class="course-body">
+        <ul class="module-list">
+          <li>Advanced Prompt Engineering & ICM Patterns</li>
+          <li>AI-Augmented Dev Workflow</li>
+          <li>Agent Pipeline Architecture (Ingest→Report)</li>
+          <li>Production Systems: Logging, Testing, Monitoring</li>
+          <li>Team Governance & Code Review for AI Code</li>
+          <li>Capstone: Ship a Production Agent</li>
+        </ul>
+        <div class="course-links">
+          <a href="Course_3_Dev_Teams/course_3_dev_teams.html" class="btn-primary" style="background:#6366f1">Open Course →</a>
+          <a href="../05-evaluations/rubric_dev_teams.html" class="btn-secondary">View Rubric</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" style="border-top:3px solid #8b5cf6">
+      <div class="course-header">
+        <div class="course-meta">
+          <span class="course-number" style="background:#8b5cf622;color:#a78bfa">COURSE 4</span>
+          <span class="audience-tag">Business Analysts</span>
+          <span class="audience-tag">Process</span>
+        </div>
+        <h3>AI for Business Analysts</h3>
+        <p>Process analysis, data preparation, AI-assisted reporting, business case building. Bridge between business and AI implementation.</p>
+      </div>
+      <div class="course-body">
+        <ul class="module-list">
+          <li>Process Analysis & AI Opportunity Mapping</li>
+          <li>Data Preparation & Knowledge Architecture</li>
+          <li>AI-Enhanced Requirements & User Stories</li>
+          <li>Automated Reporting & Dashboard Intelligence</li>
+          <li>Business Case & ROI Modelling</li>
+          <li>Stakeholder Communication & Change Management</li>
+        </ul>
+        <div class="course-links">
+          <a href="Course_4_Business_Analysts/course_4_ba.html" class="btn-primary" style="background:#8b5cf6">Open Course →</a>
+          <a href="../05-evaluations/rubric_ba.html" class="btn-secondary">View Rubric</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Workshop Assets (3 Decks)</p>
+  <div class="assets-grid">
+    <div class="asset-card">
+      <div class="asset-icon">📊</div>
+      <h4>AI Strategy Workshop</h4>
+      <p>Full-day workshop framework. Facilitation guide included.</p>
+      <p style="margin-top:.5rem;color:#475569;font-size:.68rem">workshop-assets/AI_Strategy_Workshop_Framework.pptx</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">🗓️</div>
+      <h4>90-Day Transformation Roadmap</h4>
+      <p>Client-ready transformation deck. Editable milestones.</p>
+      <p style="margin-top:.5rem;color:#475569;font-size:.68rem">workshop-assets/90Day_Transformation_Roadmap.pptx</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">⚡</div>
+      <h4>Zylo AI Strategy Preview</h4>
+      <p>Reference client preview deck. Pitch structure template.</p>
+      <p style="margin-top:.5rem;color:#475569;font-size:.68rem">workshop-assets/Zylo_AI_Strategy_Preview.pptx</p>
+    </div>
+  </div>
+
+  <p class="section-title">Case Studies & Examples (5)</p>
+  <div class="assets-grid">
+    <div class="asset-card">
+      <div class="asset-icon">🏥</div>
+      <h4>Healthcare Compliance Engine</h4>
+      <p>ICM pipeline for NHS compliance doc processing.</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">🏢</div>
+      <h4>Real Estate Lease Abstraction</h4>
+      <p>Agent extracting key terms from commercial leases.</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">📈</div>
+      <h4>SaaS Churn Intelligence</h4>
+      <p>AI churn prediction from CRM + usage signals.</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">👤</div>
+      <h4>ICM Module for Roger</h4>
+      <p>Worked client example. ICM framework applied live.</p>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">🛠️</div>
+      <h4>Roger VS Code + Git Toolkit</h4>
+      <p>Technical onboarding kit for non-technical client.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

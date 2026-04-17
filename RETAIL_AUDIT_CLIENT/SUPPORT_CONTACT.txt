@@ -1,0 +1,39 @@
+===========================================================
+SUPPORT CONTACT — Retail Audit Client
+===========================================================
+
+Primary Contact:
+  Name: Vaishali Mehmi (V)
+  Email: vaishalimehmi@yahoo.co.uk
+  Company: Process Pro AI & Automation Solutions
+
+Support SLA:
+  P1 (System down):        4-hour response, 24-hour fix
+  P2 (Degraded/missing):   24-hour response, 5-day fix
+  P3 (Feature request):    5-day response, quarterly roadmap
+
+Escalation Path:
+  1. Email support above
+  2. Slack channel (provided at handover)
+  3. 1:1 call if needed (book via email)
+
+Maintenance Schedule:
+  Monthly retainer: £800/month (includes)
+    - Bug fixes
+    - Threshold adjustments
+    - Master item list updates
+    - Quarterly system review
+
+What's NOT Covered:
+  - New integrations (quoted separately)
+  - Additional document types beyond scope
+  - Custom dashboard builds (upsell: £2,000)
+  - Multi-location rollout (upsell: £5,000+)
+
+Hours:
+  Mon-Fri, 9am-6pm GMT
+  P1 emergencies: best-effort outside hours
+
+===========================================================
+Version: 1.0 | Date: 2026-04-17
+===========================================================

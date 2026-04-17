@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Library | Process Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);padding:2rem;border-bottom:1px solid #1e293b}
+  .header-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+  .back-link{color:#64748b;text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:.5rem;transition:color .2s}
+  .back-link:hover{color:#94a3b8}
+  .header h1{font-size:2rem;font-weight:700;color:#f1f5f9}
+  .header p{color:#94a3b8;margin-top:.5rem;font-size:1rem}
+  .badge{display:inline-block;background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed44;border-radius:99px;padding:.2rem .75rem;font-size:.75rem;font-weight:600;margin-top:.75rem}
+  .container{max-width:1100px;margin:0 auto;padding:2rem}
+  .section-title{font-size:.7rem;font-weight:700;letter-spacing:.15em;color:#64748b;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid #1e293b}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;transition:all .2s;position:relative;overflow:hidden}
+  .card:hover{border-color:#7c3aed66;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+  .card h3{font-size:.95rem;font-weight:600;color:#f1f5f9;margin-bottom:.5rem}
+  .card p{font-size:.8rem;color:#94a3b8;line-height:1.6;margin-bottom:1rem}
+  .tag{display:inline-block;background:#0f172a;color:#64748b;border:1px solid #334155;border-radius:4px;padding:.1rem .5rem;font-size:.7rem;margin-right:.25rem;margin-bottom:.25rem}
+  .tag.purple{color:#a78bfa;border-color:#7c3aed44}
+  .tag.blue{color:#60a5fa;border-color:#3b82f644}
+  .tag.green{color:#34d399;border-color:#10b98144}
+  .tag.amber{color:#fbbf24;border-color:#f59e0b44}
+  .tag.red{color:#f87171;border-color:#ef444444}
+  .card-link{display:inline-flex;align-items:center;gap:.4rem;color:#a78bfa;font-size:.8rem;font-weight:600;text-decoration:none;border:1px solid #7c3aed44;border-radius:6px;padding:.35rem .75rem;transition:all .2s}
+  .card-link:hover{background:#7c3aed22;border-color:#7c3aed88}
+  .card-link::after{content:"→"}
+  .meta{font-size:.72rem;color:#475569;margin-top:.75rem;padding-top:.75rem;border-top:1px solid #1e293b33}
+  .scenario-section .card{border-left:3px solid #f59e0b}
+  .core-section .card{border-left:3px solid #7c3aed}
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="header-nav">
+      <a href="../COACHING_PORTFOLIO_DASHBOARD.html" class="back-link">← Dashboard</a>
+      <span style="color:#334155">/</span>
+      <span style="color:#64748b;font-size:.85rem">03-skills</span>
+    </div>
+    <h1>Skills Library</h1>
+    <p>Reusable coaching tools, frameworks, and scenario simulators — apply across any course or client engagement</p>
+    <span class="badge">10 Skills Available</span>
+  </div>
+</div>
+<div class="container">
+
+  <p class="section-title">Core Coaching Skills (7)</p>
+  <div class="grid core-section">
+    <div class="card">
+      <div class="card-icon" style="background:#7c3aed22">🗺️</div>
+      <h3>Use Case Matrix</h3>
+      <p>Maps AI use cases across functions, industries, and effort/impact. Decision tool for session scoping and client prioritisation.</p>
+      <div><span class="tag purple">mapping</span><span class="tag purple">prioritisation</span><span class="tag blue">all-audiences</span></div>
+      <div class="meta">skill_use_case_matrix.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#3b82f622">📅</div>
+      <h3>12-Month Roadmap</h3>
+      <p>Structured AI adoption roadmap template. Phases: Foundation → Pilot → Scale → Optimise. Client-editable Gantt format.</p>
+      <div><span class="tag blue">planning</span><span class="tag blue">transformation</span><span class="tag green">90-day</span></div>
+      <div class="meta">skill_12month_roadmap.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#10b98122">🏗️</div>
+      <h3>Architecture Reviewer</h3>
+      <p>Reviews AI system architecture proposals against ICM 4-stage pipeline. Flags gaps, suggests improvements, validates stage separation.</p>
+      <div><span class="tag green">technical</span><span class="tag green">review</span><span class="tag purple">ICM</span></div>
+      <div class="meta">skill_architecture_reviewer.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#f59e0b22">✍️</div>
+      <h3>Coaching Plan Generator</h3>
+      <p>Generates bespoke 6-week coaching plans from client context. Auto-selects modules, pacing, and assessment type based on audience.</p>
+      <div><span class="tag amber">planning</span><span class="tag amber">personalisation</span><span class="tag blue">delivery</span></div>
+      <div class="meta">skill_coaching_plan_generator.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#ef444422">🔍</div>
+      <h3>Proposal System Mapper</h3>
+      <p>Maps client processes to AI opportunities. Input: client process list. Output: prioritised automation candidates with effort scores.</p>
+      <div><span class="tag red">consulting</span><span class="tag red">discovery</span><span class="tag amber">scoping</span></div>
+      <div class="meta">skill_proposal_system_mapper.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#06b6d422">🧭</div>
+      <h3>Claude Skills Framework</h3>
+      <p>Orientation module for clients new to Claude. Covers skill discovery across Chat/Cowork/Code, clean setup strategy, TDD + debugging workflows, and Cowork automation patterns. Deliver as Session 1 context-setter.</p>
+      <div><span class="tag" style="color:#22d3ee;border-color:#06b6d444">beginner-onboarding</span><span class="tag blue">Chat</span><span class="tag purple">Cowork</span><span class="tag green">Code</span></div>
+      <div class="meta">skill_claude_skills_framework.md · Courses 2 + 3</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#7c3aed22">📚</div>
+      <h3>Skills Ecosystem Catalog</h3>
+      <p>Top-10 skills by domain (Creators, Corporate/GTM, Engineering) plus verified top-5 per category with documented ROI. Discovery reference for practitioners selecting and installing skills from obra/superpowers, anthropics/skills, and community repos.</p>
+      <div><span class="tag purple">discovery</span><span class="tag blue">ecosystem</span><span class="tag green">all-domains</span><span class="tag amber">install-guide</span></div>
+      <div class="meta">skills_ecosystem_catalog.md · Prereq: Claude Skills Framework</div>
+    </div>
+  </div>
+
+  <p class="section-title">Scenario Simulators (3)</p>
+  <div class="grid scenario-section">
+    <div class="card">
+      <div class="card-icon" style="background:#f59e0b22">💼</div>
+      <h3>Skeptical CEO — SaaS</h3>
+      <p>Roleplay: resistant SaaS CEO pushing back on AI ROI. Prepares coaches to handle "show me the numbers", "our data is messy", and "we tried this before" objections.</p>
+      <div><span class="tag amber">simulation</span><span class="tag blue">SaaS</span><span class="tag amber">C-suite</span></div>
+      <div class="meta">skeptical_ceo_saas.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#0d948822">🏥</div>
+      <h3>Skeptical CFO — Healthcare</h3>
+      <p>Roleplay: finance-first CFO in NHS/healthcare blocking AI spend. Handles compliance concerns, budget justification, and "patient safety first" deflections.</p>
+      <div><span class="tag green">simulation</span><span class="tag green">healthcare</span><span class="tag amber">CFO</span></div>
+      <div class="meta">skeptical_cfo_healthcare.md</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#b4530922">🏢</div>
+      <h3>Skeptical MD — Real Estate</h3>
+      <p>Roleplay: traditional property MD dismissing AI relevance to deals. Handles "relationships win deals not algorithms" and "our market is different" pushback.</p>
+      <div><span class="tag amber">simulation</span><span class="tag amber">real-estate</span><span class="tag amber">MD</span></div>
+      <div class="meta">skeptical_md_real_estate.md</div>
+    </div>
+  </div>
+
+  <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.5rem;margin-top:1rem">
+    <p style="font-size:.8rem;color:#64748b">💡 <strong style="color:#94a3b8">How to use skills</strong> — Open .md files in Claude Code or any markdown viewer. Each skill is a reusable prompt template. For scenario simulators, paste into Claude with client context to run live objection-handling prep.</p>
+  </div>
+</div>
+</body>
+</html>

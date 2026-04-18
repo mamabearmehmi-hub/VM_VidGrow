@@ -1,118 +1,158 @@
-"""Claude conversation handler - Multi-turn AI for qualification"""
+"""Claude conversation handler — qualification via multi-turn Claude conversation."""
 
-from anthropic import Anthropic
-from datetime import datetime
+import json
+import os
+from datetime import datetime, timezone
+
+import anthropic
 
 
-class ClaudeConversation:
+# ---------------------------------------------------------------------------
+# AnthropicAPIClient
+# Responsibility: owns SDK client, executes API calls, counts tokens.
+# Code Health target: Modularity 10, Complexity 9, Cohesion 10, Coupling 10
+# ---------------------------------------------------------------------------
+
+class AnthropicAPIClient:
+    """Thin wrapper over the Anthropic SDK. One responsibility: call the API."""
+
     def __init__(self, api_key: str = None):
-        self.client = Anthropic(api_key=api_key)
+        self._client = anthropic.Anthropic(api_key=api_key or os.getenv("ANTHROPIC_API_KEY"))
 
-    async def run(
-        self,
-        initial_transcript: str,
-        context: dict,
-        prompts: dict,
-        system_prompt: str = None
-    ) -> dict:
-        """
-        Run multi-turn conversation with Claude to:
-        1. Extract caller intent (treatment type, preferred time)
-        2. Ask clarifying questions if needed
-        3. Assess readiness to book
-        4. Generate response for Twilio TTS
-        """
+    def complete(self, system: str, messages: list, max_tokens: int = 300) -> anthropic.types.Message:
+        return self._client.messages.create(
+            model="claude-3-5-sonnet-20241022",
+            max_tokens=max_tokens,
+            system=system,
+            messages=messages,
+        )
 
+
+# ---------------------------------------------------------------------------
+# IntentExtractor
+# Responsibility: extract structured booking intent from a Claude response.
+# Uses Claude (structured JSON) — not keyword matching.
+# ---------------------------------------------------------------------------
+
+_INTENT_SCHEMA = {
+    "service": "string or null — treatment requested (e.g. 'Facial', 'Massage')",
+    "time_preference": "string or null — e.g. '3pm', 'tomorrow morning'",
+    "confirmed": "boolean — caller agreed to a specific slot",
+    "needs_callback": "boolean — caller asked for a call back",
+    "escalate": "boolean — caller wants a human or expressed frustration",
+}
+
+_INTENT_SYSTEM = (
+    "You are a data-extraction assistant. Read the receptionist's response and return "
+    "ONLY valid JSON matching this schema — no markdown, no commentary:\n"
+    + json.dumps(_INTENT_SCHEMA, indent=2)
+)
+
+
+class IntentExtractor:
+    """Extracts structured intent JSON from a conversation response via Claude."""
+
+    def __init__(self, api_client: AnthropicAPIClient):
+        self._client = api_client
+
+    def extract(self, conversation_response: str) -> dict:
+        msg = self._client.complete(
+            system=_INTENT_SYSTEM,
+            messages=[{"role": "user", "content": conversation_response}],
+            max_tokens=150,
+        )
+        raw = msg.content[0].text.strip()
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return {
+                "service": None,
+                "time_preference": None,
+                "confirmed": False,
+                "needs_callback": False,
+                "escalate": False,
+            }
+
+
+# ---------------------------------------------------------------------------
+# ConversationOrchestrator
+# Responsibility: build context-aware prompt, run conversation turn, return result.
+# Delegates API calls to AnthropicAPIClient and intent parsing to IntentExtractor.
+# ---------------------------------------------------------------------------
+
+class ConversationOrchestrator:
+    """Runs one qualification turn with Claude given transcript + context."""
+
+    def __init__(self, api_client: AnthropicAPIClient, intent_extractor: IntentExtractor):
+        self._client = api_client
+        self._intent = intent_extractor
+
+    def _build_system_prompt(self, use_case: str, config_system: str) -> str:
+        if config_system:
+            return config_system
+        return (
+            f"You are a friendly {use_case} receptionist. "
+            "Your job: understand what the caller wants, check availability, "
+            "qualify them, and guide them to a booking or escalate to human. "
+            "Be concise and warm. Ask ONE question at a time."
+        )
+
+    def _build_user_message(self, transcript: str, customer: dict, availability: dict) -> str:
+        slots_today = availability.get("slots_today", ["3:00 PM", "4:30 PM"])
+        slots_tomorrow = availability.get("slots_tomorrow", ["10:00 AM", "2:00 PM"])
+        return (
+            f'Caller transcript: "{transcript}"\n\n'
+            f"Customer: new={customer.get('is_new', True)}, "
+            f"visits={customer.get('visit_count', 0)}, "
+            f"preferences={customer.get('preferences', [])}\n\n"
+            f"Available today: {slots_today}\n"
+            f"Available tomorrow: {slots_tomorrow}\n\n"
+            "Acknowledge their request, offer 2-3 slots, ask which works best. "
+            "If they confirm, say you've booked them. If uncertain, ask ONE clarifying question."
+        )
+
+    def run(self, transcript: str, context: dict, prompts: dict) -> dict:
         use_case = context.get("use_case", "medspa")
         customer = context.get("customer", {})
         availability = context.get("availability", {})
 
-        # Build system prompt if not provided
-        if not system_prompt:
-            system_prompt = prompts.get("system", f"""
-You are a friendly {use_case} receptionist. Your job is to:
-1. Understand what the caller wants
-2. Check if you can help (availability, services, etc.)
-3. Qualify them (are they ready to book now, or do they need to reschedule?)
-4. Guide them to a booking or escalate to human
+        system = self._build_system_prompt(use_case, prompts.get("system", ""))
+        user_msg = self._build_user_message(transcript, customer, availability)
+        messages = [{"role": "user", "content": user_msg}]
 
-Be concise, warm, and professional. Ask ONE question at a time.
-            """)
-
-        messages = [
-            {
-                "role": "user",
-                "content": f"""
-Caller transcript: "{initial_transcript}"
-
-Customer context:
-- Is new customer: {customer.get('is_new', True)}
-- Previous visits: {customer.get('visit_count', 0)}
-- Preferred services: {customer.get('preferences', [])}
-
-Available slots today:
-{availability.get('slots_today', ['3:00 PM', '4:30 PM', '5:00 PM'])}
-
-Available slots tomorrow:
-{availability.get('slots_tomorrow', ['10:00 AM', '2:00 PM'])}
-
-Your response should:
-1. Acknowledge their request
-2. Extract: treatment type, preferred time, any special requests
-3. Offer 2-3 available slots
-4. Ask: "Which time works best for you?"
-5. If they agree, say: "Perfect! I've booked you for [time]."
-6. If they hesitate or ask questions, ask ONE clarifying question.
-
-Keep it conversational, not robotic. Be confident but flexible.
-            """
-            }
-        ]
-
-        # Call Claude with streaming for real-time response
-        response_text = ""
-        async with self.client.messages.stream(
-            model="claude-3-5-sonnet-20241022",
-            max_tokens=300,
-            system=system_prompt,
-            messages=messages
-        ) as stream:
-            async for text in stream.text_stream:
-                response_text += text
+        response_msg = self._client.complete(system=system, messages=messages)
+        response_text = response_msg.content[0].text
+        intent = self._intent.extract(response_text)
 
         return {
-            "transcript": initial_transcript,
+            "transcript": transcript,
             "claude_response": response_text,
             "messages": messages + [{"role": "assistant", "content": response_text}],
-            "timestamp": datetime.utcnow(),
-            "tokens_used": len(response_text.split()),  # Rough estimate
-            "status": "ok"
+            "intent": intent,
+            "tokens_used": response_msg.usage.input_tokens + response_msg.usage.output_tokens,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "status": "ok",
         }
 
-    async def extract_intent(self, response: str, config: dict) -> dict:
-        """Extract structured intent from Claude response"""
-        # In production: use Claude to extract JSON
-        # For now: simple keyword matching
-        intent = {
-            "service": None,
-            "time_preference": None,
-            "confirmed": False,
-            "needs_callback": False,
-            "escalate": False
-        }
 
-        response_lower = response.lower()
+# ---------------------------------------------------------------------------
+# Module-level singleton — wired at import time from env
+# ---------------------------------------------------------------------------
 
-        # Simple matching (replace with Claude JSON extraction in Phase 3)
-        if "perfect" in response_lower or "confirmed" in response_lower or "booked" in response_lower:
-            intent["confirmed"] = True
-        if "callback" in response_lower or "call back" in response_lower:
-            intent["needs_callback"] = True
-        if "manager" in response_lower or "owner" in response_lower or "speak to" in response_lower:
-            intent["escalate"] = True
-
-        return intent
+def _build_singleton() -> ConversationOrchestrator:
+    client = AnthropicAPIClient()
+    extractor = IntentExtractor(client)
+    return ConversationOrchestrator(client, extractor)
 
 
-# Singleton instance
-claude_conversation = ClaudeConversation()
+_orchestrator = _build_singleton()
+
+
+async def run(transcript: str, context: dict, prompts: dict) -> dict:
+    """Async wrapper — ConversationOrchestrator.run is sync (SDK is sync)."""
+    return _orchestrator.run(transcript, context, prompts)
+
+
+# Expose as module-level callable matching agent.py usage:
+# `await claude_conversation.run(transcript, context, prompts)`
+claude_conversation = type("claude_conversation", (), {"run": staticmethod(run)})()

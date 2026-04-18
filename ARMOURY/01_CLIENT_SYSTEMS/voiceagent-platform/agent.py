@@ -13,16 +13,13 @@ from fastapi import FastAPI, Request
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
-# Import stage handlers
-from stages.ingest import call_receiver, transcription_handler
-from stages.enrich import customer_lookup, context_builder, availability_checker
-from stages.score import claude_conversation, qualification_score, decision_engine
-from stages.report import calendar_sync, sms_dispatcher, crm_update, audit_logger, webhook_dispatcher
-
-# Import integrations
-from integrations.google_calendar import GoogleCalendarSync
-from integrations.sms_handler import SMSHandler
-from integrations.webhook_dispatcher import WebhookDispatcher
+# Import stage handlers (via stages/__init__.py — numeric subdirs loaded via importlib)
+from stages import (
+    call_receiver, transcription_handler,
+    customer_lookup, context_builder, availability_checker,
+    claude_conversation, qualification_score, decision_engine,
+    calendar_sync, sms_dispatcher, crm_update, webhook_dispatcher,
+)
 from common.error_recovery import ErrorRecovery
 from common.audit_logging import AuditLogger
 

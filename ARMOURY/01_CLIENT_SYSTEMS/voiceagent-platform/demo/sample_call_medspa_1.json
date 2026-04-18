@@ -1,0 +1,14 @@
+{
+  "scenario": "Happy path - customer books immediately",
+  "CallSid": "CA_medspa_001",
+  "From": "+447911123456",
+  "To": "+441234567890",
+  "CallStatus": "ringing",
+  "AccountSid": "ACxxxmedspa",
+  "transcript": "Hi, I'd like to book a facial appointment. I'm looking for something this Friday afternoon if you have availability. I'm a new customer, name is Sarah.",
+  "metadata": {
+    "timestamp": "2026-04-17T14:30:00Z",
+    "call_duration_seconds": 120,
+    "customer_sentiment": "friendly"
+  }
+}

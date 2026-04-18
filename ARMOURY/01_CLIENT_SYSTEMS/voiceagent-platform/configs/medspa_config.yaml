@@ -1,0 +1,112 @@
+workflow: inbound_booking
+
+# Use case: Med spa receptionist (facials, massages, peels)
+use_case: medspa
+from_number: "+1234567890"  # Configure with real Twilio number
+owner_phone: "+1234567890"  # For escalation
+
+qualification_rules:
+  - extract: [name, treatment_interest, availability_preference]
+  - check: calendar_availability
+  - score: booking_readiness (rule-based + Claude qualification)
+  - action: book_if_ready OR follow_up_sms_if_uncertain
+
+integrations:
+  calendar:
+    type: google_calendar
+    service_account_path: "creds/google-service-account.json"
+    calendar_id: "medspa@example.com"
+
+  sms:
+    type: twilio
+    account_sid: ${TWILIO_ACCOUNT_SID}
+    auth_token: ${TWILIO_AUTH_TOKEN}
+    from_number: "+1234567890"
+
+  crm:
+    type: none  # optional: HubSpot, Acuity, etc.
+
+  webhook:
+    - type: google_sheets
+      sheet_id: "1abc...xyz"
+      worksheet: "Bookings"
+
+escalation:
+  - condition: customer_angry
+    action: warm_transfer_to_owner
+    owner_phone: "+1234567890"
+
+  - condition: system_error
+    action: callback_request
+    callback_delay_minutes: 30
+
+follow_up:
+  - trigger: booking_confirmed
+    delay_hours: 24
+    message: "Hi {name}! Reminder: your {treatment} is tomorrow at {time}. Reply STOP to unsubscribe."
+
+  - trigger: no_booking
+    delay_hours: 4
+    message: "Hi {name}! We didn't get your appointment. Reply ASAP or we'll call you back."
+
+  - trigger: no_show
+    delay_hours: 2
+    message: "We missed you! Let's reschedule your {treatment}. Available times: [slots]"
+
+prompts:
+  system: |
+    You are a friendly and professional med spa receptionist. Your job is to:
+    1. Greet the caller warmly
+    2. Ask: "What service are you interested in today?"
+    3. Extract their preferred time
+    4. Check availability and offer 2-3 slots
+    5. Confirm booking or offer callback
+
+  booking_ready: "Great! I've booked your {treatment} for {time}. You'll get an SMS confirmation shortly."
+
+  booking_uncertain: "I want to make sure we have the perfect time for you. Can I have {owner_name} call you back in a few minutes to confirm?"
+
+  escalation: "One moment, let me get {owner_name} for you."
+
+scoring_rules:
+  high_confidence:
+    - customer_confirmed_time: true
+    - asked_clarifying_questions: false
+    - expressed_urgency: true
+    threshold: 0.8
+
+  medium_confidence:
+    - customer_willing_to_reschedule: true
+    - provided_time_window: true
+    threshold: 0.5
+
+  low_confidence:
+    - customer_uncertain: true
+    - multiple_questions_unanswered: true
+    threshold: 0.3
+
+escalation_rules:
+  - score >= 0.8: book_immediately
+  - 0.5 <= score < 0.8: offer_callback
+  - score < 0.5: escalate_to_human
+  - customer_angry: escalate_immediately
+  - after_hours: callback_only
+
+services:
+  - name: "Facial"
+    duration_minutes: 60
+    price: 100
+  - name: "Massage"
+    duration_minutes: 90
+    price: 150
+  - name: "Chemical Peel"
+    duration_minutes: 45
+    price: 120
+  - name: "Microdermabrasion"
+    duration_minutes: 30
+    price: 80
+
+compliance:
+  gdpr_compliant: true
+  data_retention_days: 90
+  audit_logging: detailed

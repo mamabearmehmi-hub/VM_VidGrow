@@ -1,0 +1,133 @@
+SUPPORT CONTACT & SLA
+=====================
+
+Platform: Voice Agent Platform Phase 2 (Med Spa Receptionist)
+Delivered by: Vaishali Mehmi, Process Pro AI & Automation Solutions
+Delivery Date: 2026-04-18
+
+SUPPORT CONTACT
+===============
+
+Email: vaishalimehmi@yahoo.co.uk
+Slack: (if available through client)
+Phone: (available for P1 emergencies only)
+
+SLA (Service Level Agreement)
+=============================
+
+P1 (Critical - System Down)
+---
+Definition: No inbound calls being processed, all bookings failing, system offline
+Response time: 4 hours
+Resolution time: 24 hours
+What happens: I will debug live with you, provide workaround, deploy fix
+
+P2 (Urgent - Degraded Performance)
+---
+Definition: Some calls fail, intermittent SMS issues, slow responses
+Response time: 24 hours
+Resolution time: 5 business days
+What happens: Root cause analysis, optimization, incremental fixes
+
+P3 (Feature Requests)
+---
+Definition: New workflows, Phase 3 upgrades, additional use cases
+Response time: 5 business days (within quarterly roadmap)
+Resolution time: Quoted separately
+What happens: Scoped as Phase 3+ work, quoted separately
+
+INCLUDED IN PHASE 2
+===================
+✓ Initial setup + configuration (30 min call)
+✓ 30-day troubleshooting window (email support)
+✓ Bug fixes (first 10 hours free, then £100/hour)
+✓ Google Sheets / SMS integration support
+✓ Twilio webhook configuration help
+
+NOT INCLUDED (Phase 3+)
+======================
+✗ Advanced AI features (confidence scoring, memory)
+✗ Multi-channel expansion (WhatsApp, email, etc.)
+✗ Multi-brand deployment
+✗ Custom integrations beyond Google Sheets
+✗ 24/7 monitoring (Phase 5 option)
+
+ESCALATION PATH
+===============
+
+1. First: Email me directly (vaishalimehmi@yahoo.co.uk)
+   - Subject: "[URGENT] Voice Agent - [P1/P2/P3] - [Brief description]"
+   - Include: error message, call_sid, timestamp
+
+2. If no response within SLA window:
+   - Escalate to team lead (if assigned)
+   - Re-send email with [ESCALATION] flag
+
+3. For contractual disputes:
+   - Refer to MSA attachment B (Payment Terms)
+
+AFTER-HOURS EMERGENCY
+====================
+
+P1 emergencies only (system down, revenue impact):
+- Phone me (number provided separately to client)
+- Expect response within 1 hour
+- After-hours support billed at 1.5x hourly rate (£150/hour)
+
+METRICS I'LL MONITOR
+====================
+
+On your behalf, I'll track:
+✓ System uptime (target: 99.5%)
+✓ Call success rate (target: >95%)
+✓ Claude API token spend (monthly alerts if >£300)
+✓ Twilio costs (monthly alerts if >£150)
+✓ Error rate (alert if >5%)
+
+Monthly reports available upon request.
+
+WHEN SUPPORT ENDS
+=================
+
+Phase 2 support ends 30 days after go-live.
+
+After 30 days:
+- Retainer kicks in (£1,500/mo)
+- I manage proactive monitoring + quarterly updates
+- You get priority for Phase 3 upgrades
+
+If you choose NOT to renew:
+- I'll provide 1-week handover + documentation
+- You're responsible for ops after handover
+- Re-engagement available at Phase 3 rates
+
+YOUR RESPONSIBILITIES
+=====================
+
+You agree to:
+✓ Provide real Twilio account + Claude API key
+✓ Not share API credentials with unauthorized parties
+✓ Monitor logs monthly (I'll alert you to issues)
+✓ Report bugs within 24 hours of discovery
+✓ Renew API keys proactively (before expiration)
+
+CANCELLATION
+============
+
+30-day cancellation notice required.
+- Notice given by day 25 of month = cancellation effective end of month
+- Mid-month cancellation = full month charged
+
+No refunds after go-live.
+
+---
+
+Signed:
+Vaishali Mehmi
+Process Pro AI & Automation Solutions
+Date: 2026-04-18
+
+This SLA is binding upon delivery of Phase 2 system to client.
+Any changes to this SLA require written amendment (email).
+
+Questions? Email: vaishalimehmi@yahoo.co.uk

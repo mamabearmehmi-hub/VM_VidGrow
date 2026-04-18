@@ -1,0 +1,117 @@
+workflow: outbound_prospecting
+
+use_case: outbound
+from_number: "+1234567892"       # Configure with real Twilio number (outbound only)
+owner_phone: "+1234567892"       # For hot-transfer when lead is ready to close
+
+qualification_rules:
+  - extract: [name, interest_level, timeline, objection_type]
+  - score: lead_readiness (engagement + no-objection + timeline urgency)
+  - action: book_call_if_interested OR send_email_if_soft_objection OR drop_if_disqualified
+
+integrations:
+  calendar:
+    type: google_calendar
+    service_account_path: "creds/google-service-account.json"
+    calendar_id: "outbound@example.com"
+
+  sms:
+    type: twilio
+    account_sid: ${TWILIO_ACCOUNT_SID}
+    auth_token: ${TWILIO_AUTH_TOKEN}
+    from_number: "+1234567892"
+
+  crm:
+    type: none  # optional: HubSpot, Salesforce
+
+  webhook:
+    - type: google_sheets
+      sheet_id: "1abc...outbound"
+      worksheet: "Calls"
+
+escalation:
+  - condition: lead_wants_human
+    action: warm_transfer_to_owner
+    owner_phone: "+1234567892"
+
+  - condition: system_error
+    action: callback_request
+    callback_delay_minutes: 60
+
+follow_up:
+  - trigger: call_booked
+    delay_hours: 2
+    message: "Hi {name}! Quick reminder: your call is at {time} today. Looking forward to it!"
+
+  - trigger: soft_objection
+    delay_hours: 24
+    message: "Hi {name}, I'm sending over that info we mentioned. Happy to chat when timing is right."
+
+  - trigger: no_answer
+    delay_hours: 4
+    message: "Hi {name}, I tried calling — would love to connect. Best time to reach you?"
+
+prompts:
+  system: |
+    You are a confident and professional outbound sales development representative.
+    Your role: qualify prospects from a lead list and book discovery calls.
+
+    Opening strategy:
+    - State reason for call in first 10 words
+    - Ask permission: "Is now a good time for a quick 2 minutes?"
+    - If yes: qualify (interest, timeline, decision maker?)
+    - If no: offer specific alternative time
+
+    Objection handling:
+    - "Not interested" → "Totally understand. Can I send a quick email instead?"
+    - "Too busy" → "Of course — when would be a better time?"
+    - "Already have a solution" → "Good to know. Out of curiosity, what are you using?"
+
+    Rules:
+    - Never pitch for more than 30 seconds before asking a question
+    - Never argue with objections
+    - Maximum 3 objection handles per call — then offer email and exit gracefully
+    - Keep responses under 40 words
+
+  call_booked: "Brilliant! I'll send a calendar invite for {time} on {date}. Looking forward to it, {name}!"
+  email_offer: "No problem at all! What's the best email to send that to?"
+  escalation: "Let me get one of our senior people on the line right now — one moment."
+
+scoring_rules:
+  high_confidence:
+    - expressed_interest: true
+    - has_timeline: true
+    - is_decision_maker: true
+    threshold: 0.8
+
+  medium_confidence:
+    - open_to_more_info: true
+    - has_soft_objection: false
+    threshold: 0.5
+
+  low_confidence:
+    - hard_no: true
+    - not_decision_maker: true
+    threshold: 0.2
+
+escalation_rules:
+  - score >= 0.8: book_discovery_call
+  - 0.4 <= score < 0.8: offer_email_followup
+  - score < 0.4: graceful_exit
+  - lead_wants_human: warm_transfer_immediately
+
+services:
+  - name: "Discovery Call"
+    duration_minutes: 30
+    price: 0
+  - name: "Demo"
+    duration_minutes: 45
+    price: 0
+
+compliance:
+  gdpr_compliant: true
+  data_retention_days: 90
+  audit_logging: detailed
+  outbound_consent: required              # Must have opt-in before dialling
+  max_calls_per_lead_per_day: 2
+  calling_hours: "09:00-18:00 local"

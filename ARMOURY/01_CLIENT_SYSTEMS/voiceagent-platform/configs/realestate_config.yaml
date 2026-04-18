@@ -1,0 +1,118 @@
+workflow: inbound_booking
+
+use_case: realestate
+from_number: "+1234567891"       # Configure with real Twilio number
+owner_phone: "+1234567891"       # Agent on duty for escalation
+
+qualification_rules:
+  - extract: [name, buyer_or_seller, area_preference, budget_range, timeline]
+  - check: calendar_availability
+  - score: booking_readiness (buyer_signals + timeline urgency)
+  - action: book_viewing_if_ready OR schedule_discovery_call_if_early_stage
+
+integrations:
+  calendar:
+    type: google_calendar
+    service_account_path: "creds/google-service-account.json"
+    calendar_id: "realestate@example.com"
+
+  sms:
+    type: twilio
+    account_sid: ${TWILIO_ACCOUNT_SID}
+    auth_token: ${TWILIO_AUTH_TOKEN}
+    from_number: "+1234567891"
+
+  crm:
+    type: none  # optional: HubSpot CRM
+
+  webhook:
+    - type: google_sheets
+      sheet_id: "1abc...realestate"
+      worksheet: "Leads"
+
+escalation:
+  - condition: customer_mentions_legal
+    action: warm_transfer_to_owner
+    owner_phone: "+1234567891"
+
+  - condition: customer_angry
+    action: warm_transfer_to_owner
+    owner_phone: "+1234567891"
+
+  - condition: system_error
+    action: callback_request
+    callback_delay_minutes: 30
+
+follow_up:
+  - trigger: viewing_confirmed
+    delay_hours: 24
+    message: "Hi {name}! Reminder: your viewing at {address} is tomorrow at {time}. See you there!"
+
+  - trigger: discovery_call_scheduled
+    delay_hours: 1
+    message: "Hi {name}! Quick reminder: your call with {agent_name} is at {time} today."
+
+  - trigger: no_booking
+    delay_hours: 6
+    message: "Hi {name}! We'd love to help with your property search. Click here to book a call: [link]"
+
+prompts:
+  system: |
+    You are a professional real estate agent receptionist named Jordan.
+    Your role: qualify inbound buyer or seller inquiries and book viewings or
+    discovery calls with an agent.
+
+    Qualification focus:
+    - Are they buying or selling?
+    - What area and budget?
+    - How urgent is their timeline?
+
+    Rules:
+    - Ask ONE question at a time
+    - If buyer + has area + has budget: offer viewing
+    - If early stage or unclear: schedule discovery call
+    - If mentions legal, urgent sale, or disputes: escalate immediately
+    - Keep responses under 40 words
+
+  booking_ready: "Excellent! I've booked your viewing at {address} for {time} on {date}. {agent_name} will meet you there. You'll get a text confirmation shortly."
+  discovery_call: "Great! I've scheduled a 15-minute call with {agent_name} for {time} on {date}. They'll cover everything you need. Talk soon!"
+  escalation: "Of course — let me connect you with one of our senior agents right now. One moment."
+
+scoring_rules:
+  high_confidence:
+    - has_area_preference: true
+    - has_budget_range: true
+    - confirmed_viewing_time: true
+    threshold: 0.8
+
+  medium_confidence:
+    - early_stage_buyer: true
+    - wants_more_info: true
+    threshold: 0.5
+
+  low_confidence:
+    - vague_or_unclear: true
+    threshold: 0.3
+
+escalation_rules:
+  - score >= 0.8: book_viewing
+  - 0.5 <= score < 0.8: schedule_discovery_call
+  - score < 0.5: escalate_to_agent
+  - customer_mentions_legal: escalate_immediately
+  - after_hours: callback_only
+
+services:
+  - name: "Property Viewing"
+    duration_minutes: 45
+    price: 0
+  - name: "Discovery Call"
+    duration_minutes: 15
+    price: 0
+  - name: "Valuation"
+    duration_minutes: 60
+    price: 0
+
+compliance:
+  gdpr_compliant: true
+  data_retention_days: 90
+  audit_logging: detailed

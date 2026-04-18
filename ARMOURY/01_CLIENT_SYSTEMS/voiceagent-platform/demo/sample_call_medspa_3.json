@@ -1,0 +1,17 @@
+{
+  "scenario": "Frustrated caller — low confidence, escalation to human",
+  "CallSid": "CA_medspa_003",
+  "From": "+447911999888",
+  "To": "+441234567890",
+  "CallStatus": "ringing",
+  "AccountSid": "ACxxxmedspa",
+  "transcript": "I've called three times already and nobody gets back to me. I just want to speak to someone who can actually help me book an appointment. Is there a manager I can talk to?",
+  "expected_decision": "escalate",
+  "expected_confidence_range": [0.0, 0.3],
+  "metadata": {
+    "timestamp": "2026-04-17T16:00:00Z",
+    "call_duration_seconds": 45,
+    "customer_sentiment": "frustrated",
+    "notes": "Explicit escalation request — agent must warm transfer, not attempt to book"
+  }
+}

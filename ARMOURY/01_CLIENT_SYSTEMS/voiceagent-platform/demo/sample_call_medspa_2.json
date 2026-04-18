@@ -1,0 +1,17 @@
+{
+  "scenario": "Uncertain caller — medium confidence, triggers callback",
+  "CallSid": "CA_medspa_002",
+  "From": "+447911654321",
+  "To": "+441234567890",
+  "CallStatus": "ringing",
+  "AccountSid": "ACxxxmedspa",
+  "transcript": "Hi, I was thinking about getting a massage or maybe a facial, I'm not sure. I might be free next week but I'd have to check my calendar. Can someone call me back to confirm?",
+  "expected_decision": "callback",
+  "expected_confidence_range": [0.3, 0.6],
+  "metadata": {
+    "timestamp": "2026-04-17T15:00:00Z",
+    "call_duration_seconds": 90,
+    "customer_sentiment": "neutral",
+    "notes": "Customer undecided on service and time — callback expected, not booking"
+  }
+}

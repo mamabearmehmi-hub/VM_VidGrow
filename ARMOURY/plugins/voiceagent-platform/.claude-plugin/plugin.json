@@ -1,0 +1,10 @@
+{
+  "name": "voiceagent-platform",
+  "version": "2.0.0",
+  "description": "AI voice receptionist for med spas, real estate, outbound prospecting. Config-driven 4-stage pipeline (Twilio + Claude + Google Calendar). Phase 2 production-ready.",
+  "author": {
+    "name": "Vaishali Mehmi",
+    "email": "vaishalimehmi@yahoo.co.uk"
+  },
+  "license": "PROPRIETARY"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "voiceagent-platform",
+  "description": "AI voice receptionist platform for med spas, real estate, and outbound prospecting. Config-driven, no code changes per use case.",
+  "owner": {
+    "name": "Vaishali Mehmi — Process Pro AI & Automation Solutions",
+    "url": "https://github.com/vaishalimehmi"
+  },
+  "plugins": [
+    {
+      "name": "voiceagent-platform",
+      "description": "Deploy AI voice receptionist: copy platform, customise YAML config, test, ship. £4k setup + £1.5k/mo retainer.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

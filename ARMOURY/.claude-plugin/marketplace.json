@@ -1,0 +1,20 @@
+{
+  "name": "armoury",
+  "owner": {
+    "name": "Vaishali Mehmi — Process Pro AI & Automation Solutions",
+    "email": "vaishalimehmi@yahoo.co.uk"
+  },
+  "plugins": [
+    {
+      "name": "voiceagent-platform",
+      "description": "AI voice receptionist for med spas, real estate, outbound prospecting. Config-driven 4-stage pipeline. Phase 2 production-ready.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Vaishali Mehmi",
+        "email": "vaishalimehmi@yahoo.co.uk"
+      },
+      "source": "./plugins/voiceagent-platform",
+      "category": "productivity"
+    }
+  ]
+}
